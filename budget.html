@@ -19,14 +19,18 @@
         <span class="brand-name">Moto<span class="brand-dot">·</span><span class="brand-py">travel</span></span>
       </a>
       <nav class="nav" aria-label="Разделы сайта">
-        <a href="/">Главная</a><a href="/tour">Тур</a><a href="/route">Маршрут</a><a href="/transfers">Трансферы</a><a class="active" aria-current="page" href="/budget">Бюджет</a>
+        <a href="/">Главная</a><a href="/tour">Тур</a><a href="/hotels">Отели</a><a href="/stats">Статистика</a>
       </nav>
-      <details class="nav-more">
-        <summary aria-label="Ещё разделы">Ещё <span aria-hidden="true">▾</span></summary>
-        <div class="nav-more-list">
-          <a href="/pattaya">Паттайя</a><a href="/ko-larn">Ко Лан</a><a href="/ko-samet">Ко Самет</a><a href="/ko-chang">Ко Чанг</a><a href="/conditions">Условия</a><a href="/stats">Статистика цен</a>
-        </div>
-      </details>
+      <div class="nav-cluster">
+        <details class="nav-more">
+          <summary aria-label="Острова">Острова <span aria-hidden="true">▾</span></summary>
+          <div class="nav-more-list"><a href="/route">Маршрут</a><a href="/pattaya">Паттайя</a><a href="/ko-larn">Ко Лан</a><a href="/ko-samet">Ко Самет</a><a href="/ko-chang">Ко Чанг</a></div>
+        </details>
+        <details class="nav-more has-active">
+          <summary aria-label="Логистика и условия">Логистика <span aria-hidden="true">▾</span></summary>
+          <div class="nav-more-list"><a href="/transfers">Трансферы</a><a class="active" aria-current="page" href="/budget">Бюджет</a><a href="/conditions">Условия</a></div>
+        </details>
+      </div>
     </header>
 
     <section class="page-intro">
