@@ -1,0 +1,181 @@
+{
+  "checked_at": "2026-11-30",
+  "fx": {
+    "source": "https://www.cbr-xml-daily.ru/daily_json.js",
+    "cbr_date": "2026-11-28",
+    "timestamp_msk": "2026-11-30T12:00:00+03:00",
+    "usd_rub": 82.2732,
+    "eur_rub": 90.2948,
+    "thb_rub": 2.42158,
+    "note": "Курс ЦБ: USD 82,2732; EUR 90,2948; 10 THB = 24,2158 (1 THB = 2,42158 ₽). Timestamp 2026-11-30 12:00 Europe/Moscow, дата курса 28.11.2026."
+  },
+  "routes": [
+    {
+      "from": "Suvarnabhumi (BKK)",
+      "to": "Ko Samet (Na Dan)",
+      "options": [
+        {
+          "mode": "bus + catamaran (Boonsiri joint ticket)",
+          "depart": "09:00",
+          "arrive": "14:25",
+          "duration": "5ч 25мин (1 рейс в день)",
+          "price_thb_adult": 750,
+          "price_thb_child": 500,
+          "price_rub_adult_converted": 1816,
+          "pickup": "Suvarnabhumi; также Khao San Rd на tratferries",
+          "includes": "автобус + катамаран; не включает сбор нацпарка",
+          "valid_note": "Suwan Travels указывает действие 1.11.2026–31.05.2027",
+          "source": "https://tratferries.com/reservation",
+          "source_2": "https://suwantravels.com/activity/bangkok-suvarnabhumi-airport-to-koh-samet-na-dan-pier-boonsiri",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "ban phe public wooden ferry (после самостоятельной дороги до пирса)",
+          "duration": "около 40 мин (30–60)",
+          "price_thb_adult_one_way": "около 50, на некоторых кассах 60–70",
+          "note": "цена ориентировочная, касса пирса; плюс сбор нацпарка 200 THB/иностранец-взрослый (нал.)",
+          "source": "https://asiaroamer.com/en/koh-samet/getting-there/",
+          "source_updated": "29 Nov 2026",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "taxi to Ban Phe + boat",
+          "note": "12Go taxi to Ban Phe from about US$62 (на 12.11.2026, AsiaRoamer). Не перепроверяли живой листинг 12Go в этот проход.",
+          "source": "https://asiaroamer.com/en/koh-samet/getting-there/",
+          "checked_at": "2026-11-30",
+          "price_confirmed": false
+        }
+      ],
+      "extras": [
+        {
+          "name": "Национальный парк Ко Самет, иностранец взрослый",
+          "price_thb": 200,
+          "source": "https://asiaroamer.com/en/koh-samet/getting-there/",
+          "updated": "29 Nov 2026",
+          "checked_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "from": "Suvarnabhumi (BKK)",
+      "to": "Ko Chang (Ao Sapparot / White Sand office)",
+      "options": [
+        {
+          "mode": "minibus Suvarnabhumi Burapha (Gate 8, Level 1)",
+          "depart": [
+            "07:00",
+            "11:00"
+          ],
+          "duration": "около 6–7.5 ч; рейс 11:00 на агрегаторах указан как прибытие ~18:30",
+          "price_thb_adult": 700,
+          "includes": "паром; трансфер по отелям острова у компании (уточнять; на iamkohchang +100 THB за отель)",
+          "official_timetable_url": "https://www.swbbus.com/en/timetable/",
+          "official_timetable_note": "Официальное расписание 07:00 и 11:00 подтверждено 2026-11-30; цены на странице расписания нет.",
+          "fare_source": "https://iamkohchang.com/getting-here/bus-boat-timetables.html (сезон 2026–2027, 700 THB including ferry)",
+          "fare_source_2": "https://bestbus.me/en/bus/suvarnabhumi-airport/koh-chang/ (проверено 2026-11-29: Cherdchai Tour ฿510 в 10:20 / 6ч10м; SWB ฿700 в 11:00 / 7ч30м)",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "паром Ao Thammachat → Ao Sapparot (если ехать самостоятельно)",
+          "hours": "06:30–18:30",
+          "duration": "30–45 мин",
+          "price_thb_adult": 90,
+          "note": "только наличные, заранее не бронируется; Centrepoint закрыт",
+          "source": "https://iamkohchang.com/getting-here/bus-boat-timetables.html",
+          "source_2": "https://blog.bangkokair.com/en/transport-to-koh-chang/",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "songthaew по острову от пирса",
+          "price_thb_pp": {
+            "White Sand Beach": 60,
+            "Pearl Beach": 70,
+            "Chai Chet": 80,
+            "Klong Prao / Kai Bae": 100,
+            "Lonely Beach / Bailan": 150,
+            "Bang Bao": 200
+          },
+          "source": "https://iamkohchang.com/getting-here/bus-boat-timetables.html",
+          "checked_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "from": "Suvarnabhumi (BKK)",
+      "to": "Pattaya",
+      "options": [
+        {
+          "mode": "автобус Roong Reuang, Level 1 Gate 8",
+          "to_north_pattaya": {
+            "price_thb": 135,
+            "departures": [
+              "07:30",
+              "09:30",
+              "11:30",
+              "13:30",
+              "15:30",
+              "17:30",
+              "18:30"
+            ]
+          },
+          "to_jomtien": {
+            "price_thb": 158,
+            "departures": "ежечасно 06:00–22:00; рейс 22:00 оканчивается на автостанции Паттайи, не в Джомтьене"
+          },
+          "duration": "около 2 ч (дорога, без ожидания и трансфера до отеля)",
+          "official_site_attempt": "https://www.rrcoach.co.th/ — TLS handshake error с этой машины 2026-11-30, тарифы взяты из вторичных обзоров, которые ссылаются на страницы перевозчика, проверенные 15.11.2026",
+          "source": "https://pattaya-insider.com/guides/getting-from-bangkok-airport/ (reviewed sources 15 Nov 2026)",
+          "source_2": "https://www.visitthailandtoday.com/guides/bangkok-airport-to-pattaya",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "такси / Grab / предзаказ седан",
+          "duration": "около 90 мин",
+          "price_thb_note": "фиксированные карточки местных фирм (Mike/Cherry/Kim и др.) около ฿1,000–1,300 седан с tolls; 12Go чаще ฿1,600–1,750; приложение Bolt/Grab в обзорах ~฿930–1,080. Это не единый официальный тариф аэропорта (для Паттайи цена договорная + surcharge ฿50 + tolls).",
+          "source": "https://www.visitthailandtoday.com/guides/bangkok-airport-to-pattaya",
+          "source_2": "https://pattaya-insider.com/guides/getting-from-bangkok-airport/",
+          "checked_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "from": "Pattaya Bali Hai Pier A",
+      "to": "Ko Larn (Na Ban / Tawaen)",
+      "options": [
+        {
+          "mode": "общественный паром",
+          "price_thb_one_way": 40,
+          "duration": "35–45 мин",
+          "to_na_ban": [
+            "07:00",
+            "10:00",
+            "12:00",
+            "14:00",
+            "15:30",
+            "17:00",
+            "18:30"
+          ],
+          "to_tawaen": [
+            "08:00",
+            "09:00",
+            "11:00",
+            "13:00"
+          ],
+          "last_return": "18:00 из Na Ban, 17:00 из Tawaen (по стандартному расписанию оператора; временные изменения маршрутов бывали в 2026 — смотреть табло на пирсе)",
+          "booking": "без брони, наличные, билет на конкретный рейс",
+          "source": "https://hellokohlarn.com/travel",
+          "source_2": "https://pattayapointer.com/guides/koh-larn-ferry-guide/ (last checked Oct 2026, operator notice June/Aug 2026)",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "speedboat",
+          "price_thb_one_way": 150,
+          "duration": "15–20 мин",
+          "note": "по мере набора пассажиров, расписание не жёсткое",
+          "source": "https://hellokohlarn.com/travel",
+          "checked_at": "2026-11-30"
+        }
+      ]
+    }
+  ]
+}

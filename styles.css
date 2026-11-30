@@ -226,3 +226,32 @@ body.modal-open{overflow:hidden}
 #review-tabs{margin:.65rem 0 1rem}
 #reviews-fresh .review:first-of-type,
 #reviews-archive .review:first-of-type{margin-top:.25rem}
+
+/* Destination switcher (Анталия / Таиланд) */
+.header-navs{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
+.dest-nav{display:flex;gap:.35rem;flex-wrap:wrap}
+.dest-nav a{
+  font:inherit;font-size:.88rem;padding:.45rem .85rem;border-radius:999px;
+  text-decoration:none;color:var(--muted);border:1px solid var(--line);background:transparent;
+}
+.dest-nav a:hover{color:var(--text);background:var(--accent-soft)}
+.dest-nav a.active{color:#f7f4ea;background:var(--accent);border-color:var(--accent);font-weight:600}
+.page-nav{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;margin-top:1.1rem}
+.page-nav a{
+  font-size:.8rem;padding:.28rem .7rem;border-radius:999px;text-decoration:none;
+  color:var(--accent);border:1px solid var(--line);background:var(--accent-soft);
+}
+.page-nav a:hover{background:var(--accent);color:#f7f4ea}
+.section{margin-top:1.25rem}
+.source{margin-top:.45rem;font-size:.75rem;color:var(--muted);word-break:break-word}
+.source a{color:var(--accent)}
+.rank-card{padding:1rem 1.1rem;border-radius:1rem;border:1px solid var(--line);background:rgba(44,107,60,.04);margin-top:.85rem}
+.rank-card h3{font-size:1.02rem;color:#243028;margin:.15rem 0 .35rem}
+.proscons{display:grid;gap:.75rem;margin-top:.6rem}
+@media(min-width:640px){.proscons{grid-template-columns:1fr 1fr}}
+.proscons ul{margin:.3rem 0 0 1.1rem;color:var(--muted);font-size:.88rem}
+.split{font-size:.82rem;color:var(--muted);margin-top:.25rem}
+.hotel.static{cursor:default}
+.hotel.static:hover{background:transparent}
+.gap-list{margin:.4rem 0 0 1.1rem;color:var(--muted);font-size:.9rem}
+.gap-list li+li{margin-top:.35rem}
