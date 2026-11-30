@@ -1,8 +1,8 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/thailand", "destination": "/index.html" },
-    { "source": "/thailand/", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/thailand", "destination": "/" },
+    { "source": "/thailand/", "destination": "/" }
   ],
   "headers": [
     {
