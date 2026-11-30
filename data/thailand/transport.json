@@ -176,6 +176,63 @@
           "checked_at": "2026-11-30"
         }
       ]
+    },
+    {
+      "from": "Паттайя",
+      "to": "Ко Самет (пирс Na Dan)",
+      "options": [
+        {
+          "mode": "Grab/Bolt/такси до Ban Phe + паром",
+          "duration": "около 2 часов до острова",
+          "price_note": "Такси/приложение около 700–1 100 ฿ за машину + паром 50–70 ฿ с человека. Для двоих часто выгоднее, чем два места в совместном ване.",
+          "price_thb_car_min": 700,
+          "price_thb_car_max": 1100,
+          "price_thb_ferry_adult": 50,
+          "price_thb_ferry_adult_max": 70,
+          "buy": "Машину — в Grab/Bolt или у такси в Паттайе; билет на паром — на пирсе Nuan Thip в Ban Phe.",
+          "source": "https://www.visitthailandtoday.com/guides/pattaya-to-koh-samet",
+          "updated": "2026-10-29",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "Совместный ван из отеля + лодка (один билет)",
+          "duration": "около 2–2,5 часов; у 35 Group выезд около 08:00, Na Dan около 12:15",
+          "price_note": "645–750 ฿ с человека. Сбор парка обычно не включён.",
+          "price_thb_adult_min": 645,
+          "price_thb_adult_max": 750,
+          "buy": "35 Group (офис на Third Road, также билеты на 12Go) или Andaman Shuttle через агента/12Go.",
+          "source": "https://www.visitthailandtoday.com/guides/pattaya-to-koh-samet",
+          "updated": "2026-10-29",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "mode": "Местный ван до Rayong + два сонгтео + паром",
+          "duration": "около 3 часов до пирса, затем паром",
+          "price_note": "Около 150 ฿ до пирса (ван ~100 ฿ + сонгтео ~20 и ~30 ฿) плюс паром 50–70 ฿.",
+          "price_thb_to_pier_about": 150,
+          "buy": "Ваны на перекрёстке Sukhumvit и South Pattaya Road; далее красный и синий сонгтео до Ban Phe. Прямого общественного автобуса до пирса нет.",
+          "source": "https://www.visitthailandtoday.com/guides/pattaya-to-koh-samet",
+          "updated": "2026-10-29",
+          "checked_at": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "from": "Ко Самет",
+      "to": "Ко Чанг",
+      "options": [
+        {
+          "mode": "Паром до Ban Phe, дальше материком и паром на Ко Чанг",
+          "duration": "прямой паром между островами не ходит; стыковка обычно полдня (ориентир 4,5–6 часов)",
+          "price_note": "Сначала паром Самет → Ban Phe (50–70 ฿). Дальше — свой автобус/ван до пирса Ко Чанга (Ao Thammachat) или частный трансфер. У SiamTransfers седан Ban Phe → отель на Ко Чанге (паром на Чанг включён, лодка с Самета нет) указан как 3 400 ฿ за машину. Совместные van+ferry на дату нужно смотреть на 12go.asia — в этом проходе живую цену на 07–22.02.2027 не фиксировали, чужие витрины расходились.",
+          "price_thb_private_sedan": 3400,
+          "price_rub_private_sedan": 8233,
+          "buy": "Паром с Самета — на пирсе Na Dan. Частный трансфер: siamtransfers.com (встреча на материке в Ban Phe). Совместные билеты: 12go.asia.",
+          "source": "https://siamtransfers.com/transfers/koh-samet-to-koh-chang/",
+          "source_2": "https://www.visitthailandtoday.com/guides/pattaya-to-koh-samet",
+          "checked_at": "2026-11-30"
+        }
+      ]
     }
   ]
 }

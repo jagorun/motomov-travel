@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-30",
+  "visa": {
+    "for_russian_ordinary_passport": "Безвизовый въезд до 30 дней по двустороннему соглашению Таиланд–Россия. Прежний безвиз до 60 дней прекращён; новые меры действуют с 15 сентября 2026.",
+    "source": "https://moscow.thaiembassy.org/en/publicservice/revision-of-thailand-s-visa-exemption-and-visa-on-arrival-schemes?cate=5d843b6a15e39c1abc005152&menu=5d843dbc15e39c1abc005883",
+    "source_label": "Посольство Таиланда в Москве, обновлено 02.09.2026, сведения по состоянию на 31.08.2026",
+    "checked_at": "2026-11-30"
+  },
+  "tdac": {
+    "what": "Thailand Digital Arrival Card — электронная карта прибытия, заменяет бумажную. Нужна всем негражданам Таиланда, в том числе при безвизе.",
+    "when": "Подать в течение 3 дней до прибытия (включая день прилёта), не раньше чем за 72 часа.",
+    "url": "https://tdac.immigration.go.th",
+    "faq": "https://tdac.immigration.go.th/manual/en/faq.html",
+    "need": "Паспорт, номер рейса и дата прилёта, адрес в Таиланде, цель поездки, контакты для QR-кода.",
+    "note": "Одна карта — на один въезд. Детям тоже нужна. Это не виза.",
+    "checked_at": "2026-11-30"
+  }
+}
