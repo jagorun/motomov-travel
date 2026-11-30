@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FadeIn from "../components/FadeIn";
 import Sparkline from "../components/Sparkline";
 import Source from "../components/Source.astro";
 import { CMP, T, PH } from "../lib/data";
@@ -13,10 +12,10 @@ const samet = packs.find((p: any) => p.departure_date === "06.02.2027" && p.nigh
 const chang = packs.find((p: any) => p.departure_date === "06.02.2027" && p.nights === 15 && p.id_price === "121118103587");
 const cheap = packs.filter((p: any) => p.in_window_21_22).sort((a: any, b: any) => a.price_for_two_rub - b.price_for_two_rub)[0];
 const cards = [
-  { p: p0602, badge: "Для вылета именно 06.02" },
+  { p: samet, badge: "Комбо с Ко Саметом, вылет 06.02" },
+  { p: p0602, badge: "Паттайя, вылет именно 06.02" },
   { p: p0502, badge: "Дешевле, вылет 05.02, обратно 21.02" },
-  { p: chang, badge: "Комбо с Ко Чангом" },
-  { p: samet, badge: "Комбо с Ко Саметом" },
+  { p: chang, badge: "Комбо с Ко Чангом (запасной)" },
 ].filter((x) => x.p);
 
 const groups: { id: string; name: string; items: any[] }[] = [];
@@ -42,8 +41,7 @@ packs.forEach((p: any) => {
       const ch = p.cheapest || {};
       const series = findTourSeries(PH, p);
       return (
-        <FadeIn client:visible delay={i * 0.05}>
-          <article class="card h-full">
+        <article class="card h-full">
             <p class="kicker">{badge}</p>
             <h2 class="mt-1 text-lg font-bold">{p.route || p.name_ru}</h2>
             <p class="price mt-2 text-3xl">{money(p.price_for_two_rub)}</p>
@@ -52,7 +50,6 @@ packs.forEach((p: any) => {
             {series ? <Sparkline points={series.points} valueKey="price_for_two_rub" /> : <p class="mt-2 text-xs text-muted">Этот вариант в регулярной проверке цен пока не стоит отдельной серией.</p>}
             <Source href={p.source} />
           </article>
-        </FadeIn>
       );
     })}
   </div>

@@ -5,39 +5,36 @@ import { SC } from "../lib/data";
 import { money } from "../lib/format";
 const fx = SC.fx || {};
 ---
-<BaseLayout title="Бюджет · travel.motomov.ru" description="Посчитанный бюджет поездки: пакет BG, паромы, известные отели и сборы. Еда не выдумана." canonical="https://travel.motomov.ru/budget" page="budget">
+<BaseLayout title="Бюджет · travel.motomov.ru" description="Посчитанный бюджет поездки: пакет BG, паромы и сборы. Еда не выдумана." canonical="https://travel.motomov.ru/budget" page="budget">
   <section class="card">
     <span class="chip">2 взрослых</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Бюджет</h1>
-    <p class="mt-2 text-muted">Суммы ниже — только то, что есть в источниках: пакет BG, паромы, ориентиры отелей и сборы. Еда и «просто так» не выдуманы и в итог не входят.</p>
+    <p class="mt-2 text-muted">Только суммы из источников: пакет BG, паромы, сборы. Еда и отель на Самете на отрезок дат в итог не входят, если цены нет. Подробный план — на <a href="/route">маршруте</a>.</p>
   </section>
-  <p class="mt-4 text-sm text-muted">{SC.trip_window}</p>
-  <Source href={fx.source} />
+  {fx.source && <p class="mt-4 text-sm text-muted">Курс ЦБ 1 ฿ = {fx.thb_rub} ₽, дата курса {fx.cbr_date}. <Source href={fx.source} extra={`проверка ${fx.checked_at}`} /></p>}
   <div class="mt-4 grid gap-4 md:grid-cols-3">
     {(SC.items || []).map((s: any) => (
       <section class:list={["card flex flex-col", s.id === SC.recommended_id && "ring-2 ring-leaf-500/60"]}>
-        {s.badge && <span class="chip self-start">{s.badge}</span>}
+        {s.badge && <span class:list={["chip self-start", s.available === false && "chip-warn"]}>{s.badge}</span>}
         <h2 class="mt-2 text-lg font-bold">{s.title}</h2>
         <div class="mt-2">
-          {s.tour ? (
-            <div class="kv"><span>{s.tour.label}</span><b>{money(s.tour.price_for_two_rub)}</b></div>
-          ) : (
-            (s.tour_options || []).map((t: any) => <div class="kv"><span>{t.label}</span><b>{money(t.price_for_two_rub)}</b></div>)
-          )}
+          {s.tour && <div class="kv"><span>{s.tour.label}</span><b>{money(s.tour.price_for_two_rub)}</b></div>}
           {(s.extras || []).map((e: any) => (
-            <>
-              <div class="kv"><span>{e.name}</span><b>{e.rub != null ? money(e.rub) : "—"}</b></div>
-              {e.source && <Source href={e.source} />}
-            </>
+            <div class="kv">
+              <span>{e.label || e.name}</span>
+              <b>{e.rub != null ? money(e.rub) : e.rub_min != null ? `${money(e.rub_min)}–${money(e.rub_max)}` : "—"}</b>
+            </div>
           ))}
         </div>
         <div class="mt-auto pt-4">
           {s.total_known_rub != null ? (
             <p class="price text-3xl text-leaf-700">{money(s.total_known_rub)}</p>
+          ) : s.total_known_rub_min != null ? (
+            <p class="price text-2xl text-leaf-700">{money(s.total_known_rub_min)}–{money(s.total_known_rub_max)}</p>
           ) : (
-            <p class="text-sm">Самет-комбо + паром на Лан: <b>{money(s.total_known_rub_samet)}</b><br />Чанг-комбо + паром на Лан: <b>{money(s.total_known_rub_chang)}</b></p>
+            <p class="text-sm text-muted">Пакета нет, считать нечего.</p>
           )}
-          {s.not_included && <p class="mt-2 text-xs text-muted">{s.not_included}</p>}
+          {s.total_note && <p class="mt-2 text-xs text-muted">{s.total_note}</p>}
         </div>
       </section>
     ))}

@@ -1,75 +1,143 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HotelExplorer from "../components/HotelExplorer";
 import HotelCard from "../components/HotelCard";
-import { HOTELS, HOTELS_DATA, HPH, T } from "../lib/data";
-import { bagPackages, beachWords, findHotelSeries, fmtRating, hotelHref, matchTourHotel, money, PLACE_RU, sortHotels } from "../lib/format";
+import { HOTELS, HOTELS_DATA, HPH, BG_HOTELS } from "../lib/data";
+import { findHotelSeries, nightRub, PLACE_RU } from "../lib/format";
 
-const formula = HOTELS_DATA.location_score_formula || {};
-const destOrder = ["pattaya", "ko_larn", "ko_samet", "ko_chang", "bangkok"];
-const packs = bagPackages(T.packages).filter((p: any) => p.in_window_21_22).sort((a: any, b: any) => a.price_for_two_rub - b.price_for_two_rub).slice(0, 8);
+const nBg = (BG_HOTELS.items || []).length;
+const nNew = (BG_HOTELS.items || []).filter((x: any) => !x.existing).length;
 ---
-<BaseLayout title="Отели · travel.motomov.ru" description="Отели Паттайи, Ко Лана, Ко Самета и Ко Чанга: оценка гостей, расположение, цена. Отдельная страница каждого отеля — и уже потом туры BG." canonical="https://travel.motomov.ru/hotels" page="hotels" wide>
+<BaseLayout title="Отели · travel.motomov.ru" description="Отели туров Библио-Глобус на даты поездки и карточки с отзывами, где они есть." canonical="https://travel.motomov.ru/hotels" page="hotels" wide>
   <section class="card">
     <span class="chip">сначала отель, потом тур</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Отели</h1>
-    <p class="mt-2 max-w-2xl text-muted">Крупное имя, место, оценка и число отзывов с площадки, до пляжа и до пирса, цена за ночь или цена тура за двоих. Нажмите карточку — внутри описание, плюсы и минусы, карта и пакеты BG.</p>
+    <p class="mt-2 max-w-2xl text-muted">
+      {nBg} отелей из выдачи BG на вылеты 05–07.02 (Паттайя, Бангкок, Самет в комбо), плюс отдельные карточки с отзывами, где оценка снята. Новых в этой выгрузке: {nNew}. Где нет отзывов или координат — «нет данных».
+    </p>
+    <p class="mt-2 text-xs text-muted">Источник списка: bgoperator.ru, проверка {BG_HOTELS.checked_at} (Europe/Moscow).</p>
   </section>
 
-  <details class="fold mt-5" open>
-    <summary>Как читать оценки — коротко</summary>
+  <details class="fold mt-5">
+    <summary>Как читать оценки</summary>
     <div class="prose-sm">
-      <p>Сначала смотрите оценку гостей и число отзывов с площадки (Booking.com, Agoda и т.д.) — это живые отзывы. «Удобство расположения» ниже — понятными словами: у пляжа, близко, пешком, далеко. Сводный «топ-балл» вроде 8.74 — не оценка площадки, а наша смесь рейтинга гостей (60%) и расстояний (40%), только если есть цифры.</p>
-      {formula.explanation && <p class="text-sm text-muted">{formula.explanation}</p>}
-      <p class="text-sm text-muted">{HOTELS_DATA.source_used}</p>
+      <p>Оценка гостей — с площадки (Booking.com, Agoda). «У пляжа / близко / пешком / далеко» — по известным расстояниям. Сводный «топ-балл» — не оценка площадки, а смесь рейтинга (60%) и расположения (40%), только если есть цифры.</p>
+      {HOTELS_DATA.source_used && <p class="text-sm text-muted">{HOTELS_DATA.source_used}</p>}
     </div>
   </details>
 
-  {destOrder.map((d) => {
-    const items = sortHotels(HOTELS.filter((h) => h.destination === d && h.rating && h.rating.score != null), "rating").slice(0, 4);
-    if (!items.length) return null;
-    return (
-      <section class="mt-8">
-        <h2 class="section-title mb-3">{PLACE_RU[d]}</h2>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((h: any) => <HotelCard h={h} series={findHotelSeries(HPH, h.id)} />)}
-        </div>
-      </section>
-    );
-  })}
-
-  <section class="card mt-8">
-    <h2 class="text-xl font-bold">Туры BG в окне 21/22 февраля</h2>
-    <p class="mb-3 text-sm text-muted">Пакеты с багажом, по цене за двоих. Отель — ссылка на его страницу, не наоборот.</p>
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead><tr><th>Тур</th><th>Вылет</th><th class="num">Ночей</th><th class="num">За двоих</th><th>Отель</th><th>Отзывы отеля</th><th>Расположение</th><th class="num">Квота</th></tr></thead>
-        <tbody>
-          {packs.map((p: any) => {
-            const ch = p.cheapest || {};
-            const hotel = matchTourHotel(HOTELS, ch.hotel_name);
-            const rate = hotel ? fmtRating(hotel) : "нет данных";
-            const loc = hotel ? beachWords((hotel.distances || {}).beach).short : "нет данных";
-            return (
-              <tr>
-                <td>{p.route || p.name_ru}</td>
-                <td>{p.departure_date}</td>
-                <td class="num">{p.nights}</td>
-                <td class="num">{money(p.price_for_two_rub)}</td>
-                <td>{hotel ? <a href={hotelHref(hotel.id)}>{hotel.name}</a> : (ch.hotel_name || "—")}</td>
-                <td>{rate}</td>
-                <td>{loc}</td>
-                <td class="num">{ch.quota != null ? ch.quota : "—"}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+  <section class="mt-8" id="hotel-explorer">
+    <div class="glass sticky top-[4.5rem] z-20 mb-5 flex flex-wrap items-center gap-2 p-3" id="hotel-filters">
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Место">
+        {[["", "Все места"], ["pattaya", "Паттайя"], ["ko_larn", "Ко Лан"], ["ko_samet", "Ко Самет"], ["ko_chang", "Ко Чанг"], ["bangkok", "Бангкок"]].map(([v, l]) => (
+          <button type="button" data-dest={v} aria-pressed={v === "" ? "true" : "false"} class:list={["filt-btn rounded-full px-3 py-1.5 text-sm font-medium", v === "" ? "bg-leaf-600 text-sand-50 shadow" : "bg-white/80 text-ink-soft ring-1 ring-leaf-600/20 hover:bg-leaf-50"]}>{l}</button>
+        ))}
+      </div>
+      <label class="inline-flex items-center gap-2 text-sm text-muted">
+        Звёзды
+        <select data-stars class="rounded-xl border border-leaf-600/25 bg-white/90 px-2 py-1.5 text-sm text-ink">
+          <option value="">любые</option>
+          <option value="5">5*</option>
+          <option value="4">4* и выше</option>
+          <option value="3">3* и выше</option>
+          <option value="2">2* и выше</option>
+        </select>
+      </label>
+      <label class="inline-flex items-center gap-2 text-sm text-muted">
+        Цена до
+        <select data-price class="rounded-xl border border-leaf-600/25 bg-white/90 px-2 py-1.5 text-sm text-ink">
+          <option value="">любая</option>
+          <option value="250000">250 000 ₽</option>
+          <option value="300000">300 000 ₽</option>
+          <option value="400000">400 000 ₽</option>
+          <option value="500000">500 000 ₽</option>
+        </select>
+      </label>
+      <label class="inline-flex items-center gap-2 text-sm text-muted">
+        Питание
+        <select data-meals class="rounded-xl border border-leaf-600/25 bg-white/90 px-2 py-1.5 text-sm text-ink">
+          <option value="">любое</option>
+          <option value="BB">завтраки</option>
+          <option value="HB">полупансион</option>
+          <option value="FB">полный пансион</option>
+          <option value="AI">всё включено</option>
+          <option value="AO">без питания</option>
+        </select>
+      </label>
+      <label class="inline-flex items-center gap-1.5 text-sm text-muted">
+        <input type="checkbox" data-rated /> только с оценкой
+      </label>
+      <p class="ml-auto text-sm text-muted" data-count></p>
     </div>
-  </section>
-
-  <section class="mt-10">
-    <h2 class="section-title mb-3">Все отели — фильтры</h2>
-    <HotelExplorer client:load hotels={HOTELS} hist={HPH} />
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="hotel-grid">
+      {HOTELS.map((h: any) => {
+        const p = (h.min_offer && h.min_offer.price_for_two_rub) || nightRub(h) || "";
+        return (
+          <div
+            class="hotel-item"
+            data-dest={h.destination || ""}
+            data-stars={h.stars || ""}
+            data-price={p}
+            data-meals={(h.meals || []).join(" ")}
+            data-rating={h.rating && h.rating.score != null ? "1" : "0"}
+            data-tour={h.is_tour_hotel ? "1" : "0"}
+          >
+            <HotelCard h={h} series={findHotelSeries(HPH, h.id)} />
+          </div>
+        );
+      })}
+    </div>
+    <p class="muted mt-4 hidden" data-empty>Нет отелей по фильтру.</p>
   </section>
 </BaseLayout>
+<script>
+  function bind() {
+    const root = document.getElementById("hotel-explorer");
+    if (!root || (root as any)._bound) return;
+    (root as any)._bound = true;
+    const items = Array.from(root.querySelectorAll<HTMLElement>(".hotel-item"));
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dest]"));
+    const stars = root.querySelector<HTMLSelectElement>("[data-stars]")!;
+    const price = root.querySelector<HTMLSelectElement>("[data-price]")!;
+    const meals = root.querySelector<HTMLSelectElement>("[data-meals]")!;
+    const rated = root.querySelector<HTMLInputElement>("[data-rated]")!;
+    const count = root.querySelector("[data-count]")!;
+    const empty = root.querySelector("[data-empty]")!;
+    let dest = "";
+    function apply() {
+      let n = 0;
+      const minStars = stars.value ? Number(stars.value) : 0;
+      const maxPrice = price.value ? Number(price.value) : 0;
+      const meal = meals.value;
+      items.forEach((el) => {
+        const okDest = !dest || el.dataset.dest === dest;
+        const st = Number(el.dataset.stars || 0);
+        const okStars = !minStars || st >= minStars;
+        const pr = Number(el.dataset.price || 0);
+        const okPrice = !maxPrice || (pr && pr <= maxPrice);
+        const okMeals = !meal || (el.dataset.meals || "").split(" ").includes(meal);
+        const okRated = !rated.checked || el.dataset.rating === "1";
+        const show = okDest && okStars && okPrice && okMeals && okRated;
+        el.classList.toggle("hidden", !show);
+        if (show) n += 1;
+      });
+      count.textContent = "Показано: " + n;
+      empty.classList.toggle("hidden", n > 0);
+    }
+    btns.forEach((b) => {
+      b.className = "filt-btn rounded-full px-3 py-1.5 text-sm font-medium transition " + (b.dataset.dest === "" ? "bg-leaf-600 text-sand-50 shadow" : "bg-white/80 text-ink-soft ring-1 ring-leaf-600/20 hover:bg-leaf-50");
+      b.addEventListener("click", () => {
+        dest = b.dataset.dest || "";
+        btns.forEach((x) => {
+          const on = x.dataset.dest === dest;
+          x.setAttribute("aria-pressed", String(on));
+          x.className = "filt-btn rounded-full px-3 py-1.5 text-sm font-medium transition " + (on ? "bg-leaf-600 text-sand-50 shadow" : "bg-white/80 text-ink-soft ring-1 ring-leaf-600/20 hover:bg-leaf-50");
+        });
+        apply();
+      });
+    });
+    [stars, price, meals, rated].forEach((el) => el.addEventListener("change", apply));
+    apply();
+  }
+  bind();
+  document.addEventListener("astro:page-load", bind);
+</script>

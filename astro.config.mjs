@@ -7,6 +7,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "never",
   build: { format: "file" },
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],

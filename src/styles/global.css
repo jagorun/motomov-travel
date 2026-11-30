@@ -17,7 +17,7 @@
   --color-gold-500: #b8860b;
   --color-berry-500: #8a3d5c;
   --color-warn: #7a3030;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --radius-card: 1.35rem;
   --shadow-glass: 0 18px 48px -18px rgba(40, 55, 40, 0.28), 0 2px 6px rgba(40, 55, 40, 0.06);
 }
@@ -124,3 +124,26 @@
 .leaflet-popup-content-wrapper { border-radius: 1rem !important; }
 .leaflet-popup-content { margin: .9rem 1rem !important; font-family: var(--font-sans); }
 .leaflet-container { font-family: var(--font-sans); }
+
+
+@layer components {
+  .hero-car { position: relative; border-radius: 1.6rem; overflow: hidden; box-shadow: var(--shadow-glass); }
+  .hero-car .progress { position: absolute; left: 0; top: 0; z-index: 20; height: 3px; width: 100%; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, transparent, #f7f4ea, transparent); pointer-events: none; }
+  .hero-track { display: grid; }
+  .hero-slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  .hero-slide.is-active { visibility: visible; opacity: 1; animation: heroIn .55s cubic-bezier(.22,1,.36,1) forwards; }
+  .hero-slide.is-leaving { visibility: visible; animation: heroOut .35s ease forwards; pointer-events: none; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes heroOut { from { opacity: 1; } to { opacity: 0; } }
+  .hero-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; }
+  .hero-btn { appearance: none; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.15); color: #f7f4ea; width: 2.4rem; height: 2.4rem; border-radius: 999px; cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .hero-btn:hover { background: rgba(255,255,255,.28); }
+  .hero-dots { display: flex; gap: .45rem; justify-content: center; flex: 1; flex-wrap: wrap; }
+  .hero-dots .dot { width: .65rem; height: .65rem; border-radius: 999px; border: 0; padding: 0; background: rgba(255,255,255,.4); cursor: pointer; }
+  .hero-dots .dot[aria-current="true"] { background: #f7f4ea; transform: scale(1.15); }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide.is-active, .hero-slide.is-leaving { animation: none; }
+    .hero-slide.is-active { opacity: 1; transform: none; }
+    .hero-slide.is-leaving { visibility: hidden; }
+  }
+}

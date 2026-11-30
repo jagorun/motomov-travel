@@ -39,9 +39,9 @@ export const PLACE_INTRO: Record<string, { how: string; beaches: string; h1: str
   },
   ko_chang: {
     h1: "Ко Чанг",
-    bio: "Дальше по побережью. Внутри пакета BG — официальное комбо. От Самета прямого парома нет.",
-    how: "Из Бангкока — автобус/ван до пирса и паром (Boonsiri, SWB и др., см. трансферы). От Самета прямого парома нет: сначала на материк в Ban Phe, дальше вдоль побережья до пирса Ко Чанга.",
-    beaches: "Западное побережье — основная курортная полоса. Отдельный рейтинг пляжей в этой съёмке не делали.",
+    bio: "В этом маршруте острова нет — запасной вариант, если комбо с Чангом всё же понадобится.",
+    how: "Официальное комбо BG «Паттайя — Ко Чанг — Бангкок». От Самета прямого парома нет.",
+    beaches: "Западное побережье — основная курортная полоса.",
   },
 };
 
@@ -177,6 +177,50 @@ export function toursForHotel(packages: any[], hotel: any): any[] {
 
 export function bagPackages(list: any[]): any[] {
   return (list || []).filter((p) => p.baggage !== false);
+}
+
+
+export const MEAL_RU: Record<string, string> = {
+  AO: "без питания",
+  BB: "завтраки",
+  HB: "полупансион",
+  FB: "полный пансион",
+  AI: "всё включено",
+  UAI: "ультра всё включено",
+};
+
+export function mergeHotels(curated: any[], catalog: any): any[] {
+  const items: any[] = (catalog && catalog.items) || [];
+  const byId = new Map<string, any>();
+  (curated || []).forEach((h) => byId.set(h.id, { ...h }));
+  items.forEach((b) => {
+    if (b.existing && byId.has(b.id)) {
+      const h = byId.get(b.id);
+      h.bg_id = b.bg_id;
+      h.is_tour_hotel = true;
+      if (h.stars == null) h.stars = b.stars;
+      h.min_offer = b.min_offer;
+      h.bg_offers = b.offers;
+      h.meals = b.meals;
+    } else if (!b.existing && !byId.has(b.id)) {
+      byId.set(b.id, {
+        id: b.id,
+        name: b.name,
+        destination: b.destination,
+        area: b.area,
+        stars: b.stars,
+        is_tour_hotel: true,
+        bg_id: b.bg_id,
+        bg_name: b.bg_name,
+        meals: b.meals,
+        min_offer: b.min_offer,
+        bg_offers: b.offers,
+        source_only: "bg",
+        checked_at: b.checked_at,
+      });
+    }
+  });
+  return Array.from(byId.values());
 }
 
 export function hotelList(data: any): any[] {
