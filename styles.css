@@ -227,7 +227,7 @@ body.modal-open{overflow:hidden}
 #reviews-fresh .review:first-of-type,
 #reviews-archive .review:first-of-type{margin-top:.25rem}
 
-/* Destination switcher (Анталия / Таиланд) */
+/* Destination / in-page nav */
 .header-navs{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
 .dest-nav{display:flex;gap:.35rem;flex-wrap:wrap}
 .dest-nav a{
@@ -255,3 +255,20 @@ body.modal-open{overflow:hidden}
 .hotel.static:hover{background:transparent}
 .gap-list{margin:.4rem 0 0 1.1rem;color:var(--muted);font-size:.9rem}
 .gap-list li+li{margin-top:.35rem}
+
+
+/* Thailand trip: tables and price chart */
+.price-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.7rem}
+.price-table th,.price-table td{padding:.35rem .45rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.price-table th{color:var(--accent);font-weight:600}
+.price-table td.num,.price-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-table tr.in-window td{background:rgba(44,107,60,.06)}
+.price-table tr.preferred td{background:rgba(44,107,60,.12);font-weight:600}
+.price-table caption{caption-side:top;text-align:left;color:var(--muted);font-size:.82rem;margin-bottom:.35rem}
+.chart-wrap{margin-top:.9rem;overflow-x:auto}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.5rem;font-size:.78rem;color:var(--muted)}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.3rem}
+.badge-ok{display:inline-block;font-size:.7rem;padding:.05rem .4rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:.3rem}
+.badge-no{display:inline-block;font-size:.7rem;padding:.05rem .4rem;border-radius:999px;background:rgba(120,40,40,.1);color:#7a3030;margin-left:.3rem}
+footer.site a{color:var(--accent)}
+footer.site code{font-size:.78rem}
