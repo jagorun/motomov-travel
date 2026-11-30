@@ -47,58 +47,173 @@
     });
   });
 
-  async function renderHome() {
-    const [cmp, sc, hotels] = await Promise.all([
-      getJson("comparison.json"), getJson("scenarios.json"), getJson("hotels.json")
-    ]);
-    const exact = cmp.if_depart_exactly_06_02_15_nights || {};
-    const top = (cmp.top3_15_or_16_nights_in_window || [])[0] || {};
-    const rec = (sc.items || []).find((x) => x.id === sc.recommended_id) || (sc.items || [])[0];
-    set("home-answers", `
-      <a class="card" href="/tour">
-        <p class="answer-kicker">Что купить</p>
-        <h3>Тур Библио-Глобус в Паттайю</h3>
-        <p>Пакет с багажом, за двоих. На 06.02 и 15 ночей (обратно 22.02): <b>${esc(money(exact.total_rub_for_two))}</b>. Дешевле, если вылететь 05.02: <b>${esc(money(top.total_rub_for_two))}</b>.</p>
-        <p class="meta">${esc(exact.includes || "")}. ${esc(top.title ? "Лидер окна: " + top.title : "")}</p>
-      </a>
-      <a class="card" href="/budget">
-        <p class="answer-kicker">Сколько стоит</p>
-        <h3>Итог на двоих по сценариям</h3>
-        <p>В бюджете только посчитанные статьи: тур, паромы, известные отели на островах. Еда не выдумана и в сумму не входит.</p>
-        <p class="meta">Рекомендуемый сценарий: Паттайя + день на Ко Лан.</p>
-      </a>
-      <a class="card" href="/route">
-        <p class="answer-kicker">Куда ехать</p>
-        <h3>${esc((rec && rec.title) || "Паттайя как база")}</h3>
-        <p>${esc((rec && rec.why) || "Ко Лан — день из Паттайи. Самет и Чанг — комбо BG или свои отели после согласования.")}</p>
-        <p class="meta"><span class="chip">Паттайя</span><span class="chip">Ко Лан</span><span class="chip">Ко Самет</span></p>
-      </a>`);
-    const ranked = hotelList(hotels).filter((h) => h.top_score && h.top_score.value != null)
-      .sort((a, b) => b.top_score.value - a.top_score.value)
-      .slice(0, 3);
-    const topHtml = ranked.map((h) => `<a class="put-road" href="/hotels#${esc(h.id)}">
-        <span class="put-road-label">${esc(DEST[h.destination] || h.destination)}${h.is_tour_hotel ? " · отель тура" : ""}</span>
-        <strong>${esc(h.name)}</strong>
-        <span>Оценка топа ${esc(h.top_score.value)} · отзывы ${fmtRating(h)}${locLabel(h)}</span>
-      </a>`).join("");
-    set("home-hotels", `${topHtml || '<p class="muted">Нет отелей с оценкой.</p>'}
-      <a class="more-link" href="/hotels">Топ по островам, отели туров и фильтры →</a>`);
+  const PLACE_RU = {
+    pattaya: "Паттайя / Джомтьен",
+    ko_larn: "Ко Лан",
+    ko_samet: "Ко Самет",
+    ko_chang: "Ко Чанг",
+    bangkok: "Бангкок"
+  };
+  const PLACE_PIERS = {
+    pattaya: ["bali_hai_pier"],
+    ko_larn: ["bali_hai_pier", "na_ban_pier", "tawaen_pier"],
+    ko_samet: ["ban_phe_pier", "nuan_thip_ban_phe", "na_dan_pier", "nuanthip_wongduan"],
+    ko_chang: ["ao_thammachat_pier", "ao_sapparot_pier", "centrepoint_pier"],
+    bangkok: ["suvarnabhumi", "ekkamai_bus"]
+  };
+  function hotelSlug(id) { return String(id || "").replace(/_/g, "-"); }
+  function hotelHref(id) { return "/hotels/" + hotelSlug(id); }
+  function placeTitle(dest, area) {
+    const base = PLACE_RU[dest] || dest || "";
+    if (area && dest === "pattaya") return area === "Джомтьен" ? "Паттайя / Джомтьен" : ("Паттайя" + (area ? " · " + area : ""));
+    return area ? base + " · " + area : base;
+  }
+  function beachWords(d) {
+    if (!d || d.meters == null) return { short: "до пляжа: нет данных", detail: "" };
+    const m = d.meters;
+    let short;
+    if (m <= 50) short = "у пляжа";
+    else if (m <= 200) short = "близко к пляжу";
+    else if (m <= 700) short = "до пляжа пешком";
+    else if (m <= 1500) short = "до пляжа дальше пешком";
+    else short = "до пляжа далеко";
+    return { short: short + " (" + (d.label || (m + " м")) + ")", detail: d.method ? d.method : "" };
+  }
+  function mealsFromRoom(room) {
+    const u = String(room || "").toUpperCase();
+    if (!u) return "питание: нет данных";
+    if (/\bAO\b/.test(u) || /\bRO\b/.test(u)) return "без питания (AO)";
+    if (/\bBB\b/.test(u)) return "завтраки (BB)";
+    if (/\bHB\b/.test(u)) return "полупансион (HB)";
+    if (/\bFB\b/.test(u)) return "полный пансион (FB)";
+    if (/\bAI\b/.test(u) || /ALL\s*INCLUSIVE/.test(u)) return "всё включено (AI)";
+    return "питание: как в тарифе «" + room + "»";
+  }
+  function findTourSeries(hist, pack) {
+    const list = (hist && hist.series) || [];
+    if (!pack) return null;
+    return list.find((s) => String(s.id_price) === String(pack.id_price) && s.departure_date === pack.departure_date && Number(s.nights) === Number(pack.nights)) || null;
+  }
+  function findHotelSeries(hist, hotelId) {
+    const list = (hist && hist.series) || [];
+    return list.find((s) => s.hotel_id === hotelId || s.id === hotelId) || null;
+  }
+  function sparkAndDelta(points, key) {
+    const C = window.TravelCharts;
+    if (!C) return "";
+    const delta = C.priceDelta(points, key);
+    return `<div class="spark-row">${C.sparkline(points, key)}<span class="${delta.cls}">${esc(delta.text)}</span></div>`;
+  }
+  function mountChart(id, series, opts) {
+    const C = window.TravelCharts;
+    if (!C) return;
+    const el = document.getElementById(id);
+    if (el) C.render(el, series, opts);
+  }
+  function toursForHotel(packages, hotel) {
+    const aliases = [hotel.name].concat(hotel.name_aliases || []).map(normHotelName).filter(Boolean);
+    return (packages || []).filter((p) => {
+      const ch = p.cheapest || {};
+      const blob = normHotelName((ch.split || "") + " " + (ch.hotel_name || ""));
+      return aliases.some((a) => blob.indexOf(a) !== -1);
+    });
   }
 
-  function tourCard(p, badge) {
+  async function renderHome() {
+    const [cmp, sc, hotels, tours, hist] = await Promise.all([
+      getJson("comparison.json"), getJson("scenarios.json"), getJson("hotels.json"),
+      getJson("tours.json"), getJson("price_history.json")
+    ]);
+    const top = (cmp.top3_15_or_16_nights_in_window || [])[0] || {};
+    const exact = cmp.if_depart_exactly_06_02_15_nights || {};
+    const rec = (sc.items || []).find((x) => x.id === sc.recommended_id) || (sc.items || [])[0];
+    const pack = bagPackages(tours.packages).find((p) => p.departure_date === top.departure_date && p.nights === top.nights && (p.cheapest && (p.cheapest.split || p.cheapest.hotel_name) || "").indexOf("PALETTE") !== -1) ||
+      bagPackages(tours.packages).find((p) => p.departure_date === "05.02.2027" && p.nights === 15 && p.id_price === "121129438237");
+    const series = findTourSeries(hist, pack);
+    set("home-best", `
+      <p class="hero-kicker">Лучший тур в окне 21/22 февраля</p>
+      <p class="price hero-price">${esc(money(top.total_rub_for_two))}</p>
+      <p class="hero-lead">${esc(top.title || "")}</p>
+      <p class="muted">${esc(top.includes || "")}${top.quota != null ? " · квота " + esc(top.quota) : ""}</p>
+      ${series ? sparkAndDelta(series.points, "price_for_two_rub") : ""}
+      <p class="meta">Источник цены: <a href="${esc(top.source)}" target="_blank" rel="noopener noreferrer">bgoperator.ru</a> · проверка ${esc(top.checked_at || "30.11.2026")} (Europe/Moscow)</p>
+      <div class="hero-actions">
+        <a class="btn" href="/tour">Смотреть тур</a>
+        <a class="ghost-btn" href="/hotels">Отели</a>
+        <a class="ghost-btn" href="/map">Карта</a>
+      </div>
+      <details class="fold">
+        <summary>Если вылет именно 06.02 — подробнее</summary>
+        <p>Пакет на 06.02 и 15 ночей (обратно 22.02): <b>${esc(money(exact.total_rub_for_two))}</b>. ${esc(exact.includes || "")}${exact.quota != null ? ", квота " + esc(exact.quota) : ""}. ${esc(exact.note || "")}</p>
+        ${sourceLine(exact.source, "проверка " + (exact.checked_at || "30.11.2026"))}
+      </details>`);
+    set("home-answers", `
+      <a class="card icon-card" href="/tour">
+        <span class="icon-badge" aria-hidden="true">✈</span>
+        <p class="answer-kicker">Тур</p>
+        <h3>Что купить в BG</h3>
+        <p>Лучший в окне: <b>${esc(money(top.total_rub_for_two))}</b> за двоих, вылет ${esc(top.departure_date || "05.02")}, ${esc(top.nights)} ночей.</p>
+      </a>
+      <a class="card icon-card" href="/hotels">
+        <span class="icon-badge" aria-hidden="true">⌂</span>
+        <p class="answer-kicker">Отели</p>
+        <h3>Сначала отель, потом тур</h3>
+        <p>Название, место, отзывы, расстояние до пляжа и пирса. В карточке — подробности и пакеты BG.</p>
+      </a>
+      <a class="card icon-card" href="/map">
+        <span class="icon-badge" aria-hidden="true">◉</span>
+        <p class="answer-kicker">Карта</p>
+        <h3>Отели и паромы</h3>
+        <p>Паттайя, Ко Лан, Ко Самет, Ко Чанг: пирсы, аэропорт BKK, Экамай. Ссылки в Google и Яндекс.</p>
+      </a>
+      <a class="card icon-card" href="/route">
+        <span class="icon-badge" aria-hidden="true">→</span>
+        <p class="answer-kicker">Маршрут</p>
+        <h3>${esc((rec && rec.title) || "Паттайя как база")}</h3>
+        <p>${esc((rec && rec.why) || "Ко Лан — день из Паттайи. Самет и Чанг — комбо BG или свои отели после согласования.")}</p>
+      </a>
+      <a class="card icon-card" href="/transfers">
+        <span class="icon-badge" aria-hidden="true">⛴</span>
+        <p class="answer-kicker">Логистика</p>
+        <h3>Трансферы и паромы</h3>
+        <p>Как доехать до пирсов Ban Phe и Ко Чанга, сколько стоит билет по источникам.</p>
+      </a>
+      <a class="card icon-card" href="/budget">
+        <span class="icon-badge" aria-hidden="true">₽</span>
+        <p class="answer-kicker">Деньги</p>
+        <h3>Бюджет и условия</h3>
+        <p>Только посчитанные статьи. Еда не выдумана. Перед оплатой — условия BG и TDAC.</p>
+      </a>`);
+    const ranked = hotelList(hotels).filter((h) => h.rating && h.rating.score != null)
+      .sort((a, b) => b.rating.score - a.rating.score)
+      .slice(0, 4);
+    const topHtml = ranked.map((h) => {
+      const beach = beachWords((h.distances || {}).beach);
+      return `<a class="put-road" href="${esc(hotelHref(h.id))}">
+        <span class="put-road-label">${esc(placeTitle(h.destination, h.area))}${h.is_tour_hotel ? " · есть в туре BG" : ""}</span>
+        <strong>${esc(h.name)}</strong>
+        <span>${esc(fmtRating(h))} · ${esc(beach.short)}</span>
+      </a>`;
+    }).join("");
+    set("home-hotels", `${topHtml || '<p class="muted">Нет отелей с оценкой.</p>'}`);
+  }
+
+  function tourCard(p, badge, hist) {
     const ch = p.cheapest || {};
+    const series = findTourSeries(hist, p);
     return `<article class="card">
       ${badge ? `<p class="rank">${esc(badge)}</p>` : ""}
       <h3>${esc(p.route || p.name_ru)}</h3>
       <p class="price">${esc(money(p.price_for_two_rub))}</p>
       <p>Вылет ${esc(p.departure_date)}, ${esc(p.nights)} ночей, прилёт в Москву ${esc(p.moscow_back || "—")}</p>
-      <p class="muted">${esc(ch.split || ch.hotel_name || "")}${ch.room ? " · " + esc(ch.room) : ""} · квота ${esc(ch.quota != null ? ch.quota : "—")}</p>
+      <p class="muted">${esc(ch.split || ch.hotel_name || "")}${ch.room ? " · " + esc(ch.room) : ""} · ${esc(mealsFromRoom(ch.room))} · квота ${esc(ch.quota != null ? ch.quota : "—")}</p>
+      ${series ? sparkAndDelta(series.points, "price_for_two_rub") : `<p class="muted tip">Этот вариант в регулярной проверке цен пока не стоит отдельной серией.</p>`}
       ${sourcesFrom(p)}
     </article>`;
   }
 
   async function renderTour() {
-    const [tours, cmp] = await Promise.all([getJson("tours.json"), getJson("comparison.json")]);
+    const [tours, cmp, hist] = await Promise.all([getJson("tours.json"), getJson("comparison.json"), getJson("price_history.json")]);
     const packs = bagPackages(tours.packages);
     const p0602 = packs.find((p) => p.departure_date === "06.02.2027" && p.nights === 15 && p.id_price === "121129438237");
     const p0502 = packs.find((p) => p.departure_date === "05.02.2027" && p.nights === 15 && p.id_price === "121129438237");
@@ -106,10 +221,10 @@
     const chang = packs.find((p) => p.departure_date === "06.02.2027" && p.nights === 15 && p.id_price === "121118103587");
     const cheap = packs.filter((p) => p.in_window_21_22).sort((a, b) => a.price_for_two_rub - b.price_for_two_rub)[0];
     const cards = [
-      p0602 && tourCard(p0602, "ДЛЯ ВЫЛЕТА ИМЕННО 06.02"),
-      p0502 && tourCard(p0502, "ДЕШЕВЛЕ, ВЫЛЕТ 05.02, ОБРАТНО 21.02"),
-      chang && tourCard(chang, "КОМБО С КО ЧАНГОМ"),
-      samet && tourCard(samet, "КОМБО С КО САМЕТОМ")
+      p0602 && tourCard(p0602, "ДЛЯ ВЫЛЕТА ИМЕННО 06.02", hist),
+      p0502 && tourCard(p0502, "ДЕШЕВЛЕ, ВЫЛЕТ 05.02, ОБРАТНО 21.02", hist),
+      chang && tourCard(chang, "КОМБО С КО ЧАНГОМ", hist),
+      samet && tourCard(samet, "КОМБО С КО САМЕТОМ", hist)
     ].filter(Boolean).join("");
     const extra = cheap ? `<p class="muted tip">Самый дешёвый пакет с багажом в окне 21/22 — ${esc(cheap.name_ru)}, вылет ${esc(cheap.departure_date)}, ${esc(cheap.nights)} ночей, ${esc(money(cheap.price_for_two_rub))}. Это уже не 15–16 ночей.</p>` : "";
     set("tour-best", `<div class="grid two">${cards}</div>${extra}`);
@@ -137,7 +252,6 @@
     }).join("");
     set("tour-grid", tables);
   }
-
   async function renderRoute() {
     const sc = await getJson("scenarios.json");
     const html = (sc.items || []).map((s) => {
@@ -199,15 +313,16 @@
   async function renderPlace() {
     const raw = (document.querySelector("#place-body") && document.querySelector("#place-body").dataset.place) || document.body.dataset.page;
     const key = PLACE_KEY[raw] || raw;
-    const [hotels, transport, weather, booking] = await Promise.all([
-      getJson("hotels.json"), getJson("transport.json"), getJson("weather.json"), getJson("booking.json")
+    const [hotels, transport, weather, booking, places, hhist] = await Promise.all([
+      getJson("hotels.json"), getJson("transport.json"), getJson("weather.json"), getJson("booking.json"),
+      getJson("places.json"), getJson("hotel_price_history.json")
     ]);
     const intro = placeIntro(key);
     const list = hotelList(hotels).filter((h) => h.destination === key);
-    const ranked = sortHotels(list.filter((h) => h.top_score && h.top_score.value != null), "top");
-    const hotelHtml = (ranked.length ? ranked : list).map((h) => hotelCard(h)).join("") || "<p class=\"muted\">Отдельный список отелей для этого места в съёмке не собрался.</p>";
+    const ranked = sortHotels(list.filter((h) => h.rating && h.rating.score != null), "rating");
+    const show = (ranked.length ? ranked : list);
+    const hotelHtml = show.map((h) => hotelCard(h, { compact: true, hist: hhist })).join("") || "<p class=\"muted\">Отдельный список отелей для этого места в съёмке не собрался.</p>";
 
-    // routes mentioning this place
     const routes = (transport.routes || []).filter((r) => {
       const blob = (r.from + r.to).toLowerCase();
       const map = { pattaya: "pattaya|паттай", ko_larn: "larn|лан", ko_samet: "samet|самет", ko_chang: "chang|чанг" };
@@ -233,16 +348,29 @@
         (key === "ko_larn" && (n.includes("larn") || n.includes("лан")));
     });
     const sea = (weather.sea_temperature_10y || {})[key];
-
     const bookLinks = (booking.sites || []).map((s) => `<a class="ghost-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join(" ");
 
+    const pierIds = PLACE_PIERS[key] || [];
+    const placePts = (places.places || []).filter((p) => pierIds.indexOf(p.id) !== -1);
+    const noCoord = list.filter((h) => !(h.coordinates && h.coordinates.lat != null));
+    const missingNote = noCoord.length
+      ? `<p class="muted tip">Без маркера (координат в OSM не нашли): ${esc(noCoord.map((h) => h.name).join(", "))}.</p>`
+      : "";
+
     set("place-body", `
-      <section class="card"><h2>Как добраться</h2><p>${esc(intro.how)}</p><p class="meta"><a href="/transfers">Все переезды одним списком</a></p>${trHtml}</section>
-      <section class="card" style="margin-top:1rem"><h2>Отели и где бронировать</h2>
-        <p>Ориентиры «цены от» на 7–22 февраля 2027, 2 взрослых, Google Hotel Search. Перед оплатой сверьте тот же отель на площадке, которая принимает вашу карту.</p>
+      <section class="card"><h2>Как добраться</h2><p>${esc(intro.how)}</p><p class="meta"><a href="/transfers">Все переезды одним списком</a> · <a href="/map">Общая карта</a></p>${trHtml}</section>
+      <section class="card" style="margin-top:1rem">
+        <h2>Карта местности</h2>
+        <p class="muted">Пирсы и отели, у которых есть координаты OSM. Слой «что рядом» через Overpass в этой съёмке не получен.</p>
+        <div id="place-map" class="mini-map"></div>
+        ${missingNote}
+        <p class="source">Координаты: ${esc(places.note || "OpenStreetMap Nominatim")}, проверка ${esc(places.checked_at || "30.11.2026")}.</p>
+      </section>
+      <section style="margin-top:1rem">
+        <div class="section-head"><h2>Отели здесь</h2><a class="ghost-btn" href="/hotels">Все отели</a></div>
+        <p class="muted">Сначала отель — отзывы и расположение. Пакеты BG и подробности на странице отеля. Перед оплатой сверьте площадку, которая принимает вашу карту.</p>
         <div style="margin:.6rem 0">${bookLinks}</div>
-        ${hotelHtml}
-        ${sourcesFrom({ source: hotels.source_used ? null : null })}
+        <div class="hotel-grid">${hotelHtml}</div>
         <p class="source">${esc(hotels.source_used || "")} ${CHECK}</p>
         <p class="meta">${esc(booking.deposit_note || "")}</p>
       </section>
@@ -252,8 +380,16 @@
         ${wx ? `<p>Архив Open-Meteo, февраль 2026 (не прогноз на 2027): средняя ${esc(wx.mean_c)} °C, осадки ${esc(wx.precip_sum_mm)} мм.</p>${sourceLine(wx.source)}` : ""}
         <p class="meta"><a href="/route">Вернуться к сценариям маршрута</a></p>
       </section>`);
+    if (window.TravelMap) {
+      window.TravelMap.init(document.getElementById("place-map"), {
+        places: placePts,
+        allPlaces: places.places || [],
+        hotels: list,
+        hotelHref: hotelHref,
+        maxZoom: 13
+      });
+    }
   }
-
   async function renderTransfers() {
     const tr = await getJson("transport.json");
     const html = (tr.routes || []).map((r) => {
@@ -376,46 +512,6 @@
     return d.toLocaleString("ru-RU", { timeZone: "Europe/Moscow", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Europe/Moscow";
   }
 
-  function renderChart(series) {
-    const width = 760, height = 280, padL = 64, padR = 16, padT = 16, padB = 48;
-    const allPoints = [];
-    series.forEach((s, i) => {
-      (s.points || []).forEach((p) => {
-        if (p.at && p.price_for_two_rub != null) allPoints.push({ t: new Date(p.at).getTime(), y: p.price_for_two_rub, i });
-      });
-    });
-    if (!allPoints.length) return `<p class="muted tip">Нет точек для графика.</p>`;
-    const times = allPoints.map((p) => p.t);
-    const ys = allPoints.map((p) => p.y);
-    let tMin = Math.min.apply(null, times), tMax = Math.max.apply(null, times);
-    if (tMin === tMax) { tMin -= 86400000; tMax += 86400000; }
-    const yMin0 = Math.min.apply(null, ys), yMax0 = Math.max.apply(null, ys);
-    const pad = Math.max(2000, Math.round((yMax0 - yMin0) * 0.12) || 2000);
-    const yMin = Math.max(0, yMin0 - pad), yMax = yMax0 + pad;
-    const xOf = (t) => padL + ((t - tMin) / (tMax - tMin)) * (width - padL - padR);
-    const yOf = (y) => padT + (1 - (y - yMin) / (yMax - yMin)) * (height - padT - padB);
-    let grid = "";
-    for (let i = 0; i <= 4; i++) {
-      const val = yMin + (yMax - yMin) * (i / 4);
-      const y = yOf(val);
-      grid += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="rgba(44,107,60,.15)" />`;
-      grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5c645c">${esc(Math.round(val).toLocaleString("ru-RU"))}</text>`;
-    }
-    const lines = series.map((s, i) => {
-      const pts = (s.points || []).filter((p) => p.at && p.price_for_two_rub != null);
-      if (!pts.length) return "";
-      const color = CHART_COLORS[i % CHART_COLORS.length];
-      const d = pts.map((p, idx) => `${idx ? "L" : "M"}${xOf(new Date(p.at).getTime()).toFixed(1)} ${yOf(p.price_for_two_rub).toFixed(1)}`).join(" ");
-      const dots = pts.map((p) => `<circle cx="${xOf(new Date(p.at).getTime()).toFixed(1)}" cy="${yOf(p.price_for_two_rub).toFixed(1)}" r="4" fill="${color}"><title>${esc(s.label)}: ${esc(money(p.price_for_two_rub))}</title></circle>`).join("");
-      return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" />${dots}`;
-    }).join("");
-    const legend = series.map((s, i) => `<span><i style="background:${CHART_COLORS[i % CHART_COLORS.length]}"></i>${esc(s.label)}</span>`).join("");
-    const onePoint = allPoints.length <= series.filter((s) => (s.points || []).length).length;
-    return `<div class="chart-wrap"><svg viewBox="0 0 ${width} ${height}" width="100%" height="280" role="img" aria-label="Динамика цен">${grid}${lines}</svg>
-      <div class="chart-legend">${legend}</div>
-      ${onePoint ? `<p class="muted tip">Пока по каждой серии одна съёмка — линия появится со второй точки.</p>` : ""}</div>`;
-  }
-
   async function renderStats() {
     const hist = await getJson("price_history.json");
     const series = (hist.series || []).filter((s) => s.tracked !== false);
@@ -424,7 +520,7 @@
       const pts = s.points || [];
       const last = pts[pts.length - 1];
       const prev = pts.length > 1 ? pts[pts.length - 2] : null;
-      let delta = "— (первая точка)";
+      let delta = "пока не с чем сравнить";
       if (prev && last && prev.price_for_two_rub != null && last.price_for_two_rub != null) {
         const d = last.price_for_two_rub - prev.price_for_two_rub;
         delta = (d > 0 ? "+" : "") + money(d);
@@ -433,40 +529,53 @@
       return `<tr><td>${esc(s.label)} ${badge}</td><td class="num">${esc(money(s.last_price_for_two_rub))}</td><td class="num">${esc(delta)}</td><td>${esc(formatAt(s.last_checked_at))}</td><td class="num">${esc(pts.length)}</td></tr>`;
     }).join("");
     let hotelBlock = "";
+    let hotelSeries = [];
     try {
       const hh = await getJson("hotel_price_history.json");
       const hs = (hh.series || []).filter((s) => s.tracked !== false);
+      hotelSeries = hs;
       const hrows = hs.map((s) => {
         const pts = s.points || [];
-        return `<tr><td>${esc(s.name || s.id)}</td><td class="num">${esc(s.last_price_per_night_rub != null ? money(s.last_price_per_night_rub) + " / ночь" : "—")}</td><td>${esc(formatAt(s.last_checked_at))}</td><td class="num">${esc(pts.length)}</td></tr>`;
+        const dlt = window.TravelCharts ? window.TravelCharts.priceDelta(pts, "price_per_night_rub") : { text: "—" };
+        return `<tr><td>${esc(s.name || s.id)}</td><td class="num">${esc(s.last_price_per_night_rub != null ? money(s.last_price_per_night_rub) + " / ночь" : "—")}</td><td>${esc(dlt.text)}</td><td>${esc(formatAt(s.last_checked_at))}</td><td class="num">${esc(pts.length)}</td></tr>`;
       }).join("");
-      const chartSeries = hs.filter((s) => (s.points || []).length).slice(0, 8).map((s) => ({
-        label: s.name || s.id,
-        points: (s.points || []).map((p) => ({ at: p.at, price_for_two_rub: p.price_per_night_rub }))
-      }));
       const awaiting = (hh.awaiting_price || []).map((a) => esc(a.name || a.id)).join(", ");
       hotelBlock = `<h2 style="margin-top:1.6rem">Отели, цена за ночь</h2>
         <p class="muted">${esc(hh.note || "")}</p>
         <p class="muted tip">Обновление: <code>python3 scripts/check_hotel_prices.py --from-snapshot snapshot.json</code></p>
+        <div id="chart-hotels" class="chart-host"></div>
         <table class="price-table"><caption>Снимок на 07–22.02.2027, 2 взрослых, «цены от» где указано</caption>
-          <thead><tr><th>Отель</th><th class="num">Цена</th><th>Проверено</th><th class="num">Точек</th></tr></thead>
+          <thead><tr><th>Отель</th><th class="num">Цена</th><th>Изменение</th><th>Проверено</th><th class="num">Точек</th></tr></thead>
           <tbody>${hrows}</tbody></table>
-        ${renderChart(chartSeries)}
         ${awaiting ? `<p class="muted tip">Ждут первую цену (отели туров BG): ${awaiting}.</p>` : ""}`;
     } catch (e) {
       hotelBlock = `<p class="muted tip">Историю цен отелей загрузить не удалось: ${esc(e && e.message ? e.message : e)}</p>`;
     }
 
     set("stats-body", `<p class="muted">${esc(hist.note || "")}</p>
-      <p class="muted tip">Туры: <code>python3 scripts/check_prices.py</code>. Отели: <code>python3 scripts/check_hotel_prices.py --from-snapshot snapshot.json</code></p>
+      <p class="muted tip">${esc(window.TravelCharts ? window.TravelCharts.HISTORY_NOTE : "")} Туры: <code>python3 scripts/check_prices.py</code>. Отели: <code>python3 scripts/check_hotel_prices.py --from-snapshot snapshot.json</code></p>
       <div class="kv"><span>USD / EUR / THB (ЦБ, дата курса ${esc(fx.cbr_date || "—")})</span><b>${esc(fx.usd_rub)} / ${esc(fx.eur_rub)} / ${esc(fx.thb_rub)}</b></div>
       ${sourceLine(fx.source)}
       <h2>Туры BG, за двоих</h2>
-      <table class="price-table"><caption>Ключевые варианты, за двоих</caption>
+      <div id="chart-tours" class="chart-host"></div>
+      <table class="price-table"><caption>Ключевые варианты, за двоих, ₽</caption>
         <thead><tr><th>Вариант</th><th class="num">Цена</th><th class="num">Δ</th><th>Проверено</th><th class="num">Точек</th></tr></thead>
         <tbody>${tableRows}</tbody></table>
-      ${renderChart(series)}
       ${hotelBlock}`);
+    const tourChart = series.map((s, i) => ({
+      label: s.label,
+      color: (window.TravelCharts && window.TravelCharts.COLORS[i % 10]),
+      points: s.points
+    }));
+    mountChart("chart-tours", tourChart, { key: "price_for_two_rub", aria: "Цены туров BG за двоих по датам проверки" });
+    if (hotelSeries.length) {
+      const hotelChart = hotelSeries.filter((s) => (s.points || []).length).slice(0, 8).map((s, i) => ({
+        label: s.name || s.id,
+        color: (window.TravelCharts && window.TravelCharts.COLORS[i % 10]),
+        points: s.points
+      }));
+      mountChart("chart-hotels", hotelChart, { key: "price_per_night_rub", aria: "Цены отелей за ночь по датам проверки" });
+    }
   }
 
   function hotelList(data) {
@@ -518,45 +627,39 @@
       return aliases.some((a) => a && (n === a || n.indexOf(a) !== -1 || a.indexOf(n) !== -1));
     }) || null;
   }
-  function hotelCard(h) {
+
+  function hotelCard(h, opts) {
+    opts = opts || {};
     const price = nightRub(h);
     const priceNote = (h.price && (h.price.price_per_night_note || "")) || h.price_note || "";
-    const chips = [
-      h.is_tour_hotel ? '<span class="chip">отель тура BG</span>' : "",
-      h.area ? `<span class="chip">${esc(h.area)}</span>` : "",
-      (h.top_score && h.top_score.incomplete) ? '<span class="chip warn">оценка неполная</span>' : ""
-    ].filter(Boolean).join(" ");
+    const beach = beachWords((h.distances || {}).beach);
+    const pier = (h.distances || {}).pier;
     const r = h.rating;
-    const reviews = h.review_summary
-      ? `<p><b>Плюсы.</b> ${esc((h.review_summary.pros || []).join(" "))}</p>
-         <p><b>Минусы.</b> ${esc((h.review_summary.cons || []).join(" ") || "в этой съёмке отдельно не выделены")}</p>
-         ${(h.review_summary.quotes || []).slice(0, 2).map((q) => `<blockquote class="quote">«${esc(q.text)}»<cite>${esc([q.author, q.source].filter(Boolean).join(", "))}</cite></blockquote>`).join("")}
-         ${sourceLine(h.review_summary.source)}`
-      : (h.rating_note ? `<p class="muted">${esc(h.rating_note)}</p>` : '<p class="muted">Выжимки отзывов нет.</p>');
-    const links = (h.booking_links || []).map((l) => `<a class="ghost-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join(" ");
-    const rateLine = r && r.score != null
-      ? `Отзывы: <b>${esc(fmtRating(h))}</b>` + (r.url ? ` · <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">источник</a>` : "")
-      : "Отзывы: <b>нет данных</b>";
-    return `<article class="card" id="${esc(h.id)}" style="margin-top:1rem">
-      <p class="rank">${esc(DEST[h.destination] || h.destination)} ${chips}</p>
+    const rate = r && r.score != null
+      ? `<span class="rate-num">${esc(r.score)}</span><span class="rate-scale">/${esc(r.scale || 10)}</span>`
+      : `<span class="rate-none">нет оценки</span>`;
+    const rateSrc = r && r.score != null
+      ? `${esc(r.reviews_count != null ? r.reviews_count + " отзывов" : "")}${r.platform ? " · " + esc(r.platform) : ""}`
+      : (r && r.label ? esc(r.label) + (r.platform ? " · " + esc(r.platform) : "") + " — общую цифру в этой съёмке не сняли" : "отзывы: нет данных");
+    const hs = opts.hist ? findHotelSeries(opts.hist, h.id) : null;
+    const spark = hs ? sparkAndDelta(hs.points, "price_per_night_rub") : "";
+    const priceLine = price != null
+      ? (esc(money(price)) + " / ночь")
+      : (h.is_tour_hotel ? "цена тура за двоих — на странице отеля" : "цена на даты поездки: нет данных");
+    const chips = [
+      h.is_tour_hotel ? '<span class="chip">есть в туре BG</span>' : "",
+      (h.top_score && h.top_score.incomplete) ? '<span class="chip warn">расстояния неполные</span>' : ""
+    ].filter(Boolean).join(" ");
+    return `<a class="card hotel-teaser" id="${esc(h.id)}" href="${esc(hotelHref(h.id))}">
+      <p class="place-line">${esc(placeTitle(h.destination, h.area))}</p>
       <h3>${esc(h.name)}</h3>
-      ${h.address ? `<p class="muted">${esc(h.address)}</p>` : ""}
-      ${h.tour_role ? `<p>${esc(h.tour_role)}</p>` : ""}
-      <p>${rateLine}</p>
-      ${scoreBar("Топ", h.top_score && h.top_score.value, 10)}
-      ${scoreBar("Удобство", h.location_score && h.location_score.value, 10)}
-      ${h.location_score && h.location_score.note ? `<p class="tip muted">${esc(h.location_score.note)}</p>` : ""}
-      <div class="hotel-meta-list">
-        ${distLine((h.distances || {}).beach, "До пляжа")}
-        ${distLine((h.distances || {}).pier, h.destination === "bangkok" ? "До BTS / транспорта" : "До пирса")}
-        ${distLine((h.distances || {}).shop, "До 7-Eleven")}
-      </div>
-      <p class="price" style="margin-top:.7rem">${price != null ? esc(money(price)) + " / ночь" : "цена на даты поездки: нет данных"}</p>
-      <p class="muted tip">${esc(priceNote)}</p>
-      ${h.price && h.price.link ? sourceLine(h.price.link, (h.price.source || "") + ", " + (h.price.checked_at || "")) : ""}
-      ${reviews}
-      <div style="margin-top:.6rem">${links}</div>
-    </article>`;
+      <div class="teaser-rate">${rate}<span class="rate-src">${rateSrc}</span></div>
+      <p class="loc-plain">${esc(beach.short)}${pier && pier.label ? " · " + esc(pier.label) + (pier.method ? " (" + esc(pier.method) + ")" : "") : ""}</p>
+      <p class="price price-sm">${priceLine}</p>
+      ${spark}
+      ${chips ? `<p class="tags">${chips}</p>` : ""}
+      ${priceNote ? `<p class="muted tip">${esc(priceNote)}</p>` : ""}
+    </a>`;
   }
   function renderHotelFilters(state) {
     const dests = [["", "Все места"], ["pattaya", "Паттайя"], ["ko_larn", "Ко Лан"], ["ko_samet", "Ко Самет"], ["ko_chang", "Ко Чанг"], ["bangkok", "Бангкок"]];
@@ -587,80 +690,279 @@
     });
     return copy;
   }
+
   async function renderHotels() {
-    const [data, tours] = await Promise.all([getJson("hotels.json"), getJson("tours.json")]);
+    const [data, tours, hhist] = await Promise.all([getJson("hotels.json"), getJson("tours.json"), getJson("hotel_price_history.json")]);
     const all = hotelList(data);
     const formula = data.location_score_formula || {};
-    set("formula-box", `<h2>Как считается удобство и топ</h2>
-      <p>${esc(formula.explanation || "")}</p>
-      <p>Веса: пляж 60%, пирс (для Бангкока — BTS) 25%, 7-Eleven 15%. Если поля нет, вес перераспределяется.</p>
-      <p class="muted tip">${esc(formula.top_score || "")}</p>
-      <p class="meta">${esc(data.source_used || "")}</p>`);
-    const state = { dest: "", sort: "top", tour: false, rated: false };
-    const el = document.getElementById("hotel-filters");
+    if (location.hash) {
+      const id = location.hash.slice(1);
+      const hit = all.find((h) => h.id === id);
+      if (hit) { location.replace(hotelHref(hit.id)); return; }
+    }
+    const state = { dest: "", sort: "rating", tour: false, rated: false };
+    const host = document.getElementById("hotel-filters");
+    const formulaBox = document.getElementById("formula-box");
+    if (formulaBox) {
+      formulaBox.innerHTML = `<details class="fold" open>
+        <summary>Как читать оценки — коротко</summary>
+        <p>Сначала смотрите оценку гостей и число отзывов с площадки (Booking.com, Agoda и т.д.) — это живые отзывы. «Удобство расположения» ниже — понятными словами: у пляжа, близко, пешком, далеко. Сводный «топ-балл» вроде 8.74 — не оценка площадки, а наша смесь рейтинга гостей (60%) и расстояний (40%), только если есть цифры.</p>
+        <p class="muted tip">${esc(formula.explanation || "")}</p>
+        <p class="meta">${esc(data.source_used || "")}</p>
+      </details>`;
+    }
     function draw() {
-      if (el) el.innerHTML = renderHotelFilters(state);
       let list = all.slice();
       if (state.dest) list = list.filter((h) => h.destination === state.dest);
       if (state.tour) list = list.filter((h) => h.is_tour_hotel);
       if (state.rated) list = list.filter((h) => h.rating && h.rating.score != null);
       list = sortHotels(list, state.sort);
-      const rankedAll = sortHotels(all.filter((h) => h.top_score && h.top_score.value != null), "top");
-      const overall = rankedAll.slice(0, 3);
-      const destOrder = ["pattaya", "ko_samet", "ko_chang", "ko_larn", "bangkok"];
-      const perDest = destOrder.map((d) => {
-        const top = rankedAll.filter((h) => h.destination === d).slice(0, 3);
-        const title = DEST[d] || d;
-        if (!top.length) {
-          return `<section class="card" style="margin-top:1rem"><h3>Топ, ${esc(title)}</h3><p class="muted">В этой съёмке нет отелей с гостевой оценкой — топ не собираем, чтобы не выдумывать места. Каталог ниже.</p></section>`;
-        }
-        return `<section style="margin-top:1rem"><h3>Топ, ${esc(title)}</h3>${top.map((h) => hotelCard(h)).join("")}</section>`;
+      const tourTop = sortHotels(all.filter((h) => h.is_tour_hotel && h.rating && h.rating.score != null), "rating");
+      const byDest = ["pattaya", "ko_larn", "ko_samet", "ko_chang", "bangkok"].map((d) => {
+        const items = sortHotels(list.filter((h) => h.destination === d && h.rating && h.rating.score != null), state.sort === "price" ? "price" : "rating").slice(0, 4);
+        if (!items.length) return "";
+        return `<section style="margin-top:1.2rem">
+          <div class="section-head"><h2>${esc(PLACE_RU[d])}</h2></div>
+          <div class="hotel-grid">${items.map((h) => hotelCard(h, { hist: hhist })).join("")}</div>
+        </section>`;
       }).join("");
-      const packs = bagPackages(tours.packages).filter((p) => p.in_window_21_22);
-      const tourRows = packs.sort((a, b) => a.price_for_two_rub - b.price_for_two_rub).slice(0, 12).map((p) => {
+      const packs = bagPackages(tours.packages).filter((p) => p.in_window_21_22).sort((a, b) => a.price_for_two_rub - b.price_for_two_rub).slice(0, 8);
+      const tourRows = packs.map((p) => {
         const ch = p.cheapest || {};
         const hotel = matchTourHotel(all, ch.hotel_name);
         const rate = hotel ? fmtRating(hotel) : "нет данных";
-        const loc = hotel && hotel.location_score && hotel.location_score.value != null ? hotel.location_score.value + "/10" : "нет данных";
-        return `<tr>
-          <td>${esc(p.route || p.name_ru)}</td>
-          <td>${esc(p.departure_date)}</td>
-          <td class="num">${esc(p.nights)}</td>
-          <td class="num">${esc(money(p.price_for_two_rub))}</td>
-          <td>${esc(ch.hotel_name || "—")}${ch.room ? "<br><span class='muted'>" + esc(ch.room) + "</span>" : ""}</td>
-          <td>${esc(rate)}</td>
-          <td>${esc(loc)}</td>
-          <td class="num">${esc(ch.quota != null ? ch.quota : "—")}</td>
-        </tr>`;
+        const loc = hotel ? beachWords((hotel.distances || {}).beach).short : "нет данных";
+        const hotelCell = hotel ? `<a href="${esc(hotelHref(hotel.id))}">${esc(hotel.name)}</a>` : esc(ch.hotel_name || "—");
+        return `<tr><td>${esc(p.route || p.name_ru)}</td><td>${esc(p.departure_date)}</td><td class="num">${esc(p.nights)}</td><td class="num">${esc(money(p.price_for_two_rub))}</td><td>${hotelCell}</td><td>${esc(rate)}</td><td>${esc(loc)}</td><td class="num">${esc(ch.quota != null ? ch.quota : "—")}</td></tr>`;
       }).join("");
       set("hotels-body", `
-        <section>
-          <div class="section-head"><h2>Общий топ</h2></div>
-          ${overall.map((h) => hotelCard(h)).join("") || '<p class="muted">Нет отелей с оценкой.</p>'}
-        </section>
-        ${perDest}
+        ${state.dest || state.tour || state.rated ? "" : byDest}
         <section class="card" style="margin-top:1.5rem">
-          <h2>Топ туров BG в окне 21/22 февраля</h2>
-          <p class="muted">Пакеты с багажом, сортировка по цене за двоих. Рейтинг и удобство — у основного отеля пакета, если он есть в базе.</p>
+          <h2>Туры BG в окне 21/22 февраля</h2>
+          <p class="muted">Пакеты с багажом, по цене за двоих. Отель — ссылка на его страницу, не наоборот.</p>
           <table class="price-table">
-            <thead><tr><th>Тур</th><th>Вылет</th><th class="num">Ночей</th><th class="num">За двоих</th><th>Отель</th><th>Отзывы отеля</th><th>Удобство</th><th class="num">Квота</th></tr></thead>
+            <thead><tr><th>Тур</th><th>Вылет</th><th class="num">Ночей</th><th class="num">За двоих</th><th>Отель</th><th>Отзывы отеля</th><th>Расположение</th><th class="num">Квота</th></tr></thead>
             <tbody>${tourRows}</tbody>
           </table>
         </section>
         <section style="margin-top:1.5rem">
-          <div class="section-head"><h2>Каталог</h2></div>
-          ${list.map((h) => hotelCard(h)).join("") || '<p class="muted">Нет отелей по фильтру.</p>'}
+          <div class="section-head"><h2>${state.dest || state.tour || state.rated ? "Под фильтром" : "Все отели"}</h2></div>
+          <div class="hotel-grid">${list.map((h) => hotelCard(h, { hist: hhist })).join("") || '<p class="muted">Нет отелей по фильтру.</p>'}</div>
         </section>`);
-      const bind = (id, fn) => { const n = document.getElementById(id); if (n) n.onchange = fn; };
-      bind("f-dest", (e) => { state.dest = e.target.value; draw(); });
-      bind("f-sort", (e) => { state.sort = e.target.value; draw(); });
-      bind("f-tour", (e) => { state.tour = e.target.checked; draw(); });
-      bind("f-rated", (e) => { state.rated = e.target.checked; draw(); });
+      if (host && !host.dataset.bound) {
+        host.innerHTML = renderHotelFilters(state);
+        host.dataset.bound = "1";
+        const bind = (id, fn) => { const n = document.getElementById(id); if (n) n.onchange = fn; };
+        bind("f-dest", (e) => { state.dest = e.target.value; draw(); });
+        bind("f-sort", (e) => { state.sort = e.target.value; draw(); });
+        bind("f-tour", (e) => { state.tour = e.target.checked; draw(); });
+        bind("f-rated", (e) => { state.rated = e.target.checked; draw(); });
+      }
     }
+    if (host) host.innerHTML = renderHotelFilters(state);
+    const bind = (id, fn) => { const n = document.getElementById(id); if (n) n.onchange = fn; };
+    bind("f-dest", (e) => { state.dest = e.target.value; draw(); });
+    bind("f-sort", (e) => { state.sort = e.target.value; draw(); });
+    bind("f-tour", (e) => { state.tour = e.target.checked; draw(); });
+    bind("f-rated", (e) => { state.rated = e.target.checked; draw(); });
     draw();
-    if (location.hash) {
-      const id = location.hash.slice(1);
-      setTimeout(() => { const n = document.getElementById(id); if (n) n.scrollIntoView({behavior:"smooth", block:"start"}); }, 50);
+  }
+
+  async function renderHotel() {
+    const id = document.body.dataset.hotel;
+    const [data, tours, places, thist, hhist] = await Promise.all([
+      getJson("hotels.json"), getJson("tours.json"), getJson("places.json"),
+      getJson("price_history.json"), getJson("hotel_price_history.json")
+    ]);
+    const all = hotelList(data);
+    const h = all.find((x) => x.id === id);
+    const root = document.getElementById("hotel-page");
+    if (!h) {
+      if (root) root.innerHTML = `<p class="empty">Такого отеля в базе нет. <a href="/hotels">Ко всем отелям</a></p>`;
+      return;
+    }
+    document.title = h.name + " · travel.motomov.ru";
+    const r = h.rating || {};
+    const rs = h.review_summary || {};
+    const beach = beachWords((h.distances || {}).beach);
+    const price = nightRub(h);
+    const hs = findHotelSeries(hhist, h.id);
+    const awaiting = (hhist.awaiting_price || []).find((a) => a.id === h.id || a.hotel_id === h.id);
+    const c = h.coordinates && h.coordinates.lat != null ? h.coordinates : null;
+    const TM = window.TravelMap;
+    let nearHtml = "нет данных";
+    if (c && TM) {
+      const near = TM.nearestPier(c.lat, c.lon, places.places || []);
+      if (near) {
+        nearHtml = TM.fmtMeters(near.meters) + " до " + (near.place.name_ru || near.place.name) + " (по прямой, не маршрут по дороге)";
+      }
+    } else if (!c) {
+      nearHtml = "нет данных — координаты отеля в OSM не нашли";
+    }
+    const storedPier = (h.distances || {}).pier;
+    const officialPier = storedPier && (storedPier.label || (storedPier.meters != null ? storedPier.meters + " м" : ""));
+    const rateBlock = r.score != null
+      ? `<p class="teaser-rate"><span class="rate-num">${esc(r.score)}</span><span class="rate-scale">/${esc(r.scale || 10)}</span>
+           <span class="rate-src">${esc(r.reviews_count != null ? r.reviews_count + " отзывов" : "")}${r.platform ? " · " + esc(r.platform) : ""}${r.label ? " · " + esc(r.label) : ""}</span></p>
+         ${r.url ? sourceLine(r.url, (r.platform || "") + ", проверка " + (r.checked_at || "30.11.2026")) : ""}`
+      : `<p>Общая оценка гостей: <b>нет данных</b>${r.label ? " (" + esc(r.label) + ")" : ""}${r.reviews_count != null ? ", отзывов " + esc(r.reviews_count) : ""}${r.platform ? ", " + esc(r.platform) : ""}.</p>
+         ${r.note ? `<p class="muted tip">${esc(r.note)}</p>` : ""}
+         ${r.url ? sourceLine(r.url, "проверка " + (r.checked_at || "30.11.2026")) : ""}`;
+    const subs = r.subscores ? `<div class="subscore-grid">${Object.keys(r.subscores).map((k) => {
+      const labels = { location: "расположение", staff: "персонал", service: "сервис", cleanliness: "чистота", comfort: "комфорт", value: "цена/качество", facilities: "удобства", amenities: "удобства", wifi: "Wi‑Fi" };
+      return scoreBar(labels[k] || k, r.subscores[k], 10);
+    }).join("")}</div>` : "";
+    const also = r.also && r.also.score != null
+      ? `<p class="muted">Ещё: ${esc(r.also.score)}/${esc(r.also.scale || 10)}${r.also.reviews_count != null ? ", " + r.also.reviews_count + " отзывов" : ""} (${esc(r.also.platform || "")}). ${r.also.url ? `<a href="${esc(r.also.url)}" target="_blank" rel="noopener noreferrer">источник</a>` : ""} Проверка ${esc(r.also.checked_at || "")}.</p>`
+      : "";
+    const pros = (rs.pros || []).map((x) => `<li>${esc(x)}</li>`).join("");
+    const cons = (rs.cons || []).map((x) => `<li>${esc(x)}</li>`).join("");
+    const quotes = (rs.quotes || []).map((q) => `<blockquote class="quote">«${esc(q.text)}»<cite>${esc([q.author, q.source].filter(Boolean).join(", "))}</cite></blockquote>`).join("");
+    const links = (h.booking_links || []).map((l) => `<a class="ghost-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a>`).join(" ");
+    const packs = toursForHotel(tours.packages, h).filter((p) => p.baggage !== false);
+    const packRows = packs.sort((a, b) => {
+      if (a.in_window_21_22 !== b.in_window_21_22) return a.in_window_21_22 ? -1 : 1;
+      return a.price_for_two_rub - b.price_for_two_rub;
+    }).map((p) => {
+      const ch = p.cheapest || {};
+      const badge = p.in_window_21_22 ? '<span class="badge-ok">окно 21/22</span>' : '<span class="badge-no">вне окна</span>';
+      const href = p.source || tours.search_form_url;
+      return `<tr class="${p.in_window_21_22 ? "in-window" : ""}">
+        <td>${esc(p.departure_date)}</td>
+        <td class="num">${esc(p.nights)}</td>
+        <td>${esc(p.moscow_back || "—")} ${badge}</td>
+        <td class="num">${esc(money(p.price_for_two_rub))}</td>
+        <td>${esc(mealsFromRoom(ch.room))}${ch.room ? " · " + esc(ch.room) : ""}</td>
+        <td class="num">${esc(ch.quota != null ? ch.quota : "—")}</td>
+        <td>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">bgoperator</a>` : "—"}</td>
+      </tr>`;
+    }).join("");
+    const relatedSeries = (thist.series || []).filter((s) => packs.some((p) => String(p.id_price) === String(s.id_price) && p.departure_date === s.departure_date && Number(p.nights) === Number(s.nights)));
+    const topExpl = h.top_score && h.top_score.value != null
+      ? `<details class="fold"><summary>Откуда цифра «сводный балл ${esc(h.top_score.value)}»</summary>
+           <p>Это не оценка площадки, а наша смесь: 60% нормализованной оценки гостей и 40% удобства по расстояниям. Для выбора надёжнее смотреть оценку гостей и слова про пляж / пирс выше.</p>
+           ${h.top_score.note ? `<p class="muted tip">${esc(h.top_score.note)}</p>` : ""}
+         </details>`
+      : "";
+    const locScore = h.location_score && h.location_score.value != null
+      ? `<p class="muted tip">Числовая оценка удобства по расстояниям: ${esc(h.location_score.value)}/10${h.location_score.note ? " · " + esc(h.location_score.note) : ""}.</p>`
+      : "";
+    const desc = h.tour_role
+      ? `<p>${esc(h.tour_role)}</p>`
+      : `<p>${esc(h.name)} — отель в районе «${esc(placeTitle(h.destination, h.area))}». Ниже только то, что есть в источниках на 30.11.2026.</p>`;
+    const noMap = c
+      ? ""
+      : `<p class="empty">Координаты отеля: нет данных. В OSM Nominatim точка не нашлась, маркер не ставим.</p>`;
+    const priceBlock = price != null
+      ? `<p class="price">${esc(money(price))} / ночь</p>
+         <p class="muted">${esc((h.price && (h.price.price_per_night_note || h.price.note)) || h.price_note || "«Цены от», не финальный checkout.")}</p>
+         ${h.price && h.price.link ? sourceLine(h.price.link, (h.price.source || "") + ", " + (h.price.checked_at || "")) : ""}`
+      : (h.is_tour_hotel
+        ? `<p class="price">Цена тура за двоих</p><p class="muted">Отдельной цены за ночь в этой съёмке нет. Пакеты BG с этим отелем — в таблице ниже.</p>`
+        : `<p>Цена на даты поездки: <b>нет данных</b>.</p>`);
+
+    if (root) root.innerHTML = `
+      <p class="crumb"><a href="/hotels">Отели</a> · ${esc(placeTitle(h.destination, h.area))}</p>
+      <section class="page-intro hotel-intro">
+        ${h.is_tour_hotel ? '<span class="chip">есть в туре BG</span>' : ""}
+        <h1>${esc(h.name)}</h1>
+        <p class="bio">${esc(placeTitle(h.destination, h.area))}${h.address ? " · " + esc(h.address) : ""}</p>
+        ${rateBlock}
+        ${subs}${also}
+        ${desc}
+      </section>
+      <section class="card">
+        <h2>Расположение простыми словами</h2>
+        <p class="loc-plain loc-lg">${esc(beach.short)}</p>
+        ${distLine((h.distances || {}).beach, "До пляжа")}
+        ${distLine((h.distances || {}).pier, h.destination === "bangkok" ? "До BTS / транспорта" : "До пирса (как в карточке отеля)")}
+        ${distLine((h.distances || {}).shop, "До 7-Eleven")}
+        <div class="kv"><span>Ближайший пирс на нашей карте</span><b>${esc(nearHtml)}</b></div>
+        ${locScore}
+        ${topExpl}
+      </section>
+      <section class="card" style="margin-top:1rem">
+        <h2>Что рядом и карта</h2>
+        ${c ? `<div id="hotel-map" class="mini-map"></div>${TM ? TM.mapButtons(c.lat, c.lon) : ""}
+          <p class="source">Координаты: ${esc(c.source || "OpenStreetMap Nominatim")}${c.url ? " · " + `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Nominatim</a>` : ""}, проверка ${esc(c.checked_at || "30.11.2026")}. Слой 7-Eleven / рынков через Overpass в этой съёмке не получен.</p>`
+          : noMap + `<p class="muted"><a href="/map">Общая карта пирсов и других отелей</a></p>`}
+      </section>
+      <section class="card" style="margin-top:1rem">
+        <h2>Плюсы и минусы из отзывов</h2>
+        ${pros || cons ? `<div class="proscons"><div><h3>Плюсы</h3><ul>${pros || "<li>в этой съёмке отдельно не выделены</li>"}</ul></div>
+          <div><h3>Минусы</h3><ul>${cons || "<li>в этой съёмке отдельно не выделены</li>"}</ul></div></div>` : `<p class="muted">Выжимки отзывов нет.</p>`}
+        ${quotes}
+        ${rs.note ? `<p class="muted tip">${esc(rs.note)}</p>` : ""}
+        ${rs.source ? sourceLine(rs.source, "проверка " + (rs.checked_at || "30.11.2026")) : ""}
+        <div style="margin-top:.6rem">${links}</div>
+      </section>
+      <section class="card" style="margin-top:1rem">
+        <h2>Цена</h2>
+        ${priceBlock}
+        ${hs ? sparkAndDelta(hs.points, "price_per_night_rub") + `<div id="chart-hotel" class="chart-host"></div>` : (awaiting ? `<p class="muted tip">Первой цены за ночь ещё нет (отель тура BG, ждёт снимок).</p>` : "")}
+      </section>
+      <section style="margin-top:1.2rem">
+        <div class="section-head"><h2>Туры BG с этим отелем</h2></div>
+        ${packRows ? `<div class="card"><table class="price-table">
+          <caption>Пакеты с багажом, где этот отель есть в составе. Цена за двоих, источник bgoperator.ru, проверка 30.11.2026.</caption>
+          <thead><tr><th>Вылет</th><th class="num">Ночей</th><th>Прилёт в Москву</th><th class="num">За двоих</th><th>Питание</th><th class="num">Квота</th><th>Ссылка</th></tr></thead>
+          <tbody>${packRows}</tbody>
+        </table>
+        ${relatedSeries.length ? `<div id="chart-hotel-tours" class="chart-host"></div>` : ""}
+        </div>` : `<p class="muted">В найденных пакетах BG этот отель не встречается. ${h.is_tour_hotel ? "Он числится отелем тура, но в текущей выдаче дешёвых пакетов его имени нет." : ""}</p>`}
+      </section>`;
+    const pierIds = PLACE_PIERS[h.destination] || [];
+    const placePts = (places.places || []).filter((p) => pierIds.indexOf(p.id) !== -1);
+    if (c && TM) {
+      TM.init(document.getElementById("hotel-map"), {
+        places: placePts,
+        allPlaces: places.places || [],
+        hotels: [h],
+        hotelHref: hotelHref,
+        maxZoom: 14
+      });
+    }
+    if (hs) mountChart("chart-hotel", [{ label: h.name + " / ночь", points: hs.points }], { key: "price_per_night_rub", aria: "Цена отеля за ночь" });
+    if (relatedSeries.length) {
+      mountChart("chart-hotel-tours", relatedSeries.map((s) => ({ label: s.label, points: s.points })), { key: "price_for_two_rub", aria: "Цены туров с этим отелем" });
+    }
+  }
+
+  async function renderMap() {
+    const [places, hotels] = await Promise.all([getJson("places.json"), getJson("hotels.json")]);
+    const all = hotelList(hotels);
+    const withCoord = all.filter((h) => h.coordinates && h.coordinates.lat != null);
+    const without = all.filter((h) => !(h.coordinates && h.coordinates.lat != null));
+    const missingKnown = places.missing_coordinates || [];
+    set("map-note", `<p class="muted">${esc(places.note || "")}</p>
+      <p class="muted tip">${esc(places.overpass || "Слой «что рядом» (7-Eleven, рынки, пляжи) через Overpass не получен — не показываем.")}</p>`);
+    const legend = `
+      <div class="map-legend-list">
+        <span><i style="background:#2c6b3c"></i>отели Паттайя / Джомтьен</span>
+        <span><i style="background:#3d6b8a"></i>отели Ко Лан</span>
+        <span><i style="background:#b8860b"></i>отели Ко Самет</span>
+        <span><i style="background:#8a3d5c"></i>отели Ко Чанг</span>
+        <span><i style="background:#5c645c"></i>отели Бангкок</span>
+        <span><i style="background:#1f4e79"></i>пирсы и терминалы</span>
+        <span><i style="background:#333"></i>аэропорт BKK</span>
+        <span><i style="background:#6a4c2a"></i>автовокзал Экамай</span>
+      </div>`;
+    set("map-legend", legend);
+    const placeList = (places.places || []).map((p) => `<li><b>${esc(p.name_ru || p.name)}</b> — ${esc(p.role || "")}. Источник: OSM Nominatim, проверка ${esc(p.checked_at)}.</li>`).join("");
+    const missList = without.map((h) => {
+      const known = missingKnown.find((m) => m.id === h.id);
+      return `<li><a href="${esc(hotelHref(h.id))}">${esc(h.name)}</a> — нет данных${known && known.reason ? " (" + esc(known.reason) + ")" : " (координаты OSM не нашли)"}.</li>`;
+    }).join("");
+    set("map-list", `<details class="fold" open><summary>Что стоит на карте (${esc((places.places || []).length)} точек + ${esc(withCoord.length)} отелей)</summary><ul class="plain-list">${placeList}</ul></details>
+      <details class="fold"><summary>Отели без маркера — нет данных (${esc(without.length)})</summary><ul class="plain-list">${missList || "<li>все отели с координатами</li>"}</ul></details>`);
+    if (window.TravelMap) {
+      window.TravelMap.init(document.getElementById("main-map"), {
+        places: places.places || [],
+        allPlaces: places.places || [],
+        hotels: withCoord,
+        hotelHref: hotelHref,
+        maxZoom: 8
+      });
     }
   }
 
@@ -678,13 +980,16 @@
     budget: renderBudget,
     conditions: renderConditions,
     stats: renderStats,
-    hotels: renderHotels
+    hotels: renderHotels,
+    hotel: renderHotel,
+    map: renderMap
   }[page];
   if (run) {
     run().catch((err) => {
-      const root = document.querySelector("[id$='-body'], #home-answers, #home-hotels, #tour-best, #hotels-body, #tour-grid");
+      const root = document.querySelector("[id$='-body'], #home-answers, #home-hotels, #home-best, #tour-best, #hotels-body, #tour-grid, #hotel-page, #main-map");
       const msg = `<p class="empty">Не удалось загрузить данные: ${esc(err && err.message ? err.message : err)}</p>`;
       if (root) root.innerHTML = msg;
+      console.error(err);
     });
   }
 })();
