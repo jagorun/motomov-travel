@@ -1,13 +1,32 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/thailand", "destination": "/" },
-    { "source": "/thailand/", "destination": "/" }
+    {
+      "source": "/thailand",
+      "destination": "/"
+    },
+    {
+      "source": "/thailand/",
+      "destination": "/"
+    },
+    {
+      "source": "/top",
+      "destination": "/hotels"
+    },
+    {
+      "source": "/top/",
+      "destination": "/hotels"
+    }
   ],
   "headers": [
     {
       "source": "/data/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
+      ]
     }
   ]
 }

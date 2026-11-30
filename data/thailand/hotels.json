@@ -1,9 +1,7 @@
 {
   "checked_at": "2026-11-30",
-  "hotelsearch_tool": "недоступен в этой сессии",
-  "booking_com": "ранее запросы возвращали HTTP 202 CloudFront; в этом проходе даты обновлены через Google Hotel Search.",
-  "agoda": "ранее HTML без листингов (нужен JS).",
-  "source_used": "Google Hotel Search, даты 7–22 февраля 2027 (15 ночей), 2 взрослых. Самет — цены в RUB; Паттайя / Ко Чанг / Ко Лан — в EUR, пересчитаны по курсу ЦБ на 28.11.2026.",
+  "checked_at_tz": "2026-11-30T16:30:00+03:00",
+  "checked_at_tz_label": "Europe/Moscow",
   "dates": {
     "checkin": "2027-02-07",
     "checkout": "2027-02-22",
@@ -19,562 +17,4726 @@
     "thb_rub": 2.42158,
     "note": "Курс ЦБ на 28.11.2026 (съёмка 30.11.2026, Europe/Moscow)."
   },
+  "source_used": "Карточки: Booking.com, Agoda, Trip.com и официальные сайты (проверка 30.11.2026, Europe/Moscow). Координаты — OSM Nominatim, где имя однозначно совпало. Цены за ночь, где есть, — прежний снимок Google Hotel Search на 07–22.02.2027, 2 взрослых, 30.11.2026. HotelSearch в этой сессии недоступен. Ничего не выдумано: нет данных — так и написано.",
+  "hotelsearch_tool": "недоступен в этой сессии",
+  "location_score_formula": {
+    "checked_at": "2026-11-30",
+    "title": "Оценка удобства расположения, 0–10",
+    "explanation": "Считается только из известных расстояний. Если какого-то поля нет, его вес перераспределяется на остальные; если нет ни одного — оценка не выставляется (на сайте будет «нет данных»). Метры «по прямой» — формула гаверсинуса по координатам OSM Nominatim (радиус 6 371 км). Метры «как указано на площадке» не пересчитываются, берётся формулировка источника.",
+    "weights": {
+      "beach": 0.6,
+      "pier": 0.25,
+      "shop": 0.15
+    },
+    "beach_bands_m": [
+      {
+        "max_m": 50,
+        "score": 10,
+        "note": "в т.ч. beachfront / «через дорогу»"
+      },
+      {
+        "max_m": 200,
+        "score": 9
+      },
+      {
+        "max_m": 400,
+        "score": 8
+      },
+      {
+        "max_m": 700,
+        "score": 6
+      },
+      {
+        "max_m": 1000,
+        "score": 5
+      },
+      {
+        "max_m": 2000,
+        "score": 3
+      },
+      {
+        "max_m": null,
+        "score": 1
+      }
+    ],
+    "pier_bands_m": [
+      {
+        "max_m": 300,
+        "score": 10
+      },
+      {
+        "max_m": 800,
+        "score": 8
+      },
+      {
+        "max_m": 1500,
+        "score": 6
+      },
+      {
+        "max_m": 3000,
+        "score": 4
+      },
+      {
+        "max_m": 6000,
+        "score": 2
+      },
+      {
+        "max_m": null,
+        "score": 1
+      }
+    ],
+    "shop_bands_m": [
+      {
+        "max_m": 200,
+        "score": 10
+      },
+      {
+        "max_m": 500,
+        "score": 8
+      },
+      {
+        "max_m": 1000,
+        "score": 6
+      },
+      {
+        "max_m": null,
+        "score": 3
+      }
+    ],
+    "top_score": "Для топа: 0,6 × (оценка гостей, приведённая к шкале 10) + 0,4 × удобство. Без гостевой оценки отель в топ по умолчанию не входит — его можно увидеть, отсортировав по цене. Без удобства топ считается только по отзывам и помечается как неполный."
+  },
   "hotels": {
     "pattaya": [
       {
+        "id": "palette_jomtien_longstay",
+        "name": "Palette Jomtien Longstay",
+        "name_aliases": [
+          "Jomtien Longstay Hotel",
+          "PALETTE JOMTIEN LONGSTAY HOTEL 3*"
+        ],
         "destination": "pattaya",
-        "name": "Palette Walking Street Pattaya",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Pattaya+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "10 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 10,
-        "price_per_night_rub_converted": 903,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "area": "Джомтьен",
+        "is_tour_hotel": true,
+        "tour_role": "Основной отель самых дешёвых пакетов BG в Паттайю на 05.02 (15 и 16 ночей) и части комбо.",
+        "address": "403/28 Moo 12 Jomtien Beach Road 2, Nongprue, Banglamung, Chonburi 20150",
+        "coordinates": {
+          "lat": 12.9013541,
+          "lon": 100.8710267,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Jomtien+Longstay+Hotel&format=json",
+          "osm_name": "Jomtien Longstay Hotel",
+          "checked_at": "2026-11-30"
+        },
+        "rating": {
+          "score": 6.6,
+          "scale": 10,
+          "reviews_count": 1142,
+          "label": "Pleasant",
+          "platform": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html",
+          "subscores": {
+            "location": 8.1,
+            "staff": 7.7,
+            "cleanliness": 6.9,
+            "comfort": 6.9,
+            "value": 7.2,
+            "facilities": 6.7,
+            "wifi": 5.8
+          },
+          "checked_at": "2026-11-30"
+        },
+        "review_summary": {
+          "pros": [
+            "Расположение гости оценивают высоко (8.1 из 10 на Booking.com).",
+            "Есть крытый/наружный бассейн на крыше, завтрак, бесплатная парковка."
+          ],
+          "cons": [
+            "Общая оценка 6.6 из 10 — средний уровень удобств и Wi‑Fi (5.8).",
+            "До пляжа, по данным Booking.com, около 1969 футов (≈ 600 м), не первая линия."
+          ],
+          "quotes": [],
+          "source": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html",
+          "checked_at": "2026-11-30",
+          "note": "Кратко по категориям и описанию площадки, без выдуманных цитат гостей: на странице в этой съёмке развёрнутых отзывов с именами в блоке оценок не забирали."
+        },
+        "distances": {
+          "beach": {
+            "meters": 600,
+            "label": "≈ 600 м до пляжа (1969 футов)",
+            "method": "как указано на площадке",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html",
+            "checked_at": "2026-11-30",
+            "note": "Booking.com пишет «1969 feet from the beach» и что расстояние в описании считается по OpenStreetMap."
+          },
+          "pier": {
+            "meters": 2961,
+            "label": "≈ 2961 м до пирса Bali Hai",
+            "method": "по прямой",
+            "source": "OpenStreetMap Nominatim",
+            "url": "https://nominatim.openstreetmap.org/search?q=Bali+Hai+Pier+Pattaya&format=json",
+            "checked_at": "2026-11-30",
+            "note": "От координат отеля до «ท่าเรือแหลมบาลีฮาย» / Bali Hai Pier."
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Точное расстояние до 7-Eleven в метрах не измерили (Overpass OSM в этой сессии не ответил).",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": null,
+        "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось (HotelSearch недоступен, на Booking.com без выбранных дат цена не показана).",
+        "booking_links": [
+          {
+            "name": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html"
+          },
+          {
+            "name": "Официальный сайт (hotelschonburi.com)",
+            "url": "https://www.hotelschonburi.com/jomtien-longstay-hotel-sha-plus-certified/"
+          }
+        ],
+        "location_score": {
+          "value": 5.4,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "beach": 6,
+            "pier": 4
+          },
+          "used_weights": {
+            "beach": 0.706,
+            "pier": 0.294
+          },
+          "missing_components": [
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": 6.12,
+          "incomplete": false,
+          "note": "0,6×отзывы + 0,4×удобство"
         }
       },
       {
+        "id": "quarter_09_beach",
+        "name": "Quarter 09 Beach",
+        "name_aliases": [
+          "QUARTER 09 BEACH 3*"
+        ],
         "destination": "pattaya",
-        "name": "B2 Jomtien Pattaya Boutique & Budget Hotel",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Pattaya+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "16 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 16,
-        "price_per_night_rub_converted": 1445,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "area": "Джомтьен",
+        "is_tour_hotel": true,
+        "tour_role": "Самый дешёвый отель в пакетах BG в Паттайю на вылет 06.02, 15 ночей, и во многих других датах.",
+        "address": "125/19 M.12 Jomtien Beach Road, Nongprue, Banglamung, Chonburi 20250",
+        "coordinates": null,
+        "coordinates_note": "Официальный адрес есть, точка в OSM Nominatim по запросам «Quarter 09 Beach» и «125/19 Jomtien Beach Road Pattaya» не нашлась. Координаты не выдумываем.",
+        "rating": {
+          "score": 7.9,
+          "scale": 10,
+          "reviews_count": 3029,
+          "label": "Very good",
+          "platform": "Agoda",
+          "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html",
+          "subscores": {
+            "location": 8.8,
+            "service": 8.1,
+            "value": 8.0,
+            "cleanliness": 7.8
+          },
+          "checked_at": "2026-11-30"
+        },
+        "review_summary": {
+          "pros": [
+            "Локация: «Excellent location — 40 meters to the beach», пляж через дорогу.",
+            "Гости отмечают персонал, бассейн и соотношение цены и качества."
+          ],
+          "cons": [
+            "На странице Agoda среди минусов (в т.ч. в более ранней выдаче той же страницы) встречаются замечания про небольшой бассейн и завтрак, комфорт номера оценивается ниже локации."
+          ],
+          "quotes": [
+            {
+              "text": "The location was fantastic, right by the beach.",
+              "source": "Agoda, цитата в блоке Highlights",
+              "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html"
+            }
+          ],
+          "source": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html",
+          "checked_at": "2026-11-30"
+        },
+        "distances": {
+          "beach": {
+            "meters": 40,
+            "label": "40 м до пляжа",
+            "method": "как указано на площадке",
+            "source": "Agoda",
+            "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html",
+            "checked_at": "2026-11-30",
+            "note": "Формулировка Agoda: «40 meters to the beach»; также «beach just across the road»."
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Координат отеля нет, расстояние до Bali Hai по прямой не считали.",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Точных метров до 7-Eleven нет. В одном отзыве на Agoda (в предыдущей выдаче той же страницы) гость писал, что 7-Eleven рядом с отелем — это не измерение.",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": null,
+        "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось.",
+        "booking_links": [
+          {
+            "name": "Agoda",
+            "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html"
+          },
+          {
+            "name": "Официальный сайт",
+            "url": "https://www.quarter09beach.com/contact/"
+          }
+        ],
+        "location_score": {
+          "value": 10.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "beach": 10
+          },
+          "used_weights": {
+            "beach": 1.0
+          },
+          "missing_components": [
+            "pier",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": 8.74,
+          "incomplete": false,
+          "note": "0,6×отзывы + 0,4×удобство"
         }
       },
       {
-        "destination": "pattaya",
-        "name": "Prima Place",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Pattaya+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "16 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 16,
-        "price_per_night_rub_converted": 1445,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "pattaya",
-        "name": "The Class Boutique Hotel Pattaya",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Pattaya+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "17 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 17,
-        "price_per_night_rub_converted": 1535,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "pattaya",
-        "name": "Illusions Hostel & Club",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Pattaya+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "18 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 18,
-        "price_per_night_rub_converted": 1625,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "pattaya",
+        "id": "kokotel_pattaya_south_beach",
         "name": "Kokotel Pattaya South Beach",
-        "star_class": null,
+        "name_aliases": [],
+        "destination": "pattaya",
+        "area": "Южная Паттайя / Walking Street",
+        "is_tour_hotel": false,
+        "address": "293/36 Moo 10, Pattaya Sai 2 Soi 15, Nongprue, Banglamung, Chonburi 20150",
+        "coordinates": {
+          "lat": 12.9271474,
+          "lon": 100.8806461,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Kokotel+Pattaya+South+Beach&format=json",
+          "checked_at": "2026-11-30"
+        },
+        "rating": {
+          "score": 8.0,
+          "scale": 10,
+          "reviews_count": 1912,
+          "label": "Very Good",
+          "platform": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html",
+          "subscores": {
+            "location": 8.4,
+            "staff": 8.8,
+            "cleanliness": 8.5,
+            "comfort": 8.4,
+            "value": 8.3,
+            "facilities": 8.0,
+            "wifi": 8.4
+          },
+          "also": {
+            "platform": "Agoda",
+            "score": 8.2,
+            "scale": 10,
+            "reviews_count": 4760,
+            "url": "https://www.agoda.com/kokotel-pattaya-south-beach/hotel/pattaya-th.html",
+            "checked_at": "2026-11-30"
+          },
+          "checked_at": "2026-11-30"
+        },
+        "review_summary": {
+          "pros": [
+            "Персонал 8.8, чистота 8.5, «несколько минут пешком до пляжа и Walking Street».",
+            "Гости хвалят просторные номера, тишину на боковой улице при близости к центру."
+          ],
+          "cons": [
+            "Есть отзыв, что «локация немного в стороне, каждый раз нужен Grab».",
+            "Точных метров до пляжа площадка не даёт."
+          ],
+          "quotes": [
+            {
+              "text": "The location is the best! You’re close to all the action but still it’s quiet and private. Very clean and comfortable at a great value! 711 is walking distance",
+              "author": "Brandon, Thailand",
+              "source": "Booking.com",
+              "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html"
+            },
+            {
+              "text": "Location was little bit off, everytime need grab.",
+              "author": "Abbas, Pakistan",
+              "source": "Booking.com",
+              "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html"
+            }
+          ],
+          "source": "https://www.booking.com/hotel/th/neta-resort-pattaya.html",
+          "checked_at": "2026-11-30"
+        },
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Booking.com пишет «A few minutes' walk from the beach and the popular nightlife on Walking Street», без метров. В оценку удобства пляж поэтому не входит.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": 1380,
+            "label": "≈ 1380 м до пирса Bali Hai",
+            "method": "по прямой",
+            "source": "OpenStreetMap Nominatim",
+            "url": "https://nominatim.openstreetmap.org/search?q=Bali+Hai+Pier+Pattaya&format=json",
+            "checked_at": "2026-11-30",
+            "note": null
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В отзыве на Booking.com: «711 is walking distance». Точных метров нет.",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1806,
+          "per_night_eur": 20,
+          "price_display": "20 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html"
+          },
+          {
+            "name": "Agoda",
+            "url": "https://www.agoda.com/kokotel-pattaya-south-beach/hotel/pattaya-th.html"
+          },
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "location_score": {
+          "value": 6.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "pier": 6
+          },
+          "used_weights": {
+            "pier": 1.0
+          },
+          "missing_components": [
+            "beach",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": 7.2,
+          "incomplete": false,
+          "note": "0,6×отзывы + 0,4×удобство"
+        }
+      },
+      {
+        "id": "palette_walking_street_pattaya",
+        "name": "Palette Walking Street Pattaya",
+        "name_aliases": [],
+        "destination": "pattaya",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Pattaya+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "20 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 20,
-        "price_per_night_rub_converted": 1806,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 903,
+          "per_night_eur": 10,
+          "price_display": "10 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "b2_jomtien_pattaya",
+        "name": "B2 Jomtien Pattaya Boutique & Budget Hotel",
+        "name_aliases": [],
+        "destination": "pattaya",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1445,
+          "per_night_eur": 16,
+          "price_display": "16 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "prima_place_pattaya",
+        "name": "Prima Place",
+        "name_aliases": [],
+        "destination": "pattaya",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": {
+          "lat": 12.919947,
+          "lon": 100.8812523,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Prima+Place+Pattaya&format=json",
+          "osm_name": "Prima Place B/C",
+          "note": "В OSM есть Prima Place B/C (apartments) и Prima Place A (guest_house) рядом. Берём B/C 12.9199470, 100.8812523. Это может быть апартаменты, не классический отель.",
+          "checked_at": "2026-11-30"
+        },
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": 1688,
+            "label": "≈ 1688 м до пирса Bali Hai",
+            "method": "по прямой",
+            "source": "OpenStreetMap Nominatim",
+            "url": "https://nominatim.openstreetmap.org/search?q=Bali+Hai+Pier+Pattaya&format=json",
+            "checked_at": "2026-11-30",
+            "note": "От Prima Place B/C."
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1445,
+          "per_night_eur": 16,
+          "price_display": "16 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": 4.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "pier": 4
+          },
+          "used_weights": {
+            "pier": 1.0
+          },
+          "missing_components": [
+            "beach",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "the_class_boutique_pattaya",
+        "name": "The Class Boutique Hotel Pattaya",
+        "name_aliases": [],
+        "destination": "pattaya",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1535,
+          "per_night_eur": 17,
+          "price_display": "17 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "illusions_hostel_club",
+        "name": "Illusions Hostel & Club",
+        "name_aliases": [],
+        "destination": "pattaya",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1625,
+          "per_night_eur": 18,
+          "price_display": "18 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       }
     ],
     "ko_samet": [
       {
+        "id": "malibu_samed_resort",
+        "name": "Malibu Samed Resort",
+        "name_aliases": [
+          "Malibu Garden Resort",
+          "MALIBU SAMED RESORT (ex. MALIBU GARDEN) 3*"
+        ],
         "destination": "ko_samet",
-        "name": "Flow stay Koh Samet",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Flow+stay+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Samet+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "2 393 ₽",
-        "price_display_currency": "RUB",
-        "price_per_night_rub": 2393
+        "area": "Wong Duean / Ao Wongduan",
+        "is_tour_hotel": true,
+        "tour_role": "Островной отель официального комбо BG «Бангкок — Самет — Паттайя».",
+        "address": "77 Moo 4 Wongduen Beach Phe, 21160 Ko Samed",
+        "coordinates": {
+          "lat": 12.555261,
+          "lon": 101.4511573,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Malibu+Garden+Resort&format=json",
+          "osm_name": "Malibu Garden Resort",
+          "checked_at": "2026-11-30"
+        },
+        "rating": {
+          "score": 7.4,
+          "scale": 10,
+          "reviews_count": 209,
+          "label": "Good",
+          "platform": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
+          "subscores": {
+            "location": 8.8,
+            "staff": 8.4,
+            "cleanliness": 7.5,
+            "comfort": 7.5,
+            "value": 7.5,
+            "facilities": 7.3,
+            "wifi": 6.1
+          },
+          "checked_at": "2026-11-30"
+        },
+        "review_summary": {
+          "pros": [
+            "Локация 8.8, beachfront, «ближайший пляж — 30 футов» (≈ 9 м).",
+            "Гости хвалят персонал и сам пляж Wong Duean."
+          ],
+          "cons": [
+            "Wi‑Fi 6.1 из 10.",
+            "На Agoda (та же сеть, другая площадка) встречаются жалобы на изношенные номера и слабый напор душа — в карточке Booking.com этого блока в съёмке не дублируем как «оценку Booking»."
+          ],
+          "quotes": [],
+          "source": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Плюсы и минусы по категориям Booking.com и описанию «a few steps from Wong Duean Beach». Развёрнутые цитаты гостей с этой страницы в съёмке не копировали целиком."
+        },
+        "distances": {
+          "beach": {
+            "meters": 9,
+            "label": "≈ 9 м до пляжа (30 футов), beachfront",
+            "method": "как указано на площадке",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
+            "checked_at": "2026-11-30",
+            "note": "Booking.com: «The nearest beach is 30 ft from Malibu Samed Resort» и пометка Beachfront. Рядом в OSM есть пляж «หาดวงเดือน» (12.5538490, 101.4502220), но до уреза воды у корпуса это не обязательно то же расстояние — для оценки берём цифру площадки."
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Пирс Na Dan на острове в OSM Nominatim по запросу не нашёлся. До материкового Ban Phe Pier по прямой ≈ 8104 м — это не маршрут с паромным участком, в оценку пирса не входит.",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Точных метров до 7-Eleven нет.",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": null,
+        "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось.",
+        "booking_links": [
+          {
+            "name": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/malibu-garden-resort.html"
+          },
+          {
+            "name": "Официальный сайт",
+            "url": "https://www.malibusamed.com/contactus"
+          }
+        ],
+        "location_score": {
+          "value": 10.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "beach": 10
+          },
+          "used_weights": {
+            "beach": 1.0
+          },
+          "missing_components": [
+            "pier",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": 8.44,
+          "incomplete": false,
+          "note": "0,6×отзывы + 0,4×удобство"
+        }
       },
       {
-        "destination": "ko_samet",
-        "name": "Crescent Bay Resort",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Crescent+Bay+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Samet+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "2 452 ₽ СКИДКА На 20% дешевле, чем обычно",
-        "price_display_currency": "RUB",
-        "price_per_night_rub": 2452
-      },
-      {
-        "destination": "ko_samet",
+        "id": "miss_hong_house",
         "name": "Miss Hong House",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Samet+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "2 870 ₽",
-        "price_display_currency": "RUB",
-        "price_per_night_rub": 2870
+        "name_aliases": [],
+        "destination": "ko_samet",
+        "area": "Sai Kaew Beach",
+        "is_tour_hotel": false,
+        "address": "35/37 Moo 4, Tambon Phe, Sai Kaew Beach, Ko Samet 21160",
+        "coordinates": {
+          "lat": 12.5699907,
+          "lon": 101.4667503,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Miss+Hong+House+Koh+Samet&format=json",
+          "checked_at": "2026-11-30"
+        },
+        "rating": {
+          "score": null,
+          "scale": 10,
+          "reviews_count": 474,
+          "label": "Very good (числовую оценку на странице в этой съёмке однозначно не сняли)",
+          "platform": "Agoda",
+          "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html",
+          "checked_at": "2026-11-30",
+          "note": "Виден заголовок «Very good» и 474 отзыва. Цифру вида 7.x в снятом тексте страницы не зафиксировали — в топ по оценке не ставим."
+        },
+        "review_summary": {
+          "pros": [
+            "В Highlights Agoda: «Location was perfect - quick walk to the beach», дружелюбный хозяин, тихо."
+          ],
+          "cons": [],
+          "quotes": [
+            {
+              "text": "Location was perfect - quick walk to the beach",
+              "source": "Agoda Highlights",
+              "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html"
+            },
+            {
+              "text": "Exceptionally clean with fresh towels each day.",
+              "author": "Nichola, United Kingdom",
+              "source": "Agoda",
+              "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html"
+            }
+          ],
+          "source": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html",
+          "checked_at": "2026-11-30"
+        },
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Agoda: «quick walk to the beach», без метров. Адрес — Sai Kaew Beach.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "До материкового Ban Phe Pier по прямой ≈ 7049 м, это не замена пирсу Na Dan. Островной пирс в OSM не привязали.",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub": 2870,
+          "price_display": "2 870 ₽",
+          "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Agoda",
+            "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html"
+          },
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
       },
       {
-        "destination": "ko_samet",
+        "id": "pandora_resort_koh_samet",
         "name": "Pandora Resort Koh Samet",
-        "star_class": null,
+        "name_aliases": [
+          "Resort Pandora"
+        ],
+        "destination": "ko_samet",
+        "area": "севернее Sai Kaew / Ao Hin Khok (по адресу OSM)",
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": {
+          "lat": 12.579418,
+          "lon": 101.4501529,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Pandora+Resort+Koh+Samet&format=json",
+          "osm_name": "Resort Pandora",
+          "checked_at": "2026-11-30"
+        },
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Pandora+Resort+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Samet+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "2 910 ₽",
-        "price_display_currency": "RUB",
-        "price_per_night_rub": 2910
+        "rating_note": "Страница Booking.com https://www.booking.com/hotel/th/pandora-ko-samed.html в этой съёмке не открылась (таймаут). Оценку не подставляем из поисковой выдачи.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Островной пирс не привязан. До Ban Phe Pier по прямой ≈ 5449 м — не маршрут с паромом.",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub": 2910,
+          "price_display": "2 910 ₽",
+          "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Pandora+Resort+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Booking.com (страница; в этой съёмке не прочитана)",
+            "url": "https://www.booking.com/hotel/th/pandora-ko-samed.html"
+          },
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Pandora+Resort+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "flow_stay_koh_samet",
+        "name": "Flow stay Koh Samet",
+        "name_aliases": [],
+        "destination": "ko_samet",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub": 2393,
+          "price_display": "2 393 ₽",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Flow+stay+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Flow+stay+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "crescent_bay_resort_samet",
+        "name": "Crescent Bay Resort",
+        "name_aliases": [],
+        "destination": "ko_samet",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub": 2452,
+          "price_display": "2 452 ₽ СКИДКА На 20% дешевле, чем обычно",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Crescent+Bay+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Crescent+Bay+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
       }
     ],
     "ko_chang": [
       {
+        "id": "koh_chang_cliff_beach",
+        "name": "Koh Chang Cliff Beach Resort",
+        "name_aliases": [
+          "KOH CHANG CLIFF BEACH RESORT 4*"
+        ],
         "destination": "ko_chang",
+        "area": "Kai Bae Beach",
+        "is_tour_hotel": true,
+        "tour_role": "Островной отель официального комбо BG «Паттайя — Ко Чанг — Бангкок».",
+        "address": "38/4 Moo 4, Kai Bae Beach, Trad 23170, Ko Chang",
+        "coordinates": null,
+        "coordinates_note": "Адрес подтверждён официальным сайтом и Booking.com. Точка в OSM Nominatim по имени не нашлась, координаты не выдумываем.",
+        "rating": {
+          "score": 7.7,
+          "scale": 10,
+          "reviews_count": 472,
+          "label": "Good",
+          "platform": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html",
+          "subscores": {
+            "location": 8.5,
+            "staff": 9.0,
+            "cleanliness": 7.9,
+            "comfort": 8.0,
+            "value": 7.7,
+            "facilities": 7.5,
+            "wifi": 7.9
+          },
+          "checked_at": "2026-11-30"
+        },
+        "review_summary": {
+          "pros": [
+            "Персонал 9.0, локация 8.5, свой пляж и infinity-бассейн на скале.",
+            "Гости хвалят виды, тишину и завтрак."
+          ],
+          "cons": [
+            "В отзывах на той же странице встречается «комната большая и приятная, но пыльная».",
+            "До пирса Ao Sapparod — «10 минут на машине», без метров; много ступенек/склон (это есть в отзывах на Google Travel, в карточку Booking не переносим как измерение)."
+          ],
+          "quotes": [
+            {
+              "text": "The view out from the villa was amazing, the huge balcony had a breathtaking view. The room was very big and nice but dusty.",
+              "author": "Thomas, Germany",
+              "source": "Booking.com",
+              "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html"
+            },
+            {
+              "text": "Beautiful views, lovely beach, amazing infinity pool, good breakfast and cocktails and very friendly staff",
+              "author": "Natiko003, Slovenia",
+              "source": "Booking.com",
+              "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html"
+            }
+          ],
+          "source": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html",
+          "checked_at": "2026-11-30"
+        },
+        "distances": {
+          "beach": {
+            "meters": 0,
+            "label": "beachfront, свой пляж",
+            "method": "как указано на площадке",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html",
+            "checked_at": "2026-11-30",
+            "note": "Площадка помечает Beachfront и Private beach area, без отдельных метров. Для формулы принимаем 0 м как «на пляже», не как замер рулеткой."
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Booking.com: «a 10-minute drive from Ao Sapparod Pier». Минут не переводим в метры. Координат отеля нет — по прямой не считали.",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Точных метров до 7-Eleven нет.",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": null,
+        "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось.",
+        "booking_links": [
+          {
+            "name": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html"
+          },
+          {
+            "name": "Официальный сайт",
+            "url": "https://kohchangcliffbeach.com/"
+          }
+        ],
+        "location_score": {
+          "value": 10.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "beach": 10
+          },
+          "used_weights": {
+            "beach": 1.0
+          },
+          "missing_components": [
+            "pier",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": 8.62,
+          "incomplete": false,
+          "note": "0,6×отзывы + 0,4×удобство"
+        }
+      },
+      {
+        "id": "diamond_hill_salak_phet",
         "name": "Diamond Hill Salak Phet",
-        "star_class": null,
+        "name_aliases": [
+          "Diamond hill salak phet"
+        ],
+        "destination": "ko_chang",
+        "area": "Salak Phet (восточная сторона острова, мангры)",
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": {
+          "lat": 11.9960116,
+          "lon": 102.367921,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Diamond+Hill+Salak+Phet&format=json",
+          "checked_at": "2026-11-30"
+        },
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Diamond+Hill+Salak+Phet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Chang+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "12 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 12,
-        "price_per_night_rub_converted": 1084,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Гостевую оценку с площадки в этой съёмке не снимали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Западные пляжи (Kai Bae и др.) далеко; точных метров до ближайшего своего пляжа нет.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": 9220,
+            "label": "≈ 9220 м до пирса Kai Bae",
+            "method": "по прямой",
+            "source": "OpenStreetMap Nominatim",
+            "url": "https://nominatim.openstreetmap.org/search?q=Kai+Bae+Pier&format=json",
+            "checked_at": "2026-11-30",
+            "note": "Это восточная сторона острова. До паромного Ao Thammachat по прямой ≈ 22449 м. Для типичного «пляжного» Ко Чанга расположение неудобное."
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1084,
+          "per_night_eur": 12,
+          "price_display": "12 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых. Цена низкая, объект не на западном побережье.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Diamond+Hill+Salak+Phet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Diamond+Hill+Salak+Phet&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "location_score": {
+          "value": 1.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "pier": 1
+          },
+          "used_weights": {
+            "pier": 1.0
+          },
+          "missing_components": [
+            "beach",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       },
       {
-        "destination": "ko_chang",
+        "id": "kohchang7_seaview_bungalow",
         "name": "kohchang7 seaview bungalow.태국꼬창7한식당.kohchag7 korean restaurant.",
-        "star_class": null,
+        "name_aliases": [],
+        "destination": "ko_chang",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Chang+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "14 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 14,
-        "price_per_night_rub_converted": 1264,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1264,
+          "per_night_eur": 14,
+          "price_display": "14 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       },
       {
-        "destination": "ko_chang",
+        "id": "rasta_view_bungalow",
         "name": "Rasta View Bungalow",
-        "star_class": null,
+        "name_aliases": [],
+        "destination": "ko_chang",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Chang+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "14 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 14,
-        "price_per_night_rub_converted": 1264,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1264,
+          "per_night_eur": 14,
+          "price_display": "14 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       },
       {
-        "destination": "ko_chang",
+        "id": "carpe_diem_guest_house",
         "name": "Carpe Diem Guest House",
-        "star_class": null,
+        "name_aliases": [],
+        "destination": "ko_chang",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Chang+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "15 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 15,
-        "price_per_night_rub_converted": 1354,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1354,
+          "per_night_eur": 15,
+          "price_display": "15 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       },
       {
-        "destination": "ko_chang",
+        "id": "lonely_beach_pool_resort",
         "name": "Lonely Beach Pool Resort",
-        "star_class": null,
+        "name_aliases": [],
+        "destination": "ko_chang",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Chang+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "16 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 16,
-        "price_per_night_rub_converted": 1445,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1445,
+          "per_night_eur": 16,
+          "price_display": "16 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       },
       {
-        "destination": "ko_chang",
+        "id": "homebar_kohchang",
         "name": "Homebar Kohchang",
-        "star_class": null,
+        "name_aliases": [],
+        "destination": "ko_chang",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Chang+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "18 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 18,
-        "price_per_night_rub_converted": 1625,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1625,
+          "per_night_eur": 18,
+          "price_display": "18 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      }
+    ],
+    "bangkok": [
+      {
+        "id": "brighton_hotel_bangkok",
+        "name": "Brighton Hotel Bangkok",
+        "name_aliases": [
+          "BRIGHTON HOTEL BANGKOK 4*"
+        ],
+        "destination": "bangkok",
+        "area": "Bangna",
+        "is_tour_hotel": true,
+        "tour_role": "Ночь в Бангкоке в комбо-турах BG (обычно 1 ночь).",
+        "address": "222 Sampawut Road, Bangna, 10260 Bangkok",
+        "coordinates": null,
+        "coordinates_note": "Адрес есть на Booking.com. Точка в OSM Nominatim по «Brighton Hotel Bangkok» не нашлась.",
+        "rating": {
+          "score": 7.8,
+          "scale": 10,
+          "reviews_count": 488,
+          "label": "Good",
+          "platform": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/brighton-suite.html",
+          "subscores": {
+            "location": 7.6,
+            "staff": 8.7,
+            "cleanliness": 8.2,
+            "comfort": 8.1,
+            "value": 8.2,
+            "facilities": 7.9,
+            "wifi": 6.8
+          },
+          "checked_at": "2026-11-30"
+        },
+        "review_summary": {
+          "pros": [
+            "Персонал 8.7, чистота 8.2, бесплатный шаттл до BITEC, завтрак хвалят.",
+            "Гости отмечают 7-Eleven рядом и тихий район."
+          ],
+          "cons": [
+            "Локация 7.6 — это Bangna, не центр Силома/Сукхумвит: 3100 футов (≈ 945 м) до BTS Bangna.",
+            "Wi‑Fi 6.8 из 10."
+          ],
+          "quotes": [
+            {
+              "text": "Very comfortable and clean rooms. Good breakfast. Very friendly staff. Quiet neighborhood. Subway is in about 10-15 minutes and theres is 7eleven nearby",
+              "author": "Zina, Russia",
+              "source": "Booking.com",
+              "url": "https://www.booking.com/hotel/th/brighton-suite.html"
+            }
+          ],
+          "source": "https://www.booking.com/hotel/th/brighton-suite.html",
+          "checked_at": "2026-11-30"
+        },
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "Это городской отель в Бангкоке, не пляжный.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": 945,
+            "label": "≈ 945 м до станции BTS Bangna (3100 футов)",
+            "method": "как указано на площадке",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/brighton-suite.html",
+            "checked_at": "2026-11-30",
+            "note": "Для бангкокского отеля вместо пирса используем ближайший рельсовый транспорт: «3,100 ft walking from BTS-Bangna station». Есть и формулировка «15-minute walk» — в метры её не переводим, берём футы площадки."
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В отзывах «7eleven nearby», без метров.",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": null,
+        "price_note": "Живую цену за ночь на даты поездки в этой съёмке снять не удалось.",
+        "booking_links": [
+          {
+            "name": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/brighton-suite.html"
+          }
+        ],
+        "location_score": {
+          "value": 6.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "pier": 6
+          },
+          "used_weights": {
+            "pier": 1.0
+          },
+          "missing_components": [
+            "beach",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": 7.08,
+          "incomplete": false,
+          "note": "0,6×отзывы + 0,4×удобство"
         }
       }
     ],
     "ko_larn": [
       {
-        "destination": "ko_larn",
-        "name": "Sea Beach Koh Larn 1",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Sea+Beach+Koh+Larn+1&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Larn+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "21 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 21,
-        "price_per_night_rub_converted": 1896,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "ko_larn",
-        "name": "Blue Sky Koh Larn Resort",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Larn+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "26 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 26,
-        "price_per_night_rub_converted": 2348,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "ko_larn",
-        "name": "Puttaraksa Koh larn",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Larn+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "27 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 27,
-        "price_per_night_rub_converted": 2438,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "ko_larn",
-        "name": "Chill Days @ Koh Larn",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Chill+Days+@+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Larn+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "32 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 32,
-        "price_per_night_rub_converted": 2889,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "ko_larn",
-        "name": "At Koh Larn Resort",
-        "star_class": null,
-        "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Larn+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "37 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 37,
-        "price_per_night_rub_converted": 3341,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
-        }
-      },
-      {
-        "destination": "ko_larn",
+        "id": "lareena_resort_koh_larn",
         "name": "Lareena Resort By The Sea Koh Larn",
-        "star_class": null,
+        "name_aliases": [
+          "Lareena Resort Koh Larn Pattaya",
+          "Lareena Resort"
+        ],
+        "destination": "ko_larn",
+        "area": "у пирса На Бан / ท่าเรือหน้าบ้าน",
+        "is_tour_hotel": false,
+        "address": "В OSM: Lareena Resort, ท่าเรือหน้าบ้านเกาะล้าน. На Trip.com указан также адрес 61/1 Moo 7 Naklua — похоже на материковый/офисный, не используем его как точку на острове.",
+        "coordinates": {
+          "lat": 12.9225177,
+          "lon": 100.7884775,
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Lareena+Resort+Koh+Larn&format=json",
+          "osm_name": "Lareena Resort",
+          "checked_at": "2026-11-30"
+        },
+        "rating": {
+          "score": null,
+          "scale": 10,
+          "reviews_count": 553,
+          "label": "Great (категории на странице есть, общую оценку в вёрстке однозначно не сняли)",
+          "platform": "Trip.com",
+          "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/",
+          "subscores": {
+            "location": 9.1,
+            "service": 9.2,
+            "cleanliness": 9.0,
+            "amenities": 8.6
+          },
+          "checked_at": "2026-11-30",
+          "note": "На странице Trip.com видны 553 verified reviews и оценки по категориям. Общую цифру вида «X.X/10» в этой съёмке надёжно не отделили от оценки отдельного отзыва, поэтому в топ по общей оценке отель не ставим."
+        },
+        "review_summary": {
+          "pros": [
+            "Локация 9.1, сервис 9.2, чистота 9.0 (Trip.com, 553 отзыва).",
+            "Гости пишут про удобство у пирса На Бан, вид на море, близость 7-Eleven."
+          ],
+          "cons": [
+            "Есть отзыв, что до ближайшего пляжа чуть больше километра в горку, удобнее со скутером.",
+            "В сводке Trip.com: шум у парома, номера могут быть старыми."
+          ],
+          "quotes": [
+            {
+              "text": "Very convenient, excellent service! It's close to the 7-Eleven and the Na Ban Pier.",
+              "date": "2026-11-07",
+              "source": "Trip.com",
+              "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/"
+            },
+            {
+              "text": "Walking to the nearest beach is a bit over a kilometer uphill, plus the stairs down to the beach are steep. With a scooter, it's an absolute breeze.",
+              "date": "2026-10-11",
+              "source": "Trip.com",
+              "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/"
+            }
+          ],
+          "source": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/",
+          "checked_at": "2026-11-30"
+        },
+        "distances": {
+          "beach": {
+            "meters": 960,
+            "label": "960 м до пляжа Tawaen",
+            "method": "как указано на площадке",
+            "source": "Trip.com",
+            "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/",
+            "checked_at": "2026-11-30",
+            "note": "В блоке Surroundings Trip.com: «Attraction: Tawaen Beach (960m)». Отзыв гостя («чуть больше километра в горку») не усредняем с этой цифрой."
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "OSM ставит отель у «ท่าเรือหน้าบ้านเกาะล้าน» (пирс На Бан), но отдельной координаты этого пирса нет — метров не считаем. До пирса Tawaen по прямой от точки OSM ≈ 1563 м; это другой пирс, в оценку не подставляем как «пирс отеля».",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В отзыве 07.11.2026 на Trip.com: близко к 7-Eleven. Точных метров нет.",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 3973,
+          "per_night_eur": 44,
+          "price_display": "44 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых, не финальный checkout.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Trip.com",
+            "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/"
+          },
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "location_score": {
+          "value": 5.0,
+          "max": 10,
+          "incomplete": true,
+          "components": {
+            "beach": 5
+          },
+          "used_weights": {
+            "beach": 1.0
+          },
+          "missing_components": [
+            "pier",
+            "shop"
+          ],
+          "note": "оценка по известным полям, веса пересчитаны"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "sea_beach_koh_larn_1",
+        "name": "Sea Beach Koh Larn 1",
+        "name_aliases": [],
+        "destination": "ko_larn",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
         "rating": null,
-        "reviews": null,
-        "distance_to_beach": null,
-        "distance_to_beach_note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
-        "checkin": "2027-02-07",
-        "checkout": "2027-02-22",
-        "nights": 15,
-        "adults": 2,
-        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
-        "link": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
-        "source": "https://www.google.com/travel/search?q=Koh+Larn+hotels&checkin=2027-02-07&checkout=2027-02-22&adults=2&ucbcb=1",
-        "checked_at": "2026-11-30",
-        "price_display": "44 €",
-        "price_display_currency": "EUR",
-        "price_per_night_eur": 44,
-        "price_per_night_rub_converted": 3973,
-        "fx": {
-          "eur_rub": 90.2948,
-          "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-          "cbr_date": "2026-11-28"
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 1896,
+          "per_night_eur": 21,
+          "price_display": "21 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Sea+Beach+Koh+Larn+1&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Sea+Beach+Koh+Larn+1&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "blue_sky_koh_larn_resort",
+        "name": "Blue Sky Koh Larn Resort",
+        "name_aliases": [],
+        "destination": "ko_larn",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 2348,
+          "per_night_eur": 26,
+          "price_display": "26 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "puttaraksa_koh_larn",
+        "name": "Puttaraksa Koh larn",
+        "name_aliases": [],
+        "destination": "ko_larn",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 2438,
+          "per_night_eur": 27,
+          "price_display": "27 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "chill_days_koh_larn",
+        "name": "Chill Days @ Koh Larn",
+        "name_aliases": [],
+        "destination": "ko_larn",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 2889,
+          "per_night_eur": 32,
+          "price_display": "32 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=Chill+Days+@+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=Chill+Days+@+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
+        }
+      },
+      {
+        "id": "at_koh_larn_resort",
+        "name": "At Koh Larn Resort",
+        "name_aliases": [],
+        "destination": "ko_larn",
+        "area": null,
+        "is_tour_hotel": false,
+        "address": null,
+        "coordinates": null,
+        "rating": null,
+        "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+        "review_summary": null,
+        "distances": {
+          "beach": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+            "checked_at": "2026-11-30"
+          },
+          "pier": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          },
+          "shop": {
+            "meters": null,
+            "label": "нет данных",
+            "method": null,
+            "note": "нет данных",
+            "checked_at": "2026-11-30"
+          }
+        },
+        "price": {
+          "per_night_rub_converted": 3341,
+          "per_night_eur": 37,
+          "price_display": "37 €",
+          "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "source": "Google Hotel Search",
+          "link": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "dates": {
+            "checkin": "2027-02-07",
+            "checkout": "2027-02-22",
+            "nights": 15,
+            "adults": 2
+          },
+          "checked_at": "2026-11-30"
+        },
+        "booking_links": [
+          {
+            "name": "Google Hotel Search",
+            "url": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+          }
+        ],
+        "from_previous_google_snapshot": true,
+        "location_score": {
+          "value": null,
+          "max": 10,
+          "incomplete": true,
+          "components": {},
+          "note": "нет данных: нет ни одного расстояния в метрах"
+        },
+        "top_score": {
+          "value": null,
+          "incomplete": true,
+          "note": "нет гостевой оценки — в топ по умолчанию не входит"
         }
       }
     ]
-  }
+  },
+  "items": [
+    {
+      "id": "palette_jomtien_longstay",
+      "name": "Palette Jomtien Longstay",
+      "name_aliases": [
+        "Jomtien Longstay Hotel",
+        "PALETTE JOMTIEN LONGSTAY HOTEL 3*"
+      ],
+      "destination": "pattaya",
+      "area": "Джомтьен",
+      "is_tour_hotel": true,
+      "tour_role": "Основной отель самых дешёвых пакетов BG в Паттайю на 05.02 (15 и 16 ночей) и части комбо.",
+      "address": "403/28 Moo 12 Jomtien Beach Road 2, Nongprue, Banglamung, Chonburi 20150",
+      "coordinates": {
+        "lat": 12.9013541,
+        "lon": 100.8710267,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Jomtien+Longstay+Hotel&format=json",
+        "osm_name": "Jomtien Longstay Hotel",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 6.6,
+        "scale": 10,
+        "reviews_count": 1142,
+        "label": "Pleasant",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html",
+        "subscores": {
+          "location": 8.1,
+          "staff": 7.7,
+          "cleanliness": 6.9,
+          "comfort": 6.9,
+          "value": 7.2,
+          "facilities": 6.7,
+          "wifi": 5.8
+        },
+        "checked_at": "2026-11-30"
+      },
+      "review_summary": {
+        "pros": [
+          "Расположение гости оценивают высоко (8.1 из 10 на Booking.com).",
+          "Есть крытый/наружный бассейн на крыше, завтрак, бесплатная парковка."
+        ],
+        "cons": [
+          "Общая оценка 6.6 из 10 — средний уровень удобств и Wi‑Fi (5.8).",
+          "До пляжа, по данным Booking.com, около 1969 футов (≈ 600 м), не первая линия."
+        ],
+        "quotes": [],
+        "source": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html",
+        "checked_at": "2026-11-30",
+        "note": "Кратко по категориям и описанию площадки, без выдуманных цитат гостей: на странице в этой съёмке развёрнутых отзывов с именами в блоке оценок не забирали."
+      },
+      "distances": {
+        "beach": {
+          "meters": 600,
+          "label": "≈ 600 м до пляжа (1969 футов)",
+          "method": "как указано на площадке",
+          "source": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html",
+          "checked_at": "2026-11-30",
+          "note": "Booking.com пишет «1969 feet from the beach» и что расстояние в описании считается по OpenStreetMap."
+        },
+        "pier": {
+          "meters": 2961,
+          "label": "≈ 2961 м до пирса Bali Hai",
+          "method": "по прямой",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Bali+Hai+Pier+Pattaya&format=json",
+          "checked_at": "2026-11-30",
+          "note": "От координат отеля до «ท่าเรือแหลมบาลีฮาย» / Bali Hai Pier."
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Точное расстояние до 7-Eleven в метрах не измерили (Overpass OSM в этой сессии не ответил).",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось (HotelSearch недоступен, на Booking.com без выбранных дат цена не показана).",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/jomtien-longstay-pattaya-south.en-gb.html"
+        },
+        {
+          "name": "Официальный сайт (hotelschonburi.com)",
+          "url": "https://www.hotelschonburi.com/jomtien-longstay-hotel-sha-plus-certified/"
+        }
+      ],
+      "location_score": {
+        "value": 5.4,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "beach": 6,
+          "pier": 4
+        },
+        "used_weights": {
+          "beach": 0.706,
+          "pier": 0.294
+        },
+        "missing_components": [
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 6.12,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "id": "quarter_09_beach",
+      "name": "Quarter 09 Beach",
+      "name_aliases": [
+        "QUARTER 09 BEACH 3*"
+      ],
+      "destination": "pattaya",
+      "area": "Джомтьен",
+      "is_tour_hotel": true,
+      "tour_role": "Самый дешёвый отель в пакетах BG в Паттайю на вылет 06.02, 15 ночей, и во многих других датах.",
+      "address": "125/19 M.12 Jomtien Beach Road, Nongprue, Banglamung, Chonburi 20250",
+      "coordinates": null,
+      "coordinates_note": "Официальный адрес есть, точка в OSM Nominatim по запросам «Quarter 09 Beach» и «125/19 Jomtien Beach Road Pattaya» не нашлась. Координаты не выдумываем.",
+      "rating": {
+        "score": 7.9,
+        "scale": 10,
+        "reviews_count": 3029,
+        "label": "Very good",
+        "platform": "Agoda",
+        "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html",
+        "subscores": {
+          "location": 8.8,
+          "service": 8.1,
+          "value": 8.0,
+          "cleanliness": 7.8
+        },
+        "checked_at": "2026-11-30"
+      },
+      "review_summary": {
+        "pros": [
+          "Локация: «Excellent location — 40 meters to the beach», пляж через дорогу.",
+          "Гости отмечают персонал, бассейн и соотношение цены и качества."
+        ],
+        "cons": [
+          "На странице Agoda среди минусов (в т.ч. в более ранней выдаче той же страницы) встречаются замечания про небольшой бассейн и завтрак, комфорт номера оценивается ниже локации."
+        ],
+        "quotes": [
+          {
+            "text": "The location was fantastic, right by the beach.",
+            "source": "Agoda, цитата в блоке Highlights",
+            "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html"
+          }
+        ],
+        "source": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": 40,
+          "label": "40 м до пляжа",
+          "method": "как указано на площадке",
+          "source": "Agoda",
+          "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html",
+          "checked_at": "2026-11-30",
+          "note": "Формулировка Agoda: «40 meters to the beach»; также «beach just across the road»."
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Координат отеля нет, расстояние до Bali Hai по прямой не считали.",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Точных метров до 7-Eleven нет. В одном отзыве на Agoda (в предыдущей выдаче той же страницы) гость писал, что 7-Eleven рядом с отелем — это не измерение.",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось.",
+      "booking_links": [
+        {
+          "name": "Agoda",
+          "url": "https://www.agoda.com/en-gb/quarter-09-beach/hotel/pattaya-th.html"
+        },
+        {
+          "name": "Официальный сайт",
+          "url": "https://www.quarter09beach.com/contact/"
+        }
+      ],
+      "location_score": {
+        "value": 10.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "beach": 10
+        },
+        "used_weights": {
+          "beach": 1.0
+        },
+        "missing_components": [
+          "pier",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 8.74,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "id": "kokotel_pattaya_south_beach",
+      "name": "Kokotel Pattaya South Beach",
+      "name_aliases": [],
+      "destination": "pattaya",
+      "area": "Южная Паттайя / Walking Street",
+      "is_tour_hotel": false,
+      "address": "293/36 Moo 10, Pattaya Sai 2 Soi 15, Nongprue, Banglamung, Chonburi 20150",
+      "coordinates": {
+        "lat": 12.9271474,
+        "lon": 100.8806461,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Kokotel+Pattaya+South+Beach&format=json",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 8.0,
+        "scale": 10,
+        "reviews_count": 1912,
+        "label": "Very Good",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html",
+        "subscores": {
+          "location": 8.4,
+          "staff": 8.8,
+          "cleanliness": 8.5,
+          "comfort": 8.4,
+          "value": 8.3,
+          "facilities": 8.0,
+          "wifi": 8.4
+        },
+        "also": {
+          "platform": "Agoda",
+          "score": 8.2,
+          "scale": 10,
+          "reviews_count": 4760,
+          "url": "https://www.agoda.com/kokotel-pattaya-south-beach/hotel/pattaya-th.html",
+          "checked_at": "2026-11-30"
+        },
+        "checked_at": "2026-11-30"
+      },
+      "review_summary": {
+        "pros": [
+          "Персонал 8.8, чистота 8.5, «несколько минут пешком до пляжа и Walking Street».",
+          "Гости хвалят просторные номера, тишину на боковой улице при близости к центру."
+        ],
+        "cons": [
+          "Есть отзыв, что «локация немного в стороне, каждый раз нужен Grab».",
+          "Точных метров до пляжа площадка не даёт."
+        ],
+        "quotes": [
+          {
+            "text": "The location is the best! You’re close to all the action but still it’s quiet and private. Very clean and comfortable at a great value! 711 is walking distance",
+            "author": "Brandon, Thailand",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html"
+          },
+          {
+            "text": "Location was little bit off, everytime need grab.",
+            "author": "Abbas, Pakistan",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/neta-resort-pattaya.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Booking.com пишет «A few minutes' walk from the beach and the popular nightlife on Walking Street», без метров. В оценку удобства пляж поэтому не входит.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": 1380,
+          "label": "≈ 1380 м до пирса Bali Hai",
+          "method": "по прямой",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Bali+Hai+Pier+Pattaya&format=json",
+          "checked_at": "2026-11-30",
+          "note": null
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В отзыве на Booking.com: «711 is walking distance». Точных метров нет.",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1806,
+        "per_night_eur": 20,
+        "price_display": "20 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/neta-resort-pattaya.html"
+        },
+        {
+          "name": "Agoda",
+          "url": "https://www.agoda.com/kokotel-pattaya-south-beach/hotel/pattaya-th.html"
+        },
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "location_score": {
+        "value": 6.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "pier": 6
+        },
+        "used_weights": {
+          "pier": 1.0
+        },
+        "missing_components": [
+          "beach",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 7.2,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "id": "malibu_samed_resort",
+      "name": "Malibu Samed Resort",
+      "name_aliases": [
+        "Malibu Garden Resort",
+        "MALIBU SAMED RESORT (ex. MALIBU GARDEN) 3*"
+      ],
+      "destination": "ko_samet",
+      "area": "Wong Duean / Ao Wongduan",
+      "is_tour_hotel": true,
+      "tour_role": "Островной отель официального комбо BG «Бангкок — Самет — Паттайя».",
+      "address": "77 Moo 4 Wongduen Beach Phe, 21160 Ko Samed",
+      "coordinates": {
+        "lat": 12.555261,
+        "lon": 101.4511573,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Malibu+Garden+Resort&format=json",
+        "osm_name": "Malibu Garden Resort",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 7.4,
+        "scale": 10,
+        "reviews_count": 209,
+        "label": "Good",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
+        "subscores": {
+          "location": 8.8,
+          "staff": 8.4,
+          "cleanliness": 7.5,
+          "comfort": 7.5,
+          "value": 7.5,
+          "facilities": 7.3,
+          "wifi": 6.1
+        },
+        "checked_at": "2026-11-30"
+      },
+      "review_summary": {
+        "pros": [
+          "Локация 8.8, beachfront, «ближайший пляж — 30 футов» (≈ 9 м).",
+          "Гости хвалят персонал и сам пляж Wong Duean."
+        ],
+        "cons": [
+          "Wi‑Fi 6.1 из 10.",
+          "На Agoda (та же сеть, другая площадка) встречаются жалобы на изношенные номера и слабый напор душа — в карточке Booking.com этого блока в съёмке не дублируем как «оценку Booking»."
+        ],
+        "quotes": [],
+        "source": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
+        "checked_at": "2026-11-30",
+        "note": "Плюсы и минусы по категориям Booking.com и описанию «a few steps from Wong Duean Beach». Развёрнутые цитаты гостей с этой страницы в съёмке не копировали целиком."
+      },
+      "distances": {
+        "beach": {
+          "meters": 9,
+          "label": "≈ 9 м до пляжа (30 футов), beachfront",
+          "method": "как указано на площадке",
+          "source": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Booking.com: «The nearest beach is 30 ft from Malibu Samed Resort» и пометка Beachfront. Рядом в OSM есть пляж «หาดวงเดือน» (12.5538490, 101.4502220), но до уреза воды у корпуса это не обязательно то же расстояние — для оценки берём цифру площадки."
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Пирс Na Dan на острове в OSM Nominatim по запросу не нашёлся. До материкового Ban Phe Pier по прямой ≈ 8104 м — это не маршрут с паромным участком, в оценку пирса не входит.",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Точных метров до 7-Eleven нет.",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/malibu-garden-resort.html"
+        },
+        {
+          "name": "Официальный сайт",
+          "url": "https://www.malibusamed.com/contactus"
+        }
+      ],
+      "location_score": {
+        "value": 10.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "beach": 10
+        },
+        "used_weights": {
+          "beach": 1.0
+        },
+        "missing_components": [
+          "pier",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 8.44,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "id": "koh_chang_cliff_beach",
+      "name": "Koh Chang Cliff Beach Resort",
+      "name_aliases": [
+        "KOH CHANG CLIFF BEACH RESORT 4*"
+      ],
+      "destination": "ko_chang",
+      "area": "Kai Bae Beach",
+      "is_tour_hotel": true,
+      "tour_role": "Островной отель официального комбо BG «Паттайя — Ко Чанг — Бангкок».",
+      "address": "38/4 Moo 4, Kai Bae Beach, Trad 23170, Ko Chang",
+      "coordinates": null,
+      "coordinates_note": "Адрес подтверждён официальным сайтом и Booking.com. Точка в OSM Nominatim по имени не нашлась, координаты не выдумываем.",
+      "rating": {
+        "score": 7.7,
+        "scale": 10,
+        "reviews_count": 472,
+        "label": "Good",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html",
+        "subscores": {
+          "location": 8.5,
+          "staff": 9.0,
+          "cleanliness": 7.9,
+          "comfort": 8.0,
+          "value": 7.7,
+          "facilities": 7.5,
+          "wifi": 7.9
+        },
+        "checked_at": "2026-11-30"
+      },
+      "review_summary": {
+        "pros": [
+          "Персонал 9.0, локация 8.5, свой пляж и infinity-бассейн на скале.",
+          "Гости хвалят виды, тишину и завтрак."
+        ],
+        "cons": [
+          "В отзывах на той же странице встречается «комната большая и приятная, но пыльная».",
+          "До пирса Ao Sapparod — «10 минут на машине», без метров; много ступенек/склон (это есть в отзывах на Google Travel, в карточку Booking не переносим как измерение)."
+        ],
+        "quotes": [
+          {
+            "text": "The view out from the villa was amazing, the huge balcony had a breathtaking view. The room was very big and nice but dusty.",
+            "author": "Thomas, Germany",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html"
+          },
+          {
+            "text": "Beautiful views, lovely beach, amazing infinity pool, good breakfast and cocktails and very friendly staff",
+            "author": "Natiko003, Slovenia",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": 0,
+          "label": "beachfront, свой пляж",
+          "method": "как указано на площадке",
+          "source": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Площадка помечает Beachfront и Private beach area, без отдельных метров. Для формулы принимаем 0 м как «на пляже», не как замер рулеткой."
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Booking.com: «a 10-minute drive from Ao Sapparod Pier». Минут не переводим в метры. Координат отеля нет — по прямой не считали.",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Точных метров до 7-Eleven нет.",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 07–22.02.2027 в этой съёмке снять не удалось.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/koh-chang-cliff-beach-resort.html"
+        },
+        {
+          "name": "Официальный сайт",
+          "url": "https://kohchangcliffbeach.com/"
+        }
+      ],
+      "location_score": {
+        "value": 10.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "beach": 10
+        },
+        "used_weights": {
+          "beach": 1.0
+        },
+        "missing_components": [
+          "pier",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 8.62,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "id": "brighton_hotel_bangkok",
+      "name": "Brighton Hotel Bangkok",
+      "name_aliases": [
+        "BRIGHTON HOTEL BANGKOK 4*"
+      ],
+      "destination": "bangkok",
+      "area": "Bangna",
+      "is_tour_hotel": true,
+      "tour_role": "Ночь в Бангкоке в комбо-турах BG (обычно 1 ночь).",
+      "address": "222 Sampawut Road, Bangna, 10260 Bangkok",
+      "coordinates": null,
+      "coordinates_note": "Адрес есть на Booking.com. Точка в OSM Nominatim по «Brighton Hotel Bangkok» не нашлась.",
+      "rating": {
+        "score": 7.8,
+        "scale": 10,
+        "reviews_count": 488,
+        "label": "Good",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/brighton-suite.html",
+        "subscores": {
+          "location": 7.6,
+          "staff": 8.7,
+          "cleanliness": 8.2,
+          "comfort": 8.1,
+          "value": 8.2,
+          "facilities": 7.9,
+          "wifi": 6.8
+        },
+        "checked_at": "2026-11-30"
+      },
+      "review_summary": {
+        "pros": [
+          "Персонал 8.7, чистота 8.2, бесплатный шаттл до BITEC, завтрак хвалят.",
+          "Гости отмечают 7-Eleven рядом и тихий район."
+        ],
+        "cons": [
+          "Локация 7.6 — это Bangna, не центр Силома/Сукхумвит: 3100 футов (≈ 945 м) до BTS Bangna.",
+          "Wi‑Fi 6.8 из 10."
+        ],
+        "quotes": [
+          {
+            "text": "Very comfortable and clean rooms. Good breakfast. Very friendly staff. Quiet neighborhood. Subway is in about 10-15 minutes and theres is 7eleven nearby",
+            "author": "Zina, Russia",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/brighton-suite.html"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/brighton-suite.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Это городской отель в Бангкоке, не пляжный.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": 945,
+          "label": "≈ 945 м до станции BTS Bangna (3100 футов)",
+          "method": "как указано на площадке",
+          "source": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/brighton-suite.html",
+          "checked_at": "2026-11-30",
+          "note": "Для бангкокского отеля вместо пирса используем ближайший рельсовый транспорт: «3,100 ft walking from BTS-Bangna station». Есть и формулировка «15-minute walk» — в метры её не переводим, берём футы площадки."
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В отзывах «7eleven nearby», без метров.",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на даты поездки в этой съёмке снять не удалось.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/brighton-suite.html"
+        }
+      ],
+      "location_score": {
+        "value": 6.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "pier": 6
+        },
+        "used_weights": {
+          "pier": 1.0
+        },
+        "missing_components": [
+          "beach",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 7.08,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "id": "lareena_resort_koh_larn",
+      "name": "Lareena Resort By The Sea Koh Larn",
+      "name_aliases": [
+        "Lareena Resort Koh Larn Pattaya",
+        "Lareena Resort"
+      ],
+      "destination": "ko_larn",
+      "area": "у пирса На Бан / ท่าเรือหน้าบ้าน",
+      "is_tour_hotel": false,
+      "address": "В OSM: Lareena Resort, ท่าเรือหน้าบ้านเกาะล้าน. На Trip.com указан также адрес 61/1 Moo 7 Naklua — похоже на материковый/офисный, не используем его как точку на острове.",
+      "coordinates": {
+        "lat": 12.9225177,
+        "lon": 100.7884775,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Lareena+Resort+Koh+Larn&format=json",
+        "osm_name": "Lareena Resort",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": null,
+        "scale": 10,
+        "reviews_count": 553,
+        "label": "Great (категории на странице есть, общую оценку в вёрстке однозначно не сняли)",
+        "platform": "Trip.com",
+        "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/",
+        "subscores": {
+          "location": 9.1,
+          "service": 9.2,
+          "cleanliness": 9.0,
+          "amenities": 8.6
+        },
+        "checked_at": "2026-11-30",
+        "note": "На странице Trip.com видны 553 verified reviews и оценки по категориям. Общую цифру вида «X.X/10» в этой съёмке надёжно не отделили от оценки отдельного отзыва, поэтому в топ по общей оценке отель не ставим."
+      },
+      "review_summary": {
+        "pros": [
+          "Локация 9.1, сервис 9.2, чистота 9.0 (Trip.com, 553 отзыва).",
+          "Гости пишут про удобство у пирса На Бан, вид на море, близость 7-Eleven."
+        ],
+        "cons": [
+          "Есть отзыв, что до ближайшего пляжа чуть больше километра в горку, удобнее со скутером.",
+          "В сводке Trip.com: шум у парома, номера могут быть старыми."
+        ],
+        "quotes": [
+          {
+            "text": "Very convenient, excellent service! It's close to the 7-Eleven and the Na Ban Pier.",
+            "date": "2026-11-07",
+            "source": "Trip.com",
+            "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/"
+          },
+          {
+            "text": "Walking to the nearest beach is a bit over a kilometer uphill, plus the stairs down to the beach are steep. With a scooter, it's an absolute breeze.",
+            "date": "2026-10-11",
+            "source": "Trip.com",
+            "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/"
+          }
+        ],
+        "source": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": 960,
+          "label": "960 м до пляжа Tawaen",
+          "method": "как указано на площадке",
+          "source": "Trip.com",
+          "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/",
+          "checked_at": "2026-11-30",
+          "note": "В блоке Surroundings Trip.com: «Attraction: Tawaen Beach (960m)». Отзыв гостя («чуть больше километра в горку») не усредняем с этой цифрой."
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "OSM ставит отель у «ท่าเรือหน้าบ้านเกาะล้าน» (пирс На Бан), но отдельной координаты этого пирса нет — метров не считаем. До пирса Tawaen по прямой от точки OSM ≈ 1563 м; это другой пирс, в оценку не подставляем как «пирс отеля».",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В отзыве 07.11.2026 на Trip.com: близко к 7-Eleven. Точных метров нет.",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 3973,
+        "per_night_eur": 44,
+        "price_display": "44 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых, не финальный checkout.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Trip.com",
+          "url": "https://ph.trip.com/hotels/ko-larn-hotel-detail-1210438/lareena-resort-koh-larn-pattaya/"
+        },
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "location_score": {
+        "value": 5.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "beach": 5
+        },
+        "used_weights": {
+          "beach": 1.0
+        },
+        "missing_components": [
+          "pier",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "miss_hong_house",
+      "name": "Miss Hong House",
+      "name_aliases": [],
+      "destination": "ko_samet",
+      "area": "Sai Kaew Beach",
+      "is_tour_hotel": false,
+      "address": "35/37 Moo 4, Tambon Phe, Sai Kaew Beach, Ko Samet 21160",
+      "coordinates": {
+        "lat": 12.5699907,
+        "lon": 101.4667503,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Miss+Hong+House+Koh+Samet&format=json",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": null,
+        "scale": 10,
+        "reviews_count": 474,
+        "label": "Very good (числовую оценку на странице в этой съёмке однозначно не сняли)",
+        "platform": "Agoda",
+        "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html",
+        "checked_at": "2026-11-30",
+        "note": "Виден заголовок «Very good» и 474 отзыва. Цифру вида 7.x в снятом тексте страницы не зафиксировали — в топ по оценке не ставим."
+      },
+      "review_summary": {
+        "pros": [
+          "В Highlights Agoda: «Location was perfect - quick walk to the beach», дружелюбный хозяин, тихо."
+        ],
+        "cons": [],
+        "quotes": [
+          {
+            "text": "Location was perfect - quick walk to the beach",
+            "source": "Agoda Highlights",
+            "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html"
+          },
+          {
+            "text": "Exceptionally clean with fresh towels each day.",
+            "author": "Nichola, United Kingdom",
+            "source": "Agoda",
+            "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html"
+          }
+        ],
+        "source": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Agoda: «quick walk to the beach», без метров. Адрес — Sai Kaew Beach.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "До материкового Ban Phe Pier по прямой ≈ 7049 м, это не замена пирсу Na Dan. Островной пирс в OSM не привязали.",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub": 2870,
+        "price_display": "2 870 ₽",
+        "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Agoda",
+          "url": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html"
+        },
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "pandora_resort_koh_samet",
+      "name": "Pandora Resort Koh Samet",
+      "name_aliases": [
+        "Resort Pandora"
+      ],
+      "destination": "ko_samet",
+      "area": "севернее Sai Kaew / Ao Hin Khok (по адресу OSM)",
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": {
+        "lat": 12.579418,
+        "lon": 101.4501529,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Pandora+Resort+Koh+Samet&format=json",
+        "osm_name": "Resort Pandora",
+        "checked_at": "2026-11-30"
+      },
+      "rating": null,
+      "rating_note": "Страница Booking.com https://www.booking.com/hotel/th/pandora-ko-samed.html в этой съёмке не открылась (таймаут). Оценку не подставляем из поисковой выдачи.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Островной пирс не привязан. До Ban Phe Pier по прямой ≈ 5449 м — не маршрут с паромом.",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub": 2910,
+        "price_display": "2 910 ₽",
+        "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Pandora+Resort+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Booking.com (страница; в этой съёмке не прочитана)",
+          "url": "https://www.booking.com/hotel/th/pandora-ko-samed.html"
+        },
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Pandora+Resort+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "diamond_hill_salak_phet",
+      "name": "Diamond Hill Salak Phet",
+      "name_aliases": [
+        "Diamond hill salak phet"
+      ],
+      "destination": "ko_chang",
+      "area": "Salak Phet (восточная сторона острова, мангры)",
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": {
+        "lat": 11.9960116,
+        "lon": 102.367921,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Diamond+Hill+Salak+Phet&format=json",
+        "checked_at": "2026-11-30"
+      },
+      "rating": null,
+      "rating_note": "Гостевую оценку с площадки в этой съёмке не снимали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "Западные пляжи (Kai Bae и др.) далеко; точных метров до ближайшего своего пляжа нет.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": 9220,
+          "label": "≈ 9220 м до пирса Kai Bae",
+          "method": "по прямой",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Kai+Bae+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Это восточная сторона острова. До паромного Ao Thammachat по прямой ≈ 22449 м. Для типичного «пляжного» Ко Чанга расположение неудобное."
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1084,
+        "per_night_eur": 12,
+        "price_display": "12 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых. Цена низкая, объект не на западном побережье.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Diamond+Hill+Salak+Phet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Diamond+Hill+Salak+Phet&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "location_score": {
+        "value": 1.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "pier": 1
+        },
+        "used_weights": {
+          "pier": 1.0
+        },
+        "missing_components": [
+          "beach",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "palette_walking_street_pattaya",
+      "name": "Palette Walking Street Pattaya",
+      "name_aliases": [],
+      "destination": "pattaya",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 903,
+        "per_night_eur": 10,
+        "price_display": "10 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "b2_jomtien_pattaya",
+      "name": "B2 Jomtien Pattaya Boutique & Budget Hotel",
+      "name_aliases": [],
+      "destination": "pattaya",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1445,
+        "per_night_eur": 16,
+        "price_display": "16 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "prima_place_pattaya",
+      "name": "Prima Place",
+      "name_aliases": [],
+      "destination": "pattaya",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": {
+        "lat": 12.919947,
+        "lon": 100.8812523,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Prima+Place+Pattaya&format=json",
+        "osm_name": "Prima Place B/C",
+        "note": "В OSM есть Prima Place B/C (apartments) и Prima Place A (guest_house) рядом. Берём B/C 12.9199470, 100.8812523. Это может быть апартаменты, не классический отель.",
+        "checked_at": "2026-11-30"
+      },
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": 1688,
+          "label": "≈ 1688 м до пирса Bali Hai",
+          "method": "по прямой",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Bali+Hai+Pier+Pattaya&format=json",
+          "checked_at": "2026-11-30",
+          "note": "От Prima Place B/C."
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1445,
+        "per_night_eur": 16,
+        "price_display": "16 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": 4.0,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "pier": 4
+        },
+        "used_weights": {
+          "pier": 1.0
+        },
+        "missing_components": [
+          "beach",
+          "shop"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "the_class_boutique_pattaya",
+      "name": "The Class Boutique Hotel Pattaya",
+      "name_aliases": [],
+      "destination": "pattaya",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1535,
+        "per_night_eur": 17,
+        "price_display": "17 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "illusions_hostel_club",
+      "name": "Illusions Hostel & Club",
+      "name_aliases": [],
+      "destination": "pattaya",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1625,
+        "per_night_eur": 18,
+        "price_display": "18 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "flow_stay_koh_samet",
+      "name": "Flow stay Koh Samet",
+      "name_aliases": [],
+      "destination": "ko_samet",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub": 2393,
+        "price_display": "2 393 ₽",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Flow+stay+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Flow+stay+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "crescent_bay_resort_samet",
+      "name": "Crescent Bay Resort",
+      "name_aliases": [],
+      "destination": "ko_samet",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub": 2452,
+        "price_display": "2 452 ₽ СКИДКА На 20% дешевле, чем обычно",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Crescent+Bay+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Crescent+Bay+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "kohchang7_seaview_bungalow",
+      "name": "kohchang7 seaview bungalow.태국꼬창7한식당.kohchag7 korean restaurant.",
+      "name_aliases": [],
+      "destination": "ko_chang",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1264,
+        "per_night_eur": 14,
+        "price_display": "14 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "rasta_view_bungalow",
+      "name": "Rasta View Bungalow",
+      "name_aliases": [],
+      "destination": "ko_chang",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1264,
+        "per_night_eur": 14,
+        "price_display": "14 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "carpe_diem_guest_house",
+      "name": "Carpe Diem Guest House",
+      "name_aliases": [],
+      "destination": "ko_chang",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1354,
+        "per_night_eur": 15,
+        "price_display": "15 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "lonely_beach_pool_resort",
+      "name": "Lonely Beach Pool Resort",
+      "name_aliases": [],
+      "destination": "ko_chang",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1445,
+        "per_night_eur": 16,
+        "price_display": "16 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "homebar_kohchang",
+      "name": "Homebar Kohchang",
+      "name_aliases": [],
+      "destination": "ko_chang",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1625,
+        "per_night_eur": 18,
+        "price_display": "18 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "sea_beach_koh_larn_1",
+      "name": "Sea Beach Koh Larn 1",
+      "name_aliases": [],
+      "destination": "ko_larn",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 1896,
+        "per_night_eur": 21,
+        "price_display": "21 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Sea+Beach+Koh+Larn+1&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Sea+Beach+Koh+Larn+1&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "blue_sky_koh_larn_resort",
+      "name": "Blue Sky Koh Larn Resort",
+      "name_aliases": [],
+      "destination": "ko_larn",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 2348,
+        "per_night_eur": 26,
+        "price_display": "26 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "puttaraksa_koh_larn",
+      "name": "Puttaraksa Koh larn",
+      "name_aliases": [],
+      "destination": "ko_larn",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 2438,
+        "per_night_eur": 27,
+        "price_display": "27 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "chill_days_koh_larn",
+      "name": "Chill Days @ Koh Larn",
+      "name_aliases": [],
+      "destination": "ko_larn",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 2889,
+        "per_night_eur": 32,
+        "price_display": "32 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=Chill+Days+@+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Chill+Days+@+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "id": "at_koh_larn_resort",
+      "name": "At Koh Larn Resort",
+      "name_aliases": [],
+      "destination": "ko_larn",
+      "area": null,
+      "is_tour_hotel": false,
+      "address": null,
+      "coordinates": null,
+      "rating": null,
+      "rating_note": "Рейтинг и число отзывов в выдаче Google Hotel Search не извлечены; отдельную страницу площадки в этой съёмке не открывали.",
+      "review_summary": null,
+      "distances": {
+        "beach": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "В выдаче Google Hotel Search расстояние до пляжа однозначно не извлечено.",
+          "checked_at": "2026-11-30"
+        },
+        "pier": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        },
+        "shop": {
+          "meters": null,
+          "label": "нет данных",
+          "method": null,
+          "note": "нет данных",
+          "checked_at": "2026-11-30"
+        }
+      },
+      "price": {
+        "per_night_rub_converted": 3341,
+        "per_night_eur": 37,
+        "price_display": "37 €",
+        "price_per_night_note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+        "source": "Google Hotel Search",
+        "link": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+        "dates": {
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2"
+        }
+      ],
+      "from_previous_google_snapshot": true,
+      "location_score": {
+        "value": null,
+        "max": 10,
+        "incomplete": true,
+        "components": {},
+        "note": "нет данных: нет ни одного расстояния в метрах"
+      },
+      "top_score": {
+        "value": null,
+        "incomplete": true,
+        "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    }
+  ]
 }

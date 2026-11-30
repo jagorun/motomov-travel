@@ -1,0 +1,708 @@
+{
+  "note": "История цен отелей на даты поездки (заезд 07.02.2027, выезд 22.02.2027, 15 ночей, 2 взрослых), если не указано иное. Новая точка пишется только при изменении цены; иначе обновляется last_checked_at. Формат параллелен price_history.json. Живой съёмки через curl в этой среде нет: Google Hotel Search и Booking отдают цены скриптом/после выбора дат, инструмент HotelSearch недоступен. Первый набор точек — снимок Google Hotel Search от 30.11.2026. Отели туров BG без цены ждут следующую съёмку.",
+  "checked_at": "2026-11-30",
+  "dates": {
+    "checkin": "2027-02-07",
+    "checkout": "2027-02-22",
+    "nights": 15,
+    "adults": 2
+  },
+  "fx": {
+    "source": "https://www.cbr-xml-daily.ru/daily_json.js",
+    "cbr_date": "2026-11-28",
+    "timestamp_msk": "2026-11-30T12:00:00+03:00",
+    "usd_rub": 82.2732,
+    "eur_rub": 90.2948,
+    "thb_rub": 2.42158,
+    "note": "Курс ЦБ на 28.11.2026 (съёмка 30.11.2026, Europe/Moscow)."
+  },
+  "series": [
+    {
+      "id": "kokotel_pattaya_south_beach",
+      "hotel_id": "kokotel_pattaya_south_beach",
+      "name": "Kokotel Pattaya South Beach",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1806,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1806,
+          "price_display": "20 €",
+          "currency": "EUR",
+          "per_night_eur": 20,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "lareena_resort_koh_larn",
+      "hotel_id": "lareena_resort_koh_larn",
+      "name": "Lareena Resort By The Sea Koh Larn",
+      "destination": "ko_larn",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 3973,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 3973,
+          "price_display": "44 €",
+          "currency": "EUR",
+          "per_night_eur": 44,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых, не финальный checkout.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "miss_hong_house",
+      "hotel_id": "miss_hong_house",
+      "name": "Miss Hong House",
+      "destination": "ko_samet",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2870,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2870,
+          "price_display": "2 870 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "pandora_resort_koh_samet",
+      "hotel_id": "pandora_resort_koh_samet",
+      "name": "Pandora Resort Koh Samet",
+      "destination": "ko_samet",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2910,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2910,
+          "price_display": "2 910 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Pandora+Resort+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "diamond_hill_salak_phet",
+      "hotel_id": "diamond_hill_salak_phet",
+      "name": "Diamond Hill Salak Phet",
+      "destination": "ko_chang",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1084,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1084,
+          "price_display": "12 €",
+          "currency": "EUR",
+          "per_night_eur": 12,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Diamond+Hill+Salak+Phet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых. Цена низкая, объект не на западном побережье.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "palette_walking_street_pattaya",
+      "hotel_id": "palette_walking_street_pattaya",
+      "name": "Palette Walking Street Pattaya",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 903,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 903,
+          "price_display": "10 €",
+          "currency": "EUR",
+          "per_night_eur": 10,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "b2_jomtien_pattaya",
+      "hotel_id": "b2_jomtien_pattaya",
+      "name": "B2 Jomtien Pattaya Boutique & Budget Hotel",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1445,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1445,
+          "price_display": "16 €",
+          "currency": "EUR",
+          "per_night_eur": 16,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "prima_place_pattaya",
+      "hotel_id": "prima_place_pattaya",
+      "name": "Prima Place",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1445,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1445,
+          "price_display": "16 €",
+          "currency": "EUR",
+          "per_night_eur": 16,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "the_class_boutique_pattaya",
+      "hotel_id": "the_class_boutique_pattaya",
+      "name": "The Class Boutique Hotel Pattaya",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1535,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1535,
+          "price_display": "17 €",
+          "currency": "EUR",
+          "per_night_eur": 17,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "illusions_hostel_club",
+      "hotel_id": "illusions_hostel_club",
+      "name": "Illusions Hostel & Club",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1625,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1625,
+          "price_display": "18 €",
+          "currency": "EUR",
+          "per_night_eur": 18,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "flow_stay_koh_samet",
+      "hotel_id": "flow_stay_koh_samet",
+      "name": "Flow stay Koh Samet",
+      "destination": "ko_samet",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2393,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2393,
+          "price_display": "2 393 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Flow+stay+Koh+Samet&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "crescent_bay_resort_samet",
+      "hotel_id": "crescent_bay_resort_samet",
+      "name": "Crescent Bay Resort",
+      "destination": "ko_samet",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2452,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2452,
+          "price_display": "2 452 ₽ СКИДКА На 20% дешевле, чем обычно",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Crescent+Bay+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "kohchang7_seaview_bungalow",
+      "hotel_id": "kohchang7_seaview_bungalow",
+      "name": "kohchang7 seaview bungalow.태국꼬창7한식당.kohchag7 korean restaurant.",
+      "destination": "ko_chang",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1264,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1264,
+          "price_display": "14 €",
+          "currency": "EUR",
+          "per_night_eur": 14,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "rasta_view_bungalow",
+      "hotel_id": "rasta_view_bungalow",
+      "name": "Rasta View Bungalow",
+      "destination": "ko_chang",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1264,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1264,
+          "price_display": "14 €",
+          "currency": "EUR",
+          "per_night_eur": 14,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "carpe_diem_guest_house",
+      "hotel_id": "carpe_diem_guest_house",
+      "name": "Carpe Diem Guest House",
+      "destination": "ko_chang",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1354,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1354,
+          "price_display": "15 €",
+          "currency": "EUR",
+          "per_night_eur": 15,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "lonely_beach_pool_resort",
+      "hotel_id": "lonely_beach_pool_resort",
+      "name": "Lonely Beach Pool Resort",
+      "destination": "ko_chang",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1445,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1445,
+          "price_display": "16 €",
+          "currency": "EUR",
+          "per_night_eur": 16,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "homebar_kohchang",
+      "hotel_id": "homebar_kohchang",
+      "name": "Homebar Kohchang",
+      "destination": "ko_chang",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1625,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1625,
+          "price_display": "18 €",
+          "currency": "EUR",
+          "per_night_eur": 18,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "sea_beach_koh_larn_1",
+      "hotel_id": "sea_beach_koh_larn_1",
+      "name": "Sea Beach Koh Larn 1",
+      "destination": "ko_larn",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1896,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 1896,
+          "price_display": "21 €",
+          "currency": "EUR",
+          "per_night_eur": 21,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Sea+Beach+Koh+Larn+1&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "blue_sky_koh_larn_resort",
+      "hotel_id": "blue_sky_koh_larn_resort",
+      "name": "Blue Sky Koh Larn Resort",
+      "destination": "ko_larn",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2348,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2348,
+          "price_display": "26 €",
+          "currency": "EUR",
+          "per_night_eur": 26,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "puttaraksa_koh_larn",
+      "hotel_id": "puttaraksa_koh_larn",
+      "name": "Puttaraksa Koh larn",
+      "destination": "ko_larn",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2438,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2438,
+          "price_display": "27 €",
+          "currency": "EUR",
+          "per_night_eur": 27,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "chill_days_koh_larn",
+      "hotel_id": "chill_days_koh_larn",
+      "name": "Chill Days @ Koh Larn",
+      "destination": "ko_larn",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 2889,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 2889,
+          "price_display": "32 €",
+          "currency": "EUR",
+          "per_night_eur": 32,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Chill+Days+@+Koh+Larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "at_koh_larn_resort",
+      "hotel_id": "at_koh_larn_resort",
+      "name": "At Koh Larn Resort",
+      "destination": "ko_larn",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 3341,
+      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "points": [
+        {
+          "at": "2026-11-30T16:30:00+03:00",
+          "checked_at": "2026-11-30",
+          "price_per_night_rub": 3341,
+          "price_display": "37 €",
+          "currency": "EUR",
+          "per_night_eur": 37,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    }
+  ],
+  "awaiting_price": [
+    {
+      "id": "palette_jomtien_longstay",
+      "name": "Palette Jomtien Longstay",
+      "reason": "нет живой цены на даты поездки в этой съёмке"
+    },
+    {
+      "id": "quarter_09_beach",
+      "name": "Quarter 09 Beach",
+      "reason": "нет живой цены на даты поездки в этой съёмке"
+    },
+    {
+      "id": "malibu_samed_resort",
+      "name": "Malibu Samed Resort",
+      "reason": "нет живой цены на даты поездки в этой съёмке"
+    },
+    {
+      "id": "koh_chang_cliff_beach",
+      "name": "Koh Chang Cliff Beach Resort",
+      "reason": "нет живой цены на даты поездки в этой съёмке"
+    },
+    {
+      "id": "brighton_hotel_bangkok",
+      "name": "Brighton Hotel Bangkok",
+      "reason": "нет живой цены на даты поездки в этой съёмке"
+    }
+  ]
+}
