@@ -12,6 +12,8 @@
     python3 scripts/check_prices.py --force-point   # записать точку даже при той же цене
 
 Ничего не бронирует и не отправляет заявки. Цифры только из API BG.
+Отслеживаем только серии из price_history.json (сейчас 10 ключевых туров в окне дат), не все отели выдачи BG.
+
 """
 
 from __future__ import annotations

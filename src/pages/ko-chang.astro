@@ -1,4 +1,14 @@
 ---
-import PlacePage from "../components/PlacePage.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CMP } from "../lib/data";
+const pack = (CMP.top3_15_or_16_nights_in_window || []).find((x: any) => /чанг/i.test(x.title || x.includes || ""));
 ---
-<PlacePage place="ko_chang" />
+<BaseLayout title="Ко Чанг · travel.motomov.ru" description="Ко Чанг в этом маршруте нет — краткая запасная страница." canonical="https://travel.motomov.ru/ko-chang" page="ko-chang">
+  <section class="card">
+    <span class="chip">запасной остров</span>
+    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Ко Чанг</h1>
+    <p class="mt-2">В маршруте этой поездки острова нет: план — Паттайя, день на Ко Лан и основная часть на Ко Самете. Страницу оставляем короткой, на случай если понадобится официальное комбо BG «Паттайя — Ко Чанг — Бангкок».</p>
+    <p class="mt-3 text-sm text-muted">У комбо последняя ночь обычно в Бангкоке — это удобнее для вылета SU271 в 10:15, но сам маршрут другой. Цены комбо — на странице <a href="/tour">тура</a> и в <a href="/stats">статистике</a>.</p>
+    <p class="mt-3 text-sm"><a href="/route">Вернуться к маршруту</a> · <a href="/map">карта пирсов</a> · <a href="/transfers">как добраться</a></p>
+  </section>
+</BaseLayout>

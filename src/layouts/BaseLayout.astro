@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import "../styles/global.css";
 
@@ -21,6 +22,7 @@ const { title, description, canonical, page, wide = false } = Astro.props;
     <meta name="theme-color" content="#f3efe6" />
     <link rel="icon" href="https://www.motomov.ru/favicon.png" type="image/png" />
     <link rel="canonical" href={canonical} />
+    <ClientRouter />
   </head>
   <body>
     <div class="pointer-events-none fixed inset-0 z-0 opacity-40" aria-hidden="true" style="background-image:linear-gradient(rgba(44,107,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(44,107,60,.05) 1px,transparent 1px);background-size:56px 56px"></div>

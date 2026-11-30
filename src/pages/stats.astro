@@ -16,7 +16,7 @@ const hotelChart = hotelSeries.filter((s: any) => (s.points || []).length).slice
   <section class="card">
     <span class="chip">графики · ₽ · даты проверки</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Статистика цен</h1>
-    <p class="mt-2 text-muted">Линии по каждой серии туров и отелей. Оси подписаны в рублях и датах, есть легенда и подсказка при наведении или тапе. Нажмите легенду, чтобы скрыть серию. История копится с 30.11.2026, проверка примерно раз в два дня.</p>
+    <p class="mt-2 text-muted">Графики по 10 сериям туров и отелям, которые уже в мониторинге. Нажмите легенду, чтобы скрыть серию. Новые отели из выдачи BG в график не добавляли — иначе съёмка раз в два дня раздуется.</p>
   </section>
   <p class="mt-4 text-sm text-muted">{PH.note}</p>
   <p class="mt-1 text-xs text-muted">{HISTORY_NOTE} Туры: <code>python3 scripts/check_prices.py</code>. Отели: <code>python3 scripts/check_hotel_prices.py --from-snapshot snapshot.json</code></p>

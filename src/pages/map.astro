@@ -4,20 +4,20 @@ import TravelMap from "../components/TravelMap";
 import { HOTELS, PLACES } from "../lib/data";
 import { hotelHref } from "../lib/format";
 
-const withCoord = HOTELS.filter((h) => h.coordinates && h.coordinates.lat != null);
-const without = HOTELS.filter((h) => !(h.coordinates && h.coordinates.lat != null));
+const curated = HOTELS.filter((h) => h.source_only !== "bg");
+const withCoord = curated.filter((h) => h.coordinates && h.coordinates.lat != null);
+const without = curated.filter((h) => !(h.coordinates && h.coordinates.lat != null));
+const nBgNoCoord = HOTELS.filter((h) => h.source_only === "bg").length;
 const missingKnown = PLACES.missing_coordinates || [];
 ---
 <BaseLayout title="Карта отелей и пирсов · travel.motomov.ru" description="Карта Паттайи, Ко Лана, Ко Самета и Ко Чанга: отели, пирсы Bali Hai, Ban Phe, Na Dan, Ao Thammachat, аэропорт BKK и Экамай." canonical="https://travel.motomov.ru/map" page="map" wide>
   <section class="card">
     <span class="chip">OpenStreetMap · без ключей</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Карта местности</h1>
-    <p class="mt-2 max-w-2xl text-muted">Отели (цвет по месту), пирсы паромов на Ко Лан и к Ко Самету / Ко Чангу, аэропорт Суварнабхуми и автовокзал Экамай. В попапе — ссылки в Google Maps и Яндекс Карты. Маркер ставим, только если координаты нашлись в OSM. Можно фильтровать по острову и смотреть кластеры отелей.</p>
+    <p class="mt-2 max-w-2xl text-muted">Отели с координатами OSM, пирсы Bali Hai / Ban Phe / Na Dan, аэропорт BKK и Экамай. В попапе — Google и Яндекс. Фильтр по острову, кластеры отелей.</p>
   </section>
-  <p class="mt-4 text-sm text-muted">{PLACES.note}</p>
-  <p class="text-xs text-muted">{PLACES.overpass || "Слой «что рядом» (7-Eleven, рынки, пляжи) через Overpass не получен — не показываем."}</p>
 
-  <div class="mt-4">
+  <div class="mt-4 min-h-[620px] overflow-hidden rounded-[1.6rem] bg-sand-200/40" transition:animate="none">
     <TravelMap client:only="react" places={PLACES.places || []} allPlaces={PLACES.places || []} hotels={withCoord} height={620} showFilters={true} cluster={true} />
   </div>
 

@@ -4,7 +4,7 @@ import HotelCard from "./HotelCard";
 import Credit from "./Credit.astro";
 import Source from "./Source.astro";
 import Sources from "./Sources.astro";
-import TravelMap from "./TravelMap";
+import LazyMap from "./LazyMap";
 import { BOOK, HOTELS, HOTELS_DATA, HPH, PLACES, TR, WX } from "../lib/data";
 import { findHotelSeries, PLACE_INTRO, PLACE_PIERS, PHOTOS, sortHotels } from "../lib/format";
 
@@ -19,7 +19,8 @@ const titles: Record<string, { title: string; desc: string }> = {
   ko_chang: { title: "Ко Чанг · travel.motomov.ru", desc: "Ко Чанг: пирсы Ao Thammachat, Ao Sapparot и Centrepoint, отели и карта." },
 };
 const meta = titles[place];
-const list = HOTELS.filter((h) => h.destination === place);
+const list = HOTELS.filter((h) => h.destination === place && h.source_only !== "bg");
+const nBg = HOTELS.filter((h) => h.destination === place && h.is_tour_hotel).length;
 const ranked = sortHotels(list.filter((h) => h.rating && h.rating.score != null), "rating");
 const show = ranked.length ? ranked : list;
 const noCoord = list.filter((h) => !(h.coordinates && h.coordinates.lat != null));
@@ -86,8 +87,10 @@ const sea = (WX.sea_temperature_10y || {})[place];
 
   <section class="card mt-5">
     <h2 class="text-xl font-bold">Карта местности</h2>
-    <p class="mb-3 text-sm text-muted">Пирсы и отели, у которых есть координаты OSM. Слой «что рядом» через Overpass в этой съёмке не получен.</p>
-    <TravelMap client:only="react" places={placePts} allPlaces={PLACES.places || []} hotels={list} height={300} showFilters={false} cluster={false} initialFilter={place} />
+    <p class="mb-3 text-sm text-muted">Пирсы и отели с координатами OSM.</p>
+    <div class="min-h-[300px]" transition:animate="none">
+      <LazyMap client:only="react" places={placePts} allPlaces={PLACES.places || []} hotels={list} height={300} showFilters={false} cluster={false} initialFilter={place} />
+    </div>
     {noCoord.length > 0 && (
       <p class="mt-2 text-xs text-muted">Без маркера (координат в OSM не нашли): {noCoord.map((h: any) => h.name).join(", ")}.</p>
     )}
@@ -99,7 +102,7 @@ const sea = (WX.sea_temperature_10y || {})[place];
       <h2 class="section-title">Отели здесь</h2>
       <a class="btn-ghost" href="/hotels">Все отели</a>
     </div>
-    <p class="mb-3 text-sm text-muted">Сначала отель — отзывы и расположение. Пакеты BG и подробности на странице отеля. Перед оплатой сверьте площадку, которая принимает вашу карту.</p>
+    <p class="mb-3 text-sm text-muted">Карточки с отзывами, где оценка снята. Все отели из выдачи BG — на <a href="/hotels">странице отелей</a>{nBg ? ` (здесь в турах: ${nBg})` : ""}.</p>
     <div class="mb-4 flex flex-wrap gap-2">
       {(BOOK.sites || []).map((s: any) => <a class="btn-ghost" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
     </div>
