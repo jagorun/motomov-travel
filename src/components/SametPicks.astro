@@ -1,0 +1,97 @@
+---
+import { HOTELS, SAMET_PICKS } from "../lib/data";
+import { beachWords, hotelHref, money, nightRub } from "../lib/format";
+
+const featured = (SAMET_PICKS.featured || [])
+  .map((id: string) => HOTELS.find((h: any) => h.id === id))
+  .filter(Boolean);
+const verdicts = SAMET_PICKS.verdicts || [];
+function verdictOf(id: string) {
+  return verdicts.find((v: any) => v.id === id);
+}
+---
+<section class="mt-8" id="samet-picks">
+  <h2 class="section-title">Отели по расположению</h2>
+  <p class="mt-2 max-w-2xl text-sm text-muted">
+    Восемь вариантов разных уровней: у пляжа и пирса, у спокойных бухт, бюджет до примерно 3 000 ₽ за ночь и чуть выше.
+    Оценки, цены и советы — только из указанных отзывов. Проверка {SAMET_PICKS.checked_at} (Europe/Moscow).
+  </p>
+
+  <div class="mt-5 grid gap-4 md:grid-cols-3">
+    {verdicts.map((v: any) => {
+      const h = HOTELS.find((x: any) => x.id === v.id);
+      if (!h) return null;
+      const r = h.rating || {};
+      const price = nightRub(h);
+      return (
+        <a href={hotelHref(h.id)} class="card-link h-full">
+          <span class="chip chip-gold">{v.label}</span>
+          <h3 class="mt-2 text-lg font-bold">{h.name}</h3>
+          <p class="mt-1 text-sm text-muted">{h.area}</p>
+          {r.score != null && (
+            <p class="mt-2 text-sm">
+              <b>{r.score}/{r.scale || 10}</b>
+              {r.reviews_count != null ? ` · ${r.reviews_count} отзывов` : ""}
+              {r.platform ? ` · ${r.platform}` : ""}
+            </p>
+          )}
+          {price != null && <p class="price mt-1">{money(price)} / ночь</p>}
+          <p class="mt-2 text-sm">{v.why}</p>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {featured.map((h: any) => {
+      const v = verdictOf(h.id);
+      const r = h.rating || {};
+      const rs = h.review_summary || {};
+      const beach = beachWords((h.distances || {}).beach);
+      const pier = (h.distances || {}).pier;
+      const shop = (h.distances || {}).shop;
+      const price = nightRub(h);
+      return (
+        <article class="card h-full" id={"pick-" + h.id}>
+          <div class="flex flex-wrap items-center gap-2">
+            {v && <span class="chip chip-gold">{v.label}</span>}
+            <span class="chip">{h.area}</span>
+          </div>
+          <h3 class="mt-2 text-xl font-bold"><a href={hotelHref(h.id)}>{h.name}</a></h3>
+          {r.score != null ? (
+            <p class="mt-2 text-sm">
+              <b>{r.score}/{r.scale || 10}</b>
+              {r.reviews_count != null ? ` · ${r.reviews_count} отзывов` : ""}
+              {r.platform ? ` · ${r.platform}` : ""}
+              {r.also && r.also.score != null ? ` · ещё ${r.also.score}/${r.also.scale} (${r.also.reviews_count} отзывов, ${r.also.platform})` : ""}
+            </p>
+          ) : r.reviews_count != null ? (
+            <p class="mt-2 text-sm text-muted">{r.label || "отзывы есть"}, {r.reviews_count} отзывов{r.platform ? ` · ${r.platform}` : ""}. Числовой оценки в съёмке нет.</p>
+          ) : null}
+          {(beach.short || (pier && pier.label && pier.label !== "нет данных") || (shop && shop.meters != null)) && (
+            <ul class="mt-2 space-y-1 text-sm">
+              {beach.short && <li>🏖 {beach.short}</li>}
+              {pier && pier.label && pier.label !== "нет данных" && <li>⛴ {pier.label}</li>}
+              {shop && shop.label && shop.label !== "нет данных" && <li>🏪 {shop.label}</li>}
+            </ul>
+          )}
+          {price != null && (
+            <p class="price mt-2">{money(price)} / ночь</p>
+          )}
+          {h.price && h.price.price_per_night_note && <p class="mt-1 text-xs text-muted">{h.price.price_per_night_note}</p>}
+          {(rs.pros || []).length > 0 && (
+            <p class="mt-3 text-sm"><b class="text-leaf-700">Хвалят:</b> {(rs.pros || []).slice(0, 2).join(" ")}</p>
+          )}
+          {(rs.cons || []).length > 0 && (
+            <p class="mt-1 text-sm"><b class="text-warn">Жалуются:</b> {(rs.cons || []).slice(0, 2).join(" ")}</p>
+          )}
+          {(rs.tips || []).length > 0 && (
+            <p class="mt-1 text-sm"><b>Совет:</b> {(rs.tips || [])[0]}</p>
+          )}
+          <p class="mt-3"><a class="text-sm font-semibold" href={hotelHref(h.id)}>Карточка отеля →</a></p>
+        </article>
+      );
+    })}
+  </div>
+  <p class="source mt-3">Источники оценок и отзывов указаны в карточках отелей. Координаты: OpenStreetMap, проверка {SAMET_PICKS.checked_at}.</p>
+</section>

@@ -2826,21 +2826,49 @@
           "facilities": 7.3,
           "wifi": 6.1
         },
-        "checked_at": "2026-11-30"
+        "checked_at": "2026-11-30",
+        "also": {
+          "platform": "Google Maps (PlacesSearch)",
+          "score": 4.0,
+          "scale": 5,
+          "reviews_count": 455,
+          "checked_at": "2026-11-30",
+          "note": "Оценка Google Maps, снятая инструментом PlacesSearch 30.11.2026. Рядом на той же карточке Booking.com — 7.4/10 (209 отзывов, съёмка того же дня)."
+        }
       },
       "review_summary": {
         "pros": [
           "Локация 8.8, beachfront, «ближайший пляж — 30 футов» (≈ 9 м).",
-          "Гости хвалят персонал и сам пляж Wong Duean."
+          "Гости хвалят персонал и сам пляж Wong Duean.",
+          "Гости хвалят пляж Wong Duean и то, что отель стоит у воды.",
+          "Персонал в части отзывов Booking.com отмечают как дружелюбный, иногда был апгрейд номера."
         ],
         "cons": [
           "Wi‑Fi 6.1 из 10.",
-          "На Agoda (та же сеть, другая площадка) встречаются жалобы на изношенные номера и слабый напор душа — в карточке Booking.com этого блока в съёмке не дублируем как «оценку Booking»."
+          "На Agoda (та же сеть, другая площадка) встречаются жалобы на изношенные номера и слабый напор душа — в карточке Booking.com этого блока в съёмке не дублируем как «оценку Booking».",
+          "Номера часто называют тесными, «усталыми» или требующими обновления; звукоизоляция слабая (каркас «как фанера» в старом отзыве Saletur, 2018 — как исторический фон, не текущая оценка).",
+          "Много зелени — в отзывах советуют закрывать дверь и брать средство от комаров."
         ],
         "quotes": [],
         "source": "https://www.booking.com/hotel/th/malibu-garden-resort.html",
         "checked_at": "2026-11-30",
-        "note": "Плюсы и минусы по категориям Booking.com и описанию «a few steps from Wong Duean Beach». Развёрнутые цитаты гостей с этой страницы в съёмке не копировали целиком."
+        "note": "Плюсы и минусы по категориям Booking.com и описанию «a few steps from Wong Duean Beach». Развёрнутые цитаты гостей с этой страницы в съёмке не копировали целиком.",
+        "tips": [
+          "Просите номер дальше от пляжа и бассейна, если нужен тихий сон: одна гостья в апреле 2026 писала, что как раз такой номер был тихим (getaroomtonight / отзывы Booking.com).",
+          "Если вас двое с ребёнком, уточняйте размер коттаджа: в отзыве февраля 2026 Deluxe Triple был тесным для троих."
+        ],
+        "sources_extra": [
+          {
+            "name": "Booking.com, отзывы",
+            "url": "https://www.booking.com/reviews/th/hotel/malibu-garden-resort.en-gb.html",
+            "checked_at": "2026-11-30"
+          },
+          {
+            "name": "getaroomtonight (цитаты Booking.com)",
+            "url": "https://www.getaroomtonight.com/ko-samed/malibu-samed-resort.htm",
+            "checked_at": "2026-11-30"
+          }
+        ]
       },
       "distances": {
         "beach": {
@@ -2853,18 +2881,24 @@
           "note": "Booking.com: «The nearest beach is 30 ft from Malibu Samed Resort» и пометка Beachfront. Рядом в OSM есть пляж «หาดวงเดือน» (12.5538490, 101.4502220), но до уреза воды у корпуса это не обязательно то же расстояние — для оценки берём цифру площадки."
         },
         "pier": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "Пирс Na Dan на острове в OSM Nominatim по запросу не нашёлся. До материкового Ban Phe Pier по прямой ≈ 8104 м — это не маршрут с паромным участком, в оценку пирса не входит.",
-          "checked_at": "2026-11-30"
+          "meters": 150,
+          "label": "150 м по прямой до Пирс Nuanthip, Wong Duean, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Nuanthip, Wong Duean, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nuanthip+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Nuanthip, Wong Duean, Ко Самет. Na Dan — основной пассажирский приход с материка."
         },
         "shop": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "Точных метров до 7-Eleven нет.",
-          "checked_at": "2026-11-30"
+          "meters": 2076,
+          "label": "2,1 км по прямой до 7-Eleven у Sai Kaew",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у Sai Kaew",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
         }
       },
       "price": null,
@@ -2880,23 +2914,24 @@
         }
       ],
       "location_score": {
-        "value": 10.0,
+        "value": 8.95,
         "max": 10,
-        "incomplete": true,
+        "incomplete": false,
         "components": {
-          "beach": 10
+          "beach": 10,
+          "pier": 10,
+          "shop": 3
         },
         "used_weights": {
-          "beach": 1.0
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
         },
-        "missing_components": [
-          "pier",
-          "shop"
-        ],
-        "note": "оценка по известным полям, веса пересчитаны"
+        "missing_components": [],
+        "note": "все три поля известны"
       },
       "top_score": {
-        "value": 8.44,
+        "value": 8.02,
         "incomplete": false,
         "note": "0,6×отзывы + 0,4×удобство"
       }
@@ -3300,29 +3335,41 @@
           }
         ],
         "source": "https://www.agoda.com/miss-hong-house/hotel/koh-samet-th.html",
-        "checked_at": "2026-11-30"
+        "checked_at": "2026-11-30",
+        "tips": [
+          "В Highlights Agoda место называют «идеальным» и тихим, с короткой прогулкой до пляжа. Числовую общую оценку на странице в съёмке не зафиксировали — в топ по баллам не ставим."
+        ]
       },
       "distances": {
         "beach": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "Agoda: «quick walk to the beach», без метров. Адрес — Sai Kaew Beach.",
-          "checked_at": "2026-11-30"
+          "meters": 401,
+          "label": "401 м по прямой до точки OSM пляжа Пляж Sai Kaew (Hat Sai Kaew)",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пляж Sai Kaew (Hat Sai Kaew)",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7+%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B9%80%E0%B8%AA%E0%B8%A1%E0%B9%87%E0%B8%94&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Agoda: «quick walk to the beach». Метры — по прямой до точки OSM пляжа Sai Kaew (это центроид пляжа, не дверь до уреза воды)."
         },
         "pier": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "До материкового Ban Phe Pier по прямой ≈ 7049 м, это не замена пирсу Na Dan. Островной пирс в OSM не привязали.",
-          "checked_at": "2026-11-30"
+          "meters": 644,
+          "label": "644 м по прямой до Пирс Na Dan, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Na Dan, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nadan+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Na Dan, Ко Самет. Na Dan — основной пассажирский приход с материка."
         },
         "shop": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "нет данных",
-          "checked_at": "2026-11-30"
+          "meters": 289,
+          "label": "289 м по прямой до 7-Eleven у Sai Kaew",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у Sai Kaew",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
         }
       },
       "price": {
@@ -3350,11 +3397,21 @@
         }
       ],
       "location_score": {
-        "value": null,
+        "value": 6.8,
         "max": 10,
-        "incomplete": true,
-        "components": {},
-        "note": "нет данных: нет ни одного расстояния в метрах"
+        "incomplete": false,
+        "components": {
+          "beach": 6,
+          "pier": 8,
+          "shop": 8
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
       },
       "top_score": {
         "value": null,
@@ -3385,25 +3442,34 @@
       "review_summary": null,
       "distances": {
         "beach": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "нет данных",
-          "checked_at": "2026-11-30"
+          "meters": 1045,
+          "label": "1,0 км по прямой до ближайшей точки пляжа на карте (Пляж Ao Prao (Ao Phrao))",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пляж Ao Prao (Ao Phrao)",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Ao+Prao+Beach%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Отель по OSM стоит севернее Sai Kaew / в районе Ao Hin Khok. Выжимки отзывов в этой съёмке собрать не удалось — в «лучшие по расположению» его не включаем как выбор, только ставим на карту."
         },
         "pier": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "Островной пирс не привязан. До Ban Phe Pier по прямой ≈ 5449 м — не маршрут с паромом.",
-          "checked_at": "2026-11-30"
+          "meters": 1537,
+          "label": "1,5 км по прямой до Пирс Na Dan, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Na Dan, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nadan+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Na Dan, Ко Самет. Na Dan — основной пассажирский приход с материка."
         },
         "shop": {
-          "meters": null,
-          "label": "нет данных",
-          "method": null,
-          "note": "нет данных",
-          "checked_at": "2026-11-30"
+          "meters": 1560,
+          "label": "1,6 км по прямой до 7-Eleven у пирса Na Dan",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у пирса Na Dan",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
         }
       },
       "price": {
@@ -3431,17 +3497,28 @@
         }
       ],
       "location_score": {
-        "value": null,
+        "value": 3.25,
         "max": 10,
-        "incomplete": true,
-        "components": {},
-        "note": "нет данных: нет ни одного расстояния в метрах"
+        "incomplete": false,
+        "components": {
+          "beach": 3,
+          "pier": 4,
+          "shop": 3
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
       },
       "top_score": {
         "value": null,
         "incomplete": true,
         "note": "нет гостевой оценки — в топ по умолчанию не входит"
-      }
+      },
+      "featured_location": false
     },
     {
       "id": "diamond_hill_salak_phet",
@@ -4736,6 +4813,840 @@
         "value": null,
         "incomplete": true,
         "note": "нет гостевой оценки — в топ по умолчанию не входит"
+      }
+    },
+    {
+      "is_tour_hotel": false,
+      "featured_location": true,
+      "checked_at": "2026-11-30",
+      "id": "sai_kaew_beach_resort",
+      "name": "Sai Kaew Beach Resort",
+      "name_aliases": [
+        "Saikaew Beach Resort",
+        "Sai Kaew Beach Resort Koh Samet"
+      ],
+      "destination": "ko_samet",
+      "area": "Sai Kaew Beach",
+      "tour_role": "Крупный курорт на главном пляже острова, ближе всего к пирсу Na Dan среди наших вариантов «чуть выше бюджета».",
+      "address": "8/1 Moo 4, Tumbol Phe, Muang, Rayong, 21160 Ko Samed",
+      "coordinates": {
+        "lat": 12.5689077,
+        "lon": 101.4669303,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Sai+Kaew+Beach+Ko+Samet&format=json",
+        "osm_name": "Sai Kaew Beach Resort",
+        "query": "Sai Kaew Beach, Ko Samet (запрос вернул отель, не центроид пляжа)",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 8.7,
+        "scale": 10,
+        "reviews_count": 577,
+        "label": "Excellent",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/sai-kaew-beach-resort.html",
+        "subscores": {
+          "location": 9.4,
+          "staff": 9.3,
+          "cleanliness": 9.0,
+          "comfort": 9.0,
+          "value": 7.9,
+          "facilities": 8.7,
+          "wifi": 8.8
+        },
+        "checked_at": "2026-11-30",
+        "also": {
+          "platform": "Google Maps (PlacesSearch)",
+          "score": 4.6,
+          "scale": 5,
+          "reviews_count": 3161,
+          "checked_at": "2026-11-30",
+          "note": "PlacesSearch 30.11.2026, запрос hotels on Sai Kaew, Ko Samet."
+        }
+      },
+      "review_summary": {
+        "pros": [
+          "Расположение 9.4/10 на Booking.com: прямо на Sai Kaew, рядом рестораны, магазины и главный пирс — «closest resort to the pier» в обзоре Timmy Roams (8.10.2024).",
+          "Гости хвалят чистоту, несколько бассейнов, пляжные рестораны и дружелюбный персонал.",
+          "Номера после ремонта 2024 хвалят как свежие."
+        ],
+        "cons": [
+          "Sai Kaew — самый шумный пляж острова: живая музыка, файер-шоу, толпа в высокий сезон (ноябрь–апрель).",
+          "В старых корпусах слабая звукоизоляция; комнаты у сцены и пляжных ресторанов слышат ночную музыку.",
+          "Цена/качество 7.9 — часть гостей считает цены в ресторане курорта высокими. На Tripadvisor встречается жалоба на шум в номере внизу (928) и жёсткие кровати (июль 2026)."
+        ],
+        "tips": [
+          "Просите номер после ремонта 2024 и не у пляжной сцены / ресторанов.",
+          "Для тихого сна этот отель обычно не берут — смотрите Ao Prao или юг острова.",
+          "Шезлонги на пляже лучше занимать с утра в пик сезона."
+        ],
+        "quotes": [
+          {
+            "text": "The location is perfect close to everywhere in the center of Sai Kaew beach.",
+            "author": "Uma, United States",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/sai-kaew-beach-resort.html"
+          },
+          {
+            "text": "Nighttime Noise: The lively nightlife means it can be a bit noisy at night. If you’re a light sleeper, consider bringing earplugs.",
+            "source": "Timmy Roams, обзор 8.10.2024",
+            "url": "https://timmyroams.com/asia/sai-kaew-beach-resort-koh-samet/"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/sai-kaew-beach-resort.html",
+        "checked_at": "2026-11-30",
+        "note": "Выжимка по странице Booking.com (оценка 8.7, 577 отзывов, локация 9.4), обзорам Timmy Roams и ThailandAddict (сводка Booking/Agoda) и Tripadvisor (4.1/1038, проверка 30.11.2026)."
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "beachfront": true,
+          "label": "у пляжа Sai Kaew (beachfront)",
+          "method": "beachfront по описанию источника, метров в источнике нет",
+          "source": "Booking.com / описание курорта",
+          "url": "https://www.booking.com/hotel/th/sai-kaew-beach-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Booking.com: курорт стоит на пляжах Sai Kaew и Pineapple. Метры до уреза воды в источнике не указаны — в оценку ставим beachfront, без выдуманных метров. Точка OSM отеля: 12.5689077, 101.4669303."
+        },
+        "pier": {
+          "meters": 758,
+          "label": "758 м по прямой до Пирс Na Dan, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Na Dan, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nadan+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Na Dan, Ко Самет. Na Dan — основной пассажирский приход с материка."
+        },
+        "shop": {
+          "meters": 270,
+          "label": "270 м по прямой до 7-Eleven у Sai Kaew",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у Sai Kaew",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 09–21.02.2027 в HotelSearch/GHS в этой съёмке снять не удалось — поле цены пустое, не выдумываем.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/sai-kaew-beach-resort.html"
+        },
+        {
+          "name": "Tripadvisor",
+          "url": "https://www.tripadvisor.com/Hotel_Review-g641720-d447440-Reviews-Sai_Kaew_Beach_Resort-Ko_Samet_Rayong_Province.html"
+        }
+      ],
+      "verdict": "лучший по расположению",
+      "location_score": {
+        "value": 9.2,
+        "max": 10,
+        "incomplete": false,
+        "components": {
+          "beach": 10,
+          "pier": 8,
+          "shop": 8
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
+      },
+      "top_score": {
+        "value": 8.9,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "is_tour_hotel": false,
+      "featured_location": true,
+      "checked_at": "2026-11-30",
+      "id": "avatara_resort_koh_samet",
+      "name": "Avatara Resort",
+      "name_aliases": [
+        "Avatara Resort Koh Samet"
+      ],
+      "destination": "ko_samet",
+      "area": "Jep's Beach / Lung Jep, между Sai Kaew и Ao Phai",
+      "stars": 3,
+      "stars_source": "HotelSearch / Google Hotels, 30.11.2026",
+      "tour_role": "Пляжный 3* на тихой Jep's Beach, пешком до Sai Kaew и Ao Phai.",
+      "address": "106 Moo 4, Jep's Beach, Koh Samed, T. Phe, Muang, Rayong, 21160",
+      "coordinates": {
+        "lat": 12.5657932,
+        "lon": 101.4599952,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Avatara+Resort%2C+Ko+Samet&format=json",
+        "osm_name": "Avatara Resort",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 7.6,
+        "scale": 10,
+        "reviews_count": 1279,
+        "label": "Good",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/avatara-resort.html",
+        "subscores": {
+          "location": 8.5,
+          "staff": 8.4,
+          "cleanliness": 8.0,
+          "comfort": 7.9,
+          "value": 7.4,
+          "facilities": 7.6,
+          "wifi": 8.0
+        },
+        "checked_at": "2026-11-30",
+        "also": {
+          "platform": "Google Hotels (HotelSearch)",
+          "score": 4.0,
+          "scale": 5,
+          "reviews_count": 1072,
+          "checked_at": "2026-11-30"
+        }
+      },
+      "review_summary": {
+        "pros": [
+          "Пляж прямо у отеля (Jep's / Lung Jep): тише, чем Sai Kaew, но 5–10 минут пешком до ресторанов Sai Kaew и около 7 минут / ~600 м до Ao Phai (официальный сайт и обзор ThailandAddict).",
+          "Завтрак на песке и вид на море гости хвалят часто.",
+          "Персонал в отзывах в целом дружелюбный."
+        ],
+        "cons": [
+          "Нет лифта и бассейна; до номеров крутой подъём и лестницы — отель сам предупреждает об этом на Booking.com.",
+          "Часть гостей считает корпуса устаревшими, уборку — неровной.",
+          "Шезлонгов может не хватать; вечером бывает представление (~19:00, отзыв Trip.com, 15.04.2026)."
+        ],
+        "tips": [
+          "Если тяжело ходить по лестницам — выбирайте другой отель или просите номер ближе к ресепшену.",
+          "Трансфер с пирса лучше заказать заранее: дорога песчаная, с чемоданами неудобно."
+        ],
+        "quotes": [
+          {
+            "text": "Very nice quiet hotel on a nice location ... Staff helpful and friendly. But be aware it’s a steep climb to the rooms.",
+            "source": "Trip.com, отзыв гостя",
+            "url": "https://www.trip.com/hotels/koh-samet-hotel-detail-6444993/avatara-resort/"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/avatara-resort.html",
+        "checked_at": "2026-11-30",
+        "note": "Оценки Booking.com 7.6/1279 (локация 8.5) и Google Hotels 4.0/1072. Расстояния до Sai Kaew и Ao Phai — с официального сайта (~0.8 км и ~0.9 км) и ThailandAddict (~600 м / 7 минут до Ao Phai)."
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "beachfront": true,
+          "label": "у пляжа Jep's / Lung Jep (beachfront)",
+          "method": "beachfront по описанию источника, метров в источнике нет",
+          "source": "Booking.com / официальный сайт",
+          "url": "https://www.booking.com/hotel/th/avatara-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Booking.com: «A few steps from Sai Kaew Beach» и пометка пляжного отеля. Официальный сайт: стоит у Lung Jep Beach. Метры до уреза воды не указаны — beachfront без выдуманных метров."
+        },
+        "pier": {
+          "meters": 1078,
+          "label": "1,1 км по прямой до Пирс Na Dan, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Na Dan, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nadan+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Na Dan, Ко Самет. Na Dan — основной пассажирский приход с материка."
+        },
+        "shop": {
+          "meters": 581,
+          "label": "581 м по прямой до 7-Eleven у Sai Kaew",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у Sai Kaew",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
+        }
+      },
+      "price": {
+        "per_night_rub": 10081,
+        "total_rub": 120976,
+        "price_display": "около 10 081 ₽ / ночь",
+        "price_per_night_note": "HotelSearch (Duffel / Google Hotels), 09–21.02.2027, 12 ночей, 2 взрослых, 1 номер: «from about RUB 10 081 a night, about RUB 120 976 total». Слово «около» — оценка в рублях на дату поиска, не финальный checkout.",
+        "source": "HotelSearch / Google Hotels",
+        "dates": {
+          "checkin": "2027-02-09",
+          "checkout": "2027-02-21",
+          "nights": 12,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/avatara-resort.html"
+        },
+        {
+          "name": "Официальный сайт",
+          "url": "https://www.avatararesort.com/en/"
+        }
+      ],
+      "location_score": {
+        "value": 8.4,
+        "max": 10,
+        "incomplete": false,
+        "components": {
+          "beach": 10,
+          "pier": 6,
+          "shop": 6
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
+      },
+      "top_score": {
+        "value": 7.92,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "is_tour_hotel": false,
+      "featured_location": true,
+      "checked_at": "2026-11-30",
+      "id": "ao_prao_resort",
+      "name": "Ao Prao Resort",
+      "name_aliases": [
+        "Ao Phrao Resort"
+      ],
+      "destination": "ko_samet",
+      "area": "Ao Prao (западное побережье)",
+      "tour_role": "Тихий курорт на закатной бухте. Ресторанов вокруг мало — это плюс для сна и минус для прогулок.",
+      "address": "60 Moo 4 Tumbol Phe, Muang, Rayong, 21160 Ko Samed",
+      "coordinates": {
+        "lat": 12.5707359,
+        "lon": 101.4493737,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Ao+Prao+Resort%2C+Ko+Samet&format=json",
+        "osm_name": "Ao Prao Resort",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 8.8,
+        "scale": 10,
+        "reviews_count": 431,
+        "label": "Excellent",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/ao-prao-resort.html",
+        "subscores": {
+          "location": 9.5,
+          "staff": 9.4,
+          "cleanliness": 9.1,
+          "comfort": 9.1,
+          "value": 8.1,
+          "facilities": 8.8,
+          "wifi": 9.0
+        },
+        "checked_at": "2026-11-30",
+        "also": {
+          "platform": "Google Maps (PlacesSearch)",
+          "score": 4.6,
+          "scale": 5,
+          "reviews_count": 989,
+          "checked_at": "2026-11-30"
+        }
+      },
+      "review_summary": {
+        "pros": [
+          "Локация 9.5 на Booking.com: тихий белый пляж на западе, закаты, малолюдно.",
+          "Персонал и завтрак гости хвалят регулярно; номера с видом на море рекомендуют отдельно.",
+          "Есть внутреннее такси с фиксированной ценой 200 ฿ наличными до Sai Kaew (отзыв Tripadvisor, январь 2026)."
+        ],
+        "cons": [
+          "Пешком почти некуда: мало ресторанов и баров у бухты (Oyster.com; Tripadvisor).",
+          "В одном отзыве янв. 2026 — почти 90 ступеней до блока; шезлонгов не всегда хватает.",
+          "Иногда слабая горячая вода в душе (отзыв окт. 2025, Tripadvisor). На отливе пляж сильно сужается (фев. 2026)."
+        ],
+        "tips": [
+          "Берите номер с балконом и видом на море, если можете.",
+          "Если тяжело ходить по ступеням — уточняйте корпус: не все блоки у воды.",
+          "На Sai Kaew и в другие бухты удобнее заказывать такси на ресепшене (в отзыве — 200 ฿)."
+        ],
+        "quotes": [
+          {
+            "text": "The resort is quiet, right on the beach and offers a beautiful setting, especially in the evening hours.",
+            "author": "Bianca S",
+            "source": "Tripadvisor, январь 2026",
+            "url": "https://www.tripadvisor.com/Hotel_Review-g641720-d455164-Reviews-Ao_Prao_Resort-Ko_Samet_Rayong_Province.html"
+          },
+          {
+            "text": "We had a wonderful experience. Quiet beach, beautiful resort, very friendly and helpful staff.",
+            "author": "Peter, United States",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/ao-prao-resort.html"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/ao-prao-resort.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "beachfront": true,
+          "label": "у пляжа Ao Prao (beachfront)",
+          "method": "beachfront по описанию источника, метров в источнике нет",
+          "source": "Booking.com / Tripadvisor",
+          "url": "https://www.booking.com/hotel/th/ao-prao-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Курорт стоит на пляже Ao Prao на западном берегу. Метры до уреза воды в источнике не указаны — beachfront без выдуманных метров. Точка OSM отеля 12.5707359, 101.4493737 рядом с точкой пляжа 12.5700450, 101.4494196."
+        },
+        "pier": {
+          "meters": 1603,
+          "label": "1,6 км по прямой до Пирс Na Dan, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Na Dan, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nadan+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Na Dan, Ко Самет. Na Dan — основной пассажирский приход с материка."
+        },
+        "shop": {
+          "meters": 1568,
+          "label": "1,6 км по прямой до 7-Eleven у пирса Na Dan",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у пирса Na Dan",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 09–21.02.2027 в этой съёмке снять не удалось.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/ao-prao-resort.html"
+        },
+        {
+          "name": "Tripadvisor",
+          "url": "https://www.tripadvisor.com/Hotel_Review-g641720-d455164-Reviews-Ao_Prao_Resort-Ko_Samet_Rayong_Province.html"
+        }
+      ],
+      "verdict": "тихий",
+      "location_score": {
+        "value": 7.45,
+        "max": 10,
+        "incomplete": false,
+        "components": {
+          "beach": 10,
+          "pier": 4,
+          "shop": 3
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
+      },
+      "top_score": {
+        "value": 8.26,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "is_tour_hotel": false,
+      "featured_location": true,
+      "checked_at": "2026-11-30",
+      "id": "horizon_resort_koh_samet",
+      "name": "Horizon Resort",
+      "name_aliases": [
+        "Horizon Resort Koh Samet"
+      ],
+      "destination": "ko_samet",
+      "area": "Ao Thian / юг острова",
+      "tour_role": "Небольшой тихий курорт на юге. Высокие оценки за деньги, до пирса Na Dan далеко.",
+      "address": "88/128 อ่าวแสงเทียน, 21160 Ko Samed",
+      "coordinates": {
+        "lat": 12.5469537,
+        "lon": 101.4475369,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Horizon+Resort%2C+Ko+Samet&format=json",
+        "osm_name": "Horizon Resort",
+        "checked_at": "2026-11-30",
+        "note": "В OSM адресная подпись — อ่าวลุงดำ (Ao Lung Dam). Booking.com указывает Ao Saeng Thian / 5 минут до Ao Thian. Это юг острова, не материковый Rayong."
+      },
+      "rating": {
+        "score": 9.0,
+        "scale": 10,
+        "reviews_count": 439,
+        "label": "Wonderful",
+        "platform": "Booking.com",
+        "url": "https://www.booking.com/hotel/th/horizon-resort.html",
+        "subscores": {
+          "location": 9.1,
+          "staff": 9.7,
+          "cleanliness": 9.2,
+          "comfort": 9.1,
+          "value": 9.1,
+          "facilities": 8.7,
+          "wifi": 9.3
+        },
+        "checked_at": "2026-11-30",
+        "also": {
+          "platform": "Google Maps (PlacesSearch)",
+          "score": 4.6,
+          "scale": 5,
+          "reviews_count": 93,
+          "checked_at": "2026-11-30",
+          "note": "PlacesSearch вернул 4.6 из 93 оценок — меньше, чем на Booking.com (439). Это разные площадки, цифры не смешиваем."
+        }
+      },
+      "review_summary": {
+        "pros": [
+          "Оценка 9.0 и «цена/качество» 9.1 на Booking.com при 439 отзывах — редкое сочетание на острове.",
+          "Гости называют место тихим, уединённым, «в стороне от шума», с внимательным персоналом (9.7).",
+          "Есть свой небольшой пляж; до Ao Thian — около 5 минут пешком (карточка Booking.com)."
+        ],
+        "cons": [
+          "Далеко от Na Dan и главной «тусовки»: без байка или пикапа в другие бухты неудобно.",
+          "В одном гиде (Black Gay Boy Abroad, ноябрь 2026, по отзывам Booking) сказано, что ресторан закрывается в 17:00 — ужин чаще ищут на Wong Duean.",
+          "На странице Booking.com было предупреждение о ремонте (шум/свет 25.10.2024–10.01.2025) — срок уже прошёл, но если едете, стоит перечитать актуальное уведомление."
+        ],
+        "tips": [
+          "Для тишины и оценки «за деньги» — один из лучших вариантов в этой подборке, но не для прогулок к пирсу пешком.",
+          "Байк или местный грузовик через ресепшен — обычный способ добраться до других пляжей (отзывы Booking.com)."
+        ],
+        "quotes": [
+          {
+            "text": "Fantastic location. Remote and quiet. Beautiful sea. Beautiful, wonderful staff who took great care of us.",
+            "author": "Evelyn, United States",
+            "source": "Booking.com",
+            "url": "https://www.booking.com/hotel/th/horizon-resort.html"
+          },
+          {
+            "text": "Great location with a small private beach. Close to a great restaurant with live music and fire show, but still far enough to provide quietness and peace at night.",
+            "author": "Tatiana",
+            "source": "getaroomtonight / Booking.com, сентябрь 2026",
+            "url": "https://www.getaroomtonight.com/ko-samed/horizon-resort.htm"
+          }
+        ],
+        "source": "https://www.booking.com/hotel/th/horizon-resort.html",
+        "checked_at": "2026-11-30"
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "beachfront": false,
+          "label": "около 5 минут пешком до Ao Thian (как на Booking.com)",
+          "method": "формулировка площадки, метров в источнике нет",
+          "source": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/horizon-resort.html",
+          "checked_at": "2026-11-30",
+          "note": "Booking.com: «a 5-minute walk from Ao Thian Beach and 2297 feet from Ao Wai Beach» (2297 футов ≈ 700 м до Ao Wai — это формулировка площадки). Точку пляжа Ao Thian в OSM в этой съёмке не нашли, поэтому метров «по прямой» до Ao Thian не считаем и в оценку пляжа их не ставим."
+        },
+        "pier": {
+          "meters": 854,
+          "label": "854 м по прямой до Пирс Nuanthip, Wong Duean, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Nuanthip, Wong Duean, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nuanthip+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Nuanthip, Wong Duean, Ко Самет. Na Dan — основной пассажирский приход с материка."
+        },
+        "shop": {
+          "meters": 3034,
+          "label": "3,0 км по прямой до 7-Eleven у Sai Kaew",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у Sai Kaew",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 09–21.02.2027 в этой съёмке снять не удалось. «Лучший за деньги» — по оценке Booking.com (9.0 и value 9.1), не по рублевой цене ночи.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/horizon-resort.html"
+        }
+      ],
+      "verdict": "лучший за деньги",
+      "location_score": {
+        "value": 4.88,
+        "max": 10,
+        "incomplete": true,
+        "components": {
+          "pier": 6,
+          "shop": 3
+        },
+        "used_weights": {
+          "pier": 0.625,
+          "shop": 0.37499999999999994
+        },
+        "missing_components": [
+          "beach"
+        ],
+        "note": "оценка по известным полям, веса пересчитаны"
+      },
+      "top_score": {
+        "value": 7.35,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "is_tour_hotel": false,
+      "featured_location": true,
+      "checked_at": "2026-11-30",
+      "id": "la_lune_beach_resort",
+      "name": "La Lune Beach Resort",
+      "name_aliases": [
+        "La Lune Beach Resort Koh Samet"
+      ],
+      "destination": "ko_samet",
+      "area": "Wong Duean / Ao Wongduan",
+      "tour_role": "Курорт на пляже Wong Duean, рядом с пирсом Nuanthip. Средняя оценка Google, пляж спокойнее Sai Kaew.",
+      "address": "62 Moo 4 Wongduean Beach Koh Samed Tambon Phe, Muang, Rayong 21160",
+      "coordinates": {
+        "lat": 12.5547945,
+        "lon": 101.4504565,
+        "source": "OpenStreetMap / Photon (Komoot)",
+        "url": "https://photon.komoot.io/api/?q=La+Lune+Beach+Resort+Koh+Samet",
+        "osm_name": "La Lune Beach Resort",
+        "checked_at": "2026-11-30",
+        "note": "Точка Photon/OSM в бухте อ่าววงเดือน, 12.5547945, 101.4504565. Совпадает с адресом Wongduean Beach."
+      },
+      "rating": {
+        "score": 3.9,
+        "scale": 5,
+        "reviews_count": 653,
+        "label": null,
+        "platform": "Google Maps (PlacesSearch)",
+        "checked_at": "2026-11-30",
+        "note": "PlacesSearch 30.11.2026. Число Booking.com в этой съёмке однозначно не сняли (страница Booking ответила заглушкой) — в карточке оставляем оценку Google."
+      },
+      "review_summary": {
+        "pros": [
+          "Стоит на Wong Duean — дуговая бухта спокойнее Sai Kaew, рядом свой пирс.",
+          "На Trip.com пляж описывают как тихий, без большой толпы."
+        ],
+        "cons": [
+          "Оценка Google 3.9/5 при 653 отзывах — ниже, чем у соседей в этой подборке.",
+          "Гости пишут о шуме из лестниц и соседних номеров; один отзыв Tripadvisor — музыку с ~7:30 утра."
+        ],
+        "tips": [
+          "Если важна тишина в номере, просите комнату подальше от лестниц и зоны бассейна."
+        ],
+        "source": "https://www.tripadvisor.com/Hotel_Review-g641720-d3803742-Reviews-La_Lune_Beach_Resort-Ko_Samet_Rayong_Province.html",
+        "checked_at": "2026-11-30",
+        "note": "Выжимка по Tripadvisor и сводке Trip.com; общую оценку берём с Google Maps (PlacesSearch). Страницу Booking.com напрямую в этой сессии прочитать не удалось."
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "beachfront": true,
+          "label": "на пляже Wong Duean (адрес и точка OSM в бухте)",
+          "method": "beachfront по описанию источника, метров в источнике нет",
+          "source": "адрес / OSM",
+          "url": "https://photon.komoot.io/api/?q=La+Lune+Beach+Resort+Koh+Samet",
+          "checked_at": "2026-11-30",
+          "note": "Адрес: 62 Moo 4 Wongduean Beach. Точка OSM в бухте Ao Wong Deuan рядом с пляжем หาดวงเดือน (12.5538490, 101.4502220). Метры до уреза воды источник не даёт — beachfront по адресу и точке, без выдуманных метров."
+        },
+        "pier": {
+          "meters": 96,
+          "label": "96 м по прямой до Пирс Nuanthip, Wong Duean, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Nuanthip, Wong Duean, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nuanthip+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Nuanthip, Wong Duean, Ко Самет. Na Dan — основной пассажирский приход с материка."
+        },
+        "shop": {
+          "meters": 2166,
+          "label": "2,2 км по прямой до 7-Eleven у Sai Kaew",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у Sai Kaew",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
+        }
+      },
+      "price": null,
+      "price_note": "Живую цену за ночь на 09–21.02.2027 в этой съёмке снять не удалось.",
+      "booking_links": [
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/la-lune-beach-resort.html"
+        },
+        {
+          "name": "Tripadvisor",
+          "url": "https://www.tripadvisor.com/Hotel_Review-g641720-d3803742-Reviews-La_Lune_Beach_Resort-Ko_Samet_Rayong_Province.html"
+        }
+      ],
+      "location_score": {
+        "value": 8.95,
+        "max": 10,
+        "incomplete": false,
+        "components": {
+          "beach": 10,
+          "pier": 10,
+          "shop": 3
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
+      },
+      "top_score": {
+        "value": 8.26,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
+      }
+    },
+    {
+      "is_tour_hotel": false,
+      "featured_location": true,
+      "checked_at": "2026-11-30",
+      "id": "samed_hideaway_resort",
+      "name": "Samed Hideaway Resort",
+      "name_aliases": [
+        "Samed Hideaway"
+      ],
+      "destination": "ko_samet",
+      "area": "между Ao Noi Na и Ao Klang, север острова",
+      "stars": 4,
+      "stars_source": "HotelSearch / Google Hotels, 30.11.2026",
+      "tour_role": "Пляжный курорт на севере, ближе к пирсу Na Dan, чем Wong Duean. В описании на сайте — около 5 минут до Sai Kaew.",
+      "address": null,
+      "coordinates": {
+        "lat": 12.576089,
+        "lon": 101.4553463,
+        "source": "OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/search?q=Samed+Hideaway+Resort%2C+Ko+Samet&format=json",
+        "osm_name": "Samed Hideaway Resort",
+        "checked_at": "2026-11-30"
+      },
+      "rating": {
+        "score": 4.2,
+        "scale": 5,
+        "reviews_count": 575,
+        "label": null,
+        "platform": "Google Hotels (HotelSearch)",
+        "checked_at": "2026-11-30",
+        "note": "HotelSearch 30.11.2026: «4.2/5 from 575 reviews». Число Booking.com в этой съёмке не сняли."
+      },
+      "review_summary": {
+        "pros": [
+          "Официальный сайт: private beachfront, «just 5 min to Saikaew Beach».",
+          "На Trip.com часть недавних отзывов отмечает «quiet & comfortable»."
+        ],
+        "cons": [
+          "На Trip.com как оговорку называют ночной шум дороги / мотоциклов рядом."
+        ],
+        "tips": [
+          "Если нужен совсем тихий сон, уточняйте корпус относительно дороги — в сводке Trip.com шум с дороги встречается как минус."
+        ],
+        "source": "https://www.samedhideaway.com/facilities.html",
+        "checked_at": "2026-11-30",
+        "note": "Оценка и цена — HotelSearch (Google Hotels / Duffel). Замечания о тишине и шуме дороги — сводка Trip.com (проверка 30.11.2026)."
+      },
+      "distances": {
+        "beach": {
+          "meters": null,
+          "beachfront": true,
+          "label": "свой пляж (официальный сайт: beachfront) · около 5 минут до Sai Kaew",
+          "method": "beachfront по описанию источника, метров в источнике нет",
+          "source": "официальный сайт Samed Hideaway",
+          "url": "https://www.samedhideaway.com/facilities.html",
+          "checked_at": "2026-11-30",
+          "note": "Сайт: «Private Beachfront Resort, just 5 min to Saikaew Beach». Метры в источнике не указаны — beachfront без выдуманных метров. Точка OSM 12.5760890, 101.4553463 севернее Sai Kaew."
+        },
+        "pier": {
+          "meters": 898,
+          "label": "898 м по прямой до Пирс Na Dan, Ко Самет",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "Пирс Na Dan, Ко Самет",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=Nadan+Pier&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Ближайший островной пирс в нашей карте: Пирс Na Dan, Ко Самет. Na Dan — основной пассажирский приход с материка."
+        },
+        "shop": {
+          "meters": 906,
+          "label": "906 м по прямой до 7-Eleven у пирса Na Dan",
+          "method": "по прямой (гаверсинус, R=6371 км)",
+          "to": "7-Eleven у пирса Na Dan",
+          "source": "OpenStreetMap Nominatim",
+          "url": "https://nominatim.openstreetmap.org/search?q=7-Eleven%2C+Sai+Kaew%2C+Ko+Samet&format=json",
+          "checked_at": "2026-11-30",
+          "note": "Расстояние по прямой до точки OSM, не маршрут по дороге."
+        }
+      },
+      "price": {
+        "per_night_rub": 7277,
+        "total_rub": 87326,
+        "price_display": "около 7 277 ₽ / ночь",
+        "price_per_night_note": "HotelSearch (Duffel / Google Hotels), 09–21.02.2027, 12 ночей, 2 взрослых, 1 номер: «from about RUB 7 277 a night, about RUB 87 326 total». «Около» — оценка в рублях на дату поиска, не финальный checkout.",
+        "source": "HotelSearch / Google Hotels",
+        "dates": {
+          "checkin": "2027-02-09",
+          "checkout": "2027-02-21",
+          "nights": 12,
+          "adults": 2
+        },
+        "checked_at": "2026-11-30"
+      },
+      "booking_links": [
+        {
+          "name": "Официальный сайт",
+          "url": "https://www.samedhideaway.com/facilities.html"
+        },
+        {
+          "name": "Booking.com",
+          "url": "https://www.booking.com/hotel/th/samed-hideaway-resort.html"
+        }
+      ],
+      "location_score": {
+        "value": 8.4,
+        "max": 10,
+        "incomplete": false,
+        "components": {
+          "beach": 10,
+          "pier": 6,
+          "shop": 6
+        },
+        "used_weights": {
+          "beach": 0.6,
+          "pier": 0.25,
+          "shop": 0.15
+        },
+        "missing_components": [],
+        "note": "все три поля известны"
+      },
+      "top_score": {
+        "value": 8.4,
+        "incomplete": false,
+        "note": "0,6×отзывы + 0,4×удобство"
       }
     }
   ]

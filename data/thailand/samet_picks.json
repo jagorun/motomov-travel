@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-30",
+  "checked_at_tz": "Europe/Moscow",
+  "note": "Подборка по расположению на Ко Самете. Оценки, цены и цитаты — только из указанных источников на 30.11.2026. Координаты — OSM Nominatim или Photon. Ничего не выдумано и не забронировано.",
+  "verdicts": [
+    {
+      "id": "sai_kaew_beach_resort",
+      "label": "лучший по расположению",
+      "why": "Прямо на главном пляже Sai Kaew, пешком до пирса Na Dan и 7-Eleven, локация 9.4 на Booking.com (8.7 / 577 отзывов; Google Maps 4.6 / 3161). Минус — шум вечером: просите номер после ремонта 2024 и не у сцены."
+    },
+    {
+      "id": "horizon_resort_koh_samet",
+      "label": "лучший за деньги",
+      "why": "Booking.com 9.0 / 439 отзывов и «цена/качество» 9.1. Тихий юг, 5 минут до Ao Thian. Живой цены за ночь на 09–21.02.2027 в съёмке нет — вердикт по оценкам, не по рублевой стоимости. До пирса Na Dan далеко."
+    },
+    {
+      "id": "ao_prao_resort",
+      "label": "тихий",
+      "why": "Западная бухта Ao Prao, Booking.com 8.8 / 431, локация 9.5, Google Maps 4.6 / 989. Гости описывают тихий пляж и малолюдность. Вокруг почти нет кафе: такси до Sai Kaew в отзыве — 200 ฿."
+    }
+  ],
+  "featured": [
+    "sai_kaew_beach_resort",
+    "avatara_resort_koh_samet",
+    "miss_hong_house",
+    "ao_prao_resort",
+    "horizon_resort_koh_samet",
+    "malibu_samed_resort",
+    "la_lune_beach_resort",
+    "samed_hideaway_resort"
+  ]
+}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroCarousel from "../components/HeroCarousel.astro";
 import Source from "../components/Source.astro";
 import { SC } from "../lib/data";
 import { money } from "../lib/format";
@@ -8,6 +9,8 @@ const morning = SC.flight_morning || {};
 const short = SC.short_tour_check || {};
 ---
 <BaseLayout title="Маршрут · travel.motomov.ru" description="Вылет 06.02, Паттайя и Ко Лан, затем Ко Самет, обратно через Паттайю в Бангкок. Реальные варианты BG и итоги за двоих." canonical="https://travel.motomov.ru/route" page="route">
+  <HeroCarousel />
+  <div class="mt-8"></div>
   <section class="card">
     <span class="chip">вылет 06.02 · SU270 / SU271</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Маршрут по дням</h1>

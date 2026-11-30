@@ -57,6 +57,21 @@ export const KIND_COLOR: Record<string, string> = {
   pier: "#1f4e79",
   airport: "#333333",
   bus_station: "#6a4c2a",
+  beach: "#c4a35a",
+  convenience: "#2f6f6f",
+};
+
+export const PLACE_NEARBY: Record<string, string[]> = {
+  ko_samet: [
+    "sai_kaew_beach",
+    "ao_phai_beach",
+    "ao_wong_deuan_beach",
+    "ao_prao_beach",
+    "seven_eleven_sai_kaew",
+    "seven_eleven_na_dan",
+    "na_dan_pier",
+    "nuanthip_wongduan",
+  ],
 };
 
 export function money(n: number | string | null | undefined): string {
@@ -107,8 +122,32 @@ export function placeTitle(dest?: string, area?: string): string {
   return area ? base + " · " + area : base;
 }
 
-export function beachWords(d?: { meters?: number; label?: string; method?: string } | null): { short: string; detail: string } {
-  if (!d || d.meters == null) return { short: "до пляжа: нет данных", detail: "" };
+export function sourceLabel(href?: string | null): string {
+  if (!href) return "";
+  try {
+    const u = new URL(href);
+    const host = u.hostname.replace(/^www\./, "");
+    if (host.includes("bgoperator")) return "bgoperator.ru";
+    if (host.includes("booking.com")) return "Booking.com";
+    if (host.includes("agoda")) return "Agoda";
+    if (host.includes("tripadvisor")) return "Tripadvisor";
+    if (host.includes("google.")) return "Google";
+    if (host.includes("openstreetmap") || host.includes("nominatim")) return "OpenStreetMap";
+    if (host.includes("photon.komoot")) return "OpenStreetMap";
+    if (host.includes("cbr.ru")) return "cbr.ru";
+    return host;
+  } catch {
+    return "источник";
+  }
+}
+
+export function beachWords(d?: { meters?: number; label?: string; method?: string; beachfront?: boolean } | null): { short: string; detail: string } {
+  if (!d) return { short: "", detail: "" };
+  if (d.beachfront) return { short: d.label || "у пляжа", detail: d.method || "" };
+  if (d.meters == null) {
+    if (d.label && d.label !== "нет данных") return { short: d.label, detail: d.method || "" };
+    return { short: "", detail: "" };
+  }
   const m = d.meters;
   let short: string;
   if (m <= 50) short = "у пляжа";

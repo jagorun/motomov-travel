@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Dynamics from "../components/Dynamics";
 import PriceChart from "../components/PriceChart";
 import Source from "../components/Source.astro";
 import { HPH, PH } from "../lib/data";
@@ -9,42 +10,45 @@ const series = (PH.series || []).filter((s: any) => s.tracked !== false);
 const fx = PH.fx || {};
 const hotelSeries = (HPH.series || []).filter((s: any) => s.tracked !== false);
 const awaiting = (HPH.awaiting_price || []).map((a: any) => a.name || a.id).join(", ");
-const tourChart = series.map((s: any) => ({ label: s.label, points: s.points }));
 const hotelChart = hotelSeries.filter((s: any) => (s.points || []).length).slice(0, 8).map((s: any) => ({ label: s.name || s.id, points: s.points }));
 ---
-<BaseLayout title="Статистика цен · travel.motomov.ru" description="Графики цен туров BG и отелей по датам проверки. История с 30.11.2026, примерно раз в два дня." canonical="https://travel.motomov.ru/stats" page="stats">
+<BaseLayout title="Статистика цен · travel.motomov.ru" description="Динамика цен туров Библио-Глобус: карточки изменений, сравнение с прошлой проверкой и история за двоих." canonical="https://travel.motomov.ru/stats" page="stats">
   <section class="card">
-    <span class="chip">графики · ₽ · даты проверки</span>
+    <span class="chip">динамика · ₽ · даты проверки</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Статистика цен</h1>
-    <p class="mt-2 text-muted">Графики по 10 сериям туров и отелям, которые уже в мониторинге. Нажмите легенду, чтобы скрыть серию. Новые отели из выдачи BG в график не добавляли — иначе съёмка раз в два дня раздуется.</p>
+    <p class="mt-2 text-muted">Как в старом разделе «Динамика» по турам: карточки с текущей ценой и изменением, столбцы «сейчас / прошлая проверка» и общий график истории. Данные — 10 серий туров Таиланда, не все отели выдачи.</p>
   </section>
-  <p class="mt-4 text-sm text-muted">{PH.note}</p>
-  <p class="mt-1 text-xs text-muted">{HISTORY_NOTE} Туры: <code>python3 scripts/check_prices.py</code>. Отели: <code>python3 scripts/check_hotel_prices.py --from-snapshot snapshot.json</code></p>
-  <div class="kv mt-3"><span>USD / EUR / THB (ЦБ, дата курса {fx.cbr_date || "—"})</span><b>{fx.usd_rub} / {fx.eur_rub} / {fx.thb_rub}</b></div>
-  <Source href={fx.source} />
 
-  <section class="card mt-6">
-    <h2 class="text-xl font-bold">Туры BG, за двоих</h2>
-    <PriceChart client:visible series={tourChart} valueKey="price_for_two_rub" aria="Цены туров BG за двоих по датам проверки" />
-    <div class="table-wrap mt-4">
+  <section class="card mt-6" id="dinamika">
+    <h2 class="text-xl font-bold">Динамика</h2>
+    <Dynamics
+      client:visible
+      series={series}
+      valueKey="price_for_two_rub"
+      unit="за двоих"
+      caption="За тур · вылеты 05–07.02.2027 · 14–16 ночей · Москва, 2 взрослых, с багажом"
+    />
+    <div class="table-wrap mt-6">
       <table class="data-table">
-        <caption class="px-3 py-2 text-left text-xs text-muted">Ключевые варианты, за двоих, ₽</caption>
-        <thead><tr><th>Вариант</th><th class="num">Цена</th><th class="num">Δ</th><th>Проверено</th><th class="num">Точек</th></tr></thead>
+        <caption class="px-3 py-2 text-left text-xs text-muted">Таблица изменений, за двоих, ₽</caption>
+        <thead><tr><th>Вариант</th><th class="num">Сейчас</th><th class="num">Изменение</th><th>Проверено</th><th class="num">Точек</th></tr></thead>
         <tbody>
           {series.map((s: any) => {
             const pts = s.points || [];
             const last = pts[pts.length - 1];
             const prev = pts.length > 1 ? pts[pts.length - 2] : null;
-            let delta = "пока не с чем сравнить";
+            let delta = "первая точка";
+            let cls = "delta-none";
             if (prev && last && prev.price_for_two_rub != null && last.price_for_two_rub != null) {
               const d = last.price_for_two_rub - prev.price_for_two_rub;
-              delta = (d > 0 ? "+" : "") + money(d);
+              if (d === 0) { delta = "без изменений"; }
+              else { delta = (d > 0 ? "+" : "") + money(d); cls = d > 0 ? "delta-up" : "delta-down"; }
             }
             return (
               <tr>
                 <td>{s.label} {s.in_window ? <span class="chip">окно 21/22</span> : <span class="chip-warn chip">вне окна</span>}</td>
                 <td class="num">{money(s.last_price_for_two_rub)}</td>
-                <td class="num">{delta}</td>
+                <td class={"num " + cls}>{delta}</td>
                 <td>{formatAt(s.last_checked_at)}</td>
                 <td class="num">{pts.length}</td>
               </tr>
@@ -53,12 +57,18 @@ const hotelChart = hotelSeries.filter((s: any) => (s.points || []).length).slice
         </tbody>
       </table>
     </div>
+    <p class="mt-3 text-xs text-muted">{HISTORY_NOTE}</p>
+    {fx.source && (
+      <p class="mt-2 text-xs text-muted">
+        Курс ЦБ на {fx.cbr_date || "—"}: {fx.usd_rub} USD · {fx.eur_rub} EUR · {fx.thb_rub} THB.
+        <Source href={fx.source} extra={`проверка ${fx.checked_at || ""}`} />
+      </p>
+    )}
   </section>
 
   <section class="card mt-6">
     <h2 class="text-xl font-bold">Отели, цена за ночь</h2>
     <p class="text-sm text-muted">{HPH.note}</p>
-    <p class="text-xs text-muted">Обновление: <code>python3 scripts/check_hotel_prices.py --from-snapshot snapshot.json</code></p>
     {hotelChart.length > 0 && <PriceChart client:visible series={hotelChart} valueKey="price_per_night_rub" aria="Цены отелей за ночь по датам проверки" />}
     <div class="table-wrap mt-4">
       <table class="data-table">
@@ -71,7 +81,7 @@ const hotelChart = hotelSeries.filter((s: any) => (s.points || []).length).slice
               <tr>
                 <td>{s.name || s.id}</td>
                 <td class="num">{s.last_price_per_night_rub != null ? money(s.last_price_per_night_rub) + " / ночь" : "—"}</td>
-                <td>{dlt.text}</td>
+                <td class={dlt.cls}>{dlt.text}</td>
                 <td>{formatAt(s.last_checked_at)}</td>
                 <td class="num">{(s.points || []).length}</td>
               </tr>
@@ -80,6 +90,6 @@ const hotelChart = hotelSeries.filter((s: any) => (s.points || []).length).slice
         </tbody>
       </table>
     </div>
-    {awaiting && <p class="mt-3 text-xs text-muted">Ждут первую цену (отели туров BG): {awaiting}.</p>}
+    {awaiting && <p class="mt-3 text-xs text-muted">Ждут первую цену за ночь (отели туров BG): {awaiting}.</p>}
   </section>
 </BaseLayout>

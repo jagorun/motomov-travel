@@ -38,23 +38,20 @@ export default function HotelCard({ h, series }: { h: any; series?: any }) {
               {r.platform ? ` · ${r.platform}` : ""}
             </span>
           </>
-        ) : (
-          <span className="text-sm text-muted">оценка гостей: нет данных</span>
-        )}
+        ) : null}
       </div>
-      {h.distances ? (
+      {(beach.short || (pier && pier.meters != null) || (pier && pier.label && pier.label !== "нет данных")) ? (
         <p className="text-sm">
-          🏖 {beach.short}
-          {pier && pier.label ? (
+          {beach.short ? <>🏖 {beach.short}</> : null}
+          {pier && pier.label && pier.label !== "нет данных" ? (
             <>
-              <br />⛴ {pier.label}
+              {beach.short ? <br /> : null}
+              ⛴ {pier.label}
               {pier.method ? ` (${pier.method})` : ""}
             </>
           ) : null}
         </p>
-      ) : (
-        <p className="text-sm text-muted">до пляжа и пирса: нет данных</p>
-      )}
+      ) : null}
       {meals && <p className="text-sm text-muted">питание в выдаче: {meals}</p>}
       <div className="mt-auto pt-1">
         {offer && offer.price_for_two_rub != null ? (
@@ -68,10 +65,12 @@ export default function HotelCard({ h, series }: { h: any; series?: any }) {
           </>
         ) : (
           <>
-            <p className="price text-lg">
-              {price != null ? `${money(price)} / ночь` : "цена на даты поездки: нет данных"}
-            </p>
-            {priceNote && <p className="text-xs text-muted">{priceNote}</p>}
+            {price != null ? (
+              <>
+                <p className="price text-lg">{money(price)} / ночь</p>
+                {priceNote && <p className="text-xs text-muted">{priceNote}</p>}
+              </>
+            ) : null}
           </>
         )}
         {series && <Sparkline points={series.points} valueKey="price_per_night_rub" />}

@@ -55,7 +55,16 @@ function kindLabel(k: string) {
   if (k === "pier") return "Пирс / паромный терминал (OSM)";
   if (k === "airport") return "Аэропорт (OSM)";
   if (k === "bus_station") return "Автовокзал (OSM)";
+  if (k === "beach") return "Пляж (OSM)";
+  if (k === "convenience") return "Магазин (OSM)";
   return "";
+}
+
+function isTransport(p: Place) {
+  return p.kind === "pier" || p.kind === "airport" || p.kind === "bus_station";
+}
+function isNearby(p: Place) {
+  return p.kind === "beach" || p.kind === "convenience";
 }
 
 const clusterIcon = (cluster: any) =>
@@ -85,6 +94,7 @@ export default function TravelMap({
   const [filter, setFilter] = useState(initialFilter);
   const [showPiers, setShowPiers] = useState(true);
   const [showHotels, setShowHotels] = useState(true);
+  const [showNearby, setShowNearby] = useState(true);
   const pool = allPlaces || places;
 
   const visPlaces = useMemo(
@@ -92,6 +102,17 @@ export default function TravelMap({
       (places || []).filter(
         (p) =>
           typeof p.lat === "number" &&
+          isTransport(p) &&
+          (filter === "all" || GROUP_TO_DEST[p.group] === filter || p.group === filter),
+      ),
+    [places, filter],
+  );
+  const visNearby = useMemo(
+    () =>
+      (places || []).filter(
+        (p) =>
+          typeof p.lat === "number" &&
+          isNearby(p) &&
           (filter === "all" || GROUP_TO_DEST[p.group] === filter || p.group === filter),
       ),
     [places, filter],
@@ -107,10 +128,11 @@ export default function TravelMap({
   const bounds = useMemo(() => {
     const pts: [number, number][] = [];
     visPlaces.forEach((p) => pts.push([p.lat, p.lon]));
+    if (showNearby) visNearby.forEach((p) => pts.push([p.lat, p.lon]));
     visHotels.forEach((h) => pts.push([h.coordinates.lat, h.coordinates.lon]));
     if (!pts.length) return null;
     return L.latLngBounds(pts).pad(0.15);
-  }, [visPlaces, visHotels]);
+  }, [visPlaces, visNearby, visHotels, showNearby]);
 
   const hotelMarkers = showHotels
     ? visHotels.map((h) => {
@@ -176,6 +198,11 @@ export default function TravelMap({
           <label className="inline-flex items-center gap-1.5 text-sm text-muted">
             <input type="checkbox" checked={showHotels} onChange={(e) => setShowHotels(e.target.checked)} /> отели
           </label>
+          {visNearby.length > 0 && (
+            <label className="inline-flex items-center gap-1.5 text-sm text-muted">
+              <input type="checkbox" checked={showNearby} onChange={(e) => setShowNearby(e.target.checked)} /> пляжи и 7-Eleven
+            </label>
+          )}
         </div>
       )}
       <div className="overflow-hidden rounded-2xl ring-1 ring-leaf-600/20 shadow-lg" style={{ height }}>
@@ -205,6 +232,26 @@ export default function TravelMap({
                     {p.role && <p style={{ margin: "4px 0" }}>{p.role}</p>}
                     <p style={{ margin: "4px 0", fontSize: 12 }}>{kindLabel(p.kind)}{p.osm_name ? " · в OSM: " + p.osm_name : ""}</p>
                     {p.note && <p style={{ margin: "4px 0", fontSize: 12 }}>{p.note}</p>}
+                    <p style={{ margin: "4px 0", fontSize: 11, color: "#5c645c" }}>
+                      Источник: {p.source || "OpenStreetMap Nominatim"}, проверка {p.checked_at} · {p.lat.toFixed(6)}, {p.lon.toFixed(6)}
+                    </p>
+                    <MapButtons lat={p.lat} lon={p.lon} />
+                  </Popup>
+                </CircleMarker>
+              ))}
+            {showNearby &&
+              visNearby.map((p) => (
+                <CircleMarker
+                  key={"n-" + p.id}
+                  center={[p.lat, p.lon]}
+                  radius={7}
+                  pathOptions={{ color: "#fffcf6", weight: 2, fillColor: KIND_COLOR[p.kind] || "#c4a35a", fillOpacity: 0.95 }}
+                >
+                  <Tooltip direction="top" offset={[0, -8]}>{p.name_ru || p.name}</Tooltip>
+                  <Popup maxWidth={290}>
+                    <strong style={{ fontSize: 15 }}>{p.name_ru || p.name}</strong>
+                    {p.role && <p style={{ margin: "4px 0" }}>{p.role}</p>}
+                    <p style={{ margin: "4px 0", fontSize: 12 }}>{kindLabel(p.kind)}{p.osm_name ? " · в OSM: " + p.osm_name : ""}</p>
                     <p style={{ margin: "4px 0", fontSize: 11, color: "#5c645c" }}>
                       Источник: {p.source || "OpenStreetMap Nominatim"}, проверка {p.checked_at} · {p.lat.toFixed(6)}, {p.lon.toFixed(6)}
                     </p>

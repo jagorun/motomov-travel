@@ -6,7 +6,7 @@ import Source from "./Source.astro";
 import Sources from "./Sources.astro";
 import LazyMap from "./LazyMap";
 import { BOOK, HOTELS, HOTELS_DATA, HPH, PLACES, TR, WX } from "../lib/data";
-import { findHotelSeries, PLACE_INTRO, PLACE_PIERS, PHOTOS, sortHotels } from "../lib/format";
+import { findHotelSeries, PLACE_INTRO, PLACE_NEARBY, PLACE_PIERS, PHOTOS, sortHotels } from "../lib/format";
 
 interface Props { place: "pattaya" | "ko_larn" | "ko_samet" | "ko_chang"; }
 const { place } = Astro.props;
@@ -25,7 +25,8 @@ const ranked = sortHotels(list.filter((h) => h.rating && h.rating.score != null)
 const show = ranked.length ? ranked : list;
 const noCoord = list.filter((h) => !(h.coordinates && h.coordinates.lat != null));
 const pierIds = PLACE_PIERS[place] || [];
-const placePts = (PLACES.places || []).filter((p: any) => pierIds.includes(p.id));
+const nearbyIds = PLACE_NEARBY[place] || [];
+const placePts = (PLACES.places || []).filter((p: any) => pierIds.includes(p.id) || nearbyIds.includes(p.id));
 const photo = place === "ko_samet" ? PHOTOS.samet : place === "ko_chang" ? null : place === "pattaya" ? PHOTOS.jomtien : PHOTOS.tawaen;
 
 const routes = (TR.routes || []).filter((r: any) => {
@@ -65,6 +66,8 @@ const sea = (WX.sea_temperature_10y || {})[place];
     )}
   </section>
 
+  <slot name="after-hero" />
+
   <section class="card mt-6">
     <h2 class="text-xl font-bold">Как добраться</h2>
     <p class="mt-2">{intro.how}</p>
@@ -87,7 +90,7 @@ const sea = (WX.sea_temperature_10y || {})[place];
 
   <section class="card mt-5">
     <h2 class="text-xl font-bold">Карта местности</h2>
-    <p class="mb-3 text-sm text-muted">Пирсы и отели с координатами OSM.</p>
+    <p class="mb-3 text-sm text-muted">Пирсы, отели и — где есть точки OSM — пляжи и 7-Eleven.</p>
     <div class="min-h-[300px]" transition:animate="none">
       <LazyMap client:only="react" places={placePts} allPlaces={PLACES.places || []} hotels={list} height={300} showFilters={false} cluster={false} initialFilter={place} />
     </div>

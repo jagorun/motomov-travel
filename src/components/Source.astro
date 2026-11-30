@@ -1,12 +1,14 @@
 ---
+import { sourceLabel } from "../lib/format";
 interface Props { href?: string | null; extra?: string; }
 const { href, extra } = Astro.props;
+const label = href ? sourceLabel(href) : "";
 ---
 {href || extra ? (
   <p class="source">
-    Источник:{" "}
-    {href ? <a href={href} target="_blank" rel="noopener noreferrer">{href}</a> : null}
+    {href ? (
+      <>Источник: <a href={href} target="_blank" rel="noopener noreferrer">{label}</a></>
+    ) : null}
     {extra ? <>{href ? " · " : ""}{extra}</> : null}
-    {" · проверка 30.11.2026"}
   </p>
 ) : null}
