@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-11-30T12:50:00+03:00",
+  "zone": "Europe/Moscow",
+  "trip": "Таиланд, целевые даты 06.02.2027 — 21/22.02.2027, 2 взрослых",
+  "files": [
+    "tours.json",
+    "price_history.json",
+    "hotels.json",
+    "transport.json",
+    "weather.json",
+    "comparison.json",
+    "meta.json",
+    "bg_hotels.json"
+  ]
+}

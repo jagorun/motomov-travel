@@ -1,0 +1,133 @@
+{
+  "checked_at": "2026-11-30",
+  "climate_normals_note": "Нормы февраля (WMO 1991–2020 / TMD, plus sea from Climates to Travel) сведены Visit Thailand Today, обновлено 23.11.2026.",
+  "climate_source": "https://www.visitthailandtoday.com/guides/thailand-in-february",
+  "regions": {
+    "pattaya_and_samet_upper_gulf": {
+      "high_c": 31,
+      "low_c": 25,
+      "rain_mm": 20,
+      "rain_days": 2,
+      "sea_c": 28,
+      "note": "Pattaya station used for upper gulf incl. Koh Samet / Koh Larn in that table.",
+      "source": "https://www.visitthailandtoday.com/guides/thailand-in-february",
+      "checked_at": "2026-11-30"
+    },
+    "koh_chang": {
+      "high_c": 32,
+      "low_c": 23,
+      "rain_mm": 82,
+      "rain_days": 6,
+      "sea_c": 29,
+      "note": "Сухой сезон, но влажнее декабря–января. Станция Trat на материке напротив острова.",
+      "source": "https://www.visitthailandtoday.com/guides/thailand-in-february",
+      "checked_at": "2026-11-30"
+    }
+  },
+  "sea_temperature_10y": {
+    "pattaya": {
+      "avg_c": 28.22,
+      "high_c": 29.51,
+      "low_c": 26.66,
+      "source": "https://seatemperatures.net/asia/thailand/pattaya-february-temperature/",
+      "checked_at": "2026-11-30"
+    },
+    "ko_chang": {
+      "avg_c": 28.67,
+      "high_c": 29.84,
+      "low_c": 27.09,
+      "source": "https://seatemperatures.net/asia/thailand/ko-chang-february-temperature/",
+      "checked_at": "2026-11-30"
+    },
+    "ko_samet": {
+      "avg_f": 83.1,
+      "avg_c": 28.4,
+      "feb2026_avg_f": 83.4,
+      "feb2026_avg_c": 28.6,
+      "feb2026_min_f": 81.9,
+      "feb2026_max_f": 85.1,
+      "source": "https://weather-stats.com/thailand/samet/february",
+      "checked_at": "2026-11-30",
+      "note": "На странице средняя моря в феврале 83.1°F; отдельно дан февраль 2026: средняя 83.4°F (28.6°C)."
+    },
+    "ko_larn": "как у Паттайи (остров напротив), отдельной 10-летней витрины не искали сверх Паттайи"
+  },
+  "open_meteo_february_2026": [
+    {
+      "place": "Ko Samet",
+      "period": "February 2026 (ближайший полный февраль в архиве Open-Meteo; не прогноз на 2027)",
+      "latitude": 12.618629,
+      "longitude": 101.40272,
+      "mean_c": 27.6,
+      "avg_min_c": 24.9,
+      "avg_max_c": 30.2,
+      "abs_min_c": 22.6,
+      "abs_max_c": 32.1,
+      "precip_sum_mm": 20.6,
+      "days_ge_1mm": 8,
+      "max_day_mm": 3.7,
+      "wind_max_avg_kmh": 15.0,
+      "wind_peak_kmh": 21.9,
+      "source": "https://archive-api.open-meteo.com/v1/archive",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "place": "Ko Chang",
+      "period": "February 2026 (ближайший полный февраль в архиве Open-Meteo; не прогноз на 2027)",
+      "latitude": 12.126537,
+      "longitude": 102.30216,
+      "mean_c": 27.1,
+      "avg_min_c": 24.5,
+      "avg_max_c": 30.7,
+      "abs_min_c": 22.1,
+      "abs_max_c": 33.3,
+      "precip_sum_mm": 41.6,
+      "days_ge_1mm": 14,
+      "max_day_mm": 9.1,
+      "wind_max_avg_kmh": 14.6,
+      "wind_peak_kmh": 22.5,
+      "source": "https://archive-api.open-meteo.com/v1/archive",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "place": "Pattaya",
+      "period": "February 2026 (ближайший полный февраль в архиве Open-Meteo; не прогноз на 2027)",
+      "latitude": 12.899824,
+      "longitude": 100.953674,
+      "mean_c": 27.6,
+      "avg_min_c": 24.4,
+      "avg_max_c": 31.5,
+      "abs_min_c": 22.7,
+      "abs_max_c": 33.7,
+      "precip_sum_mm": 39.8,
+      "days_ge_1mm": 11,
+      "max_day_mm": 7.4,
+      "wind_max_avg_kmh": 15.0,
+      "wind_peak_kmh": 22.9,
+      "source": "https://archive-api.open-meteo.com/v1/archive",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "place": "Ko Larn",
+      "period": "February 2026 (ближайший полный февраль в архиве Open-Meteo; не прогноз на 2027)",
+      "latitude": 12.899824,
+      "longitude": 100.790184,
+      "mean_c": 27.0,
+      "avg_min_c": 25.8,
+      "avg_max_c": 28.0,
+      "abs_min_c": 23.7,
+      "abs_max_c": 29.6,
+      "precip_sum_mm": 16.8,
+      "days_ge_1mm": 6,
+      "max_day_mm": 3.5,
+      "wind_max_avg_kmh": 23.1,
+      "wind_peak_kmh": 33.2,
+      "source": "https://archive-api.open-meteo.com/v1/archive",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "sea_conditions_qualitative": {
+    "pattaya_samet_larn": "Февраль — сухой сезон верхнего залива: мало дождя, море обычно спокойное (Visit Thailand Today, 23.11.2026).",
+    "koh_chang": "Тоже сухой сезон, но больше дождливых дней (~6) и 82 мм; море ~29°C. Штормы менее типичны, чем в сезоне дождей, но рейсы паромов зависят от погоды."
+  }
+}

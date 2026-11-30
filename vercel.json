@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/prices", "destination": "/data/prices.json" }
+    { "source": "/thailand", "destination": "/index.html" },
+    { "source": "/thailand/", "destination": "/index.html" }
   ],
   "headers": [
     {

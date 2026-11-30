@@ -226,3 +226,49 @@ body.modal-open{overflow:hidden}
 #review-tabs{margin:.65rem 0 1rem}
 #reviews-fresh .review:first-of-type,
 #reviews-archive .review:first-of-type{margin-top:.25rem}
+
+/* Destination / in-page nav */
+.header-navs{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
+.dest-nav{display:flex;gap:.35rem;flex-wrap:wrap}
+.dest-nav a{
+  font:inherit;font-size:.88rem;padding:.45rem .85rem;border-radius:999px;
+  text-decoration:none;color:var(--muted);border:1px solid var(--line);background:transparent;
+}
+.dest-nav a:hover{color:var(--text);background:var(--accent-soft)}
+.dest-nav a.active{color:#f7f4ea;background:var(--accent);border-color:var(--accent);font-weight:600}
+.page-nav{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;margin-top:1.1rem}
+.page-nav a{
+  font-size:.8rem;padding:.28rem .7rem;border-radius:999px;text-decoration:none;
+  color:var(--accent);border:1px solid var(--line);background:var(--accent-soft);
+}
+.page-nav a:hover{background:var(--accent);color:#f7f4ea}
+.section{margin-top:1.25rem}
+.source{margin-top:.45rem;font-size:.75rem;color:var(--muted);word-break:break-word}
+.source a{color:var(--accent)}
+.rank-card{padding:1rem 1.1rem;border-radius:1rem;border:1px solid var(--line);background:rgba(44,107,60,.04);margin-top:.85rem}
+.rank-card h3{font-size:1.02rem;color:#243028;margin:.15rem 0 .35rem}
+.proscons{display:grid;gap:.75rem;margin-top:.6rem}
+@media(min-width:640px){.proscons{grid-template-columns:1fr 1fr}}
+.proscons ul{margin:.3rem 0 0 1.1rem;color:var(--muted);font-size:.88rem}
+.split{font-size:.82rem;color:var(--muted);margin-top:.25rem}
+.hotel.static{cursor:default}
+.hotel.static:hover{background:transparent}
+.gap-list{margin:.4rem 0 0 1.1rem;color:var(--muted);font-size:.9rem}
+.gap-list li+li{margin-top:.35rem}
+
+
+/* Thailand trip: tables and price chart */
+.price-table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:.7rem}
+.price-table th,.price-table td{padding:.35rem .45rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.price-table th{color:var(--accent);font-weight:600}
+.price-table td.num,.price-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-table tr.in-window td{background:rgba(44,107,60,.06)}
+.price-table tr.preferred td{background:rgba(44,107,60,.12);font-weight:600}
+.price-table caption{caption-side:top;text-align:left;color:var(--muted);font-size:.82rem;margin-bottom:.35rem}
+.chart-wrap{margin-top:.9rem;overflow-x:auto}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.5rem;font-size:.78rem;color:var(--muted)}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.3rem}
+.badge-ok{display:inline-block;font-size:.7rem;padding:.05rem .4rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:.3rem}
+.badge-no{display:inline-block;font-size:.7rem;padding:.05rem .4rem;border-radius:999px;background:rgba(120,40,40,.1);color:#7a3030;margin-left:.3rem}
+footer.site a{color:var(--accent)}
+footer.site code{font-size:.78rem}
