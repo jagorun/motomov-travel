@@ -24,11 +24,11 @@ export default function LazyMap(props: any) {
   return (
     <div ref={ref} style={{ minHeight: h }} className="overflow-hidden rounded-[1.35rem]">
       {show ? (
-        <Suspense fallback={<p className="p-4 text-sm text-muted">Загрузка карты…</p>}>
+        <Suspense fallback={<div className="skeleton" style={{ height: h }} aria-label="Загрузка карты" />}>
           <TravelMap {...props} />
         </Suspense>
       ) : (
-        <p className="p-4 text-sm text-muted">Карта откроется, когда будет на экране.</p>
+        <div className="skeleton" style={{ height: h }} aria-hidden="true" />
       )}
     </div>
   );

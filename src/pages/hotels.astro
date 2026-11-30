@@ -11,7 +11,7 @@ const nNew = (BG_HOTELS.items || []).filter((x: any) => !x.existing).length;
   <section class="card">
     <span class="chip">сначала отель, потом тур</span>
     <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Отели</h1>
-    <p class="mt-2 max-w-2xl text-muted">
+    <p class="mt-2 max-w-2xl text-muted">Рейтинг отелей BG в Паттайе, Джомтьене и на Самете — <a href="/rating">на странице рейтинга</a>. 
       {nBg} отелей из выдачи BG на вылеты 05–07.02 (Паттайя, Бангкок, Самет в комбо), плюс отдельные карточки с отзывами, где оценка снята. Новых в этой выгрузке: {nNew}. Пустые поля на карточках скрываем.
     </p>
     <p class="mt-2 text-xs text-muted">Источник списка: bgoperator.ru, проверка {BG_HOTELS.checked_at} (Europe/Moscow).</p>
