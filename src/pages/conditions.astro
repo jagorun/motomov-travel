@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Source from "../components/Source.astro";
+import Sources from "../components/Sources.astro";
+import { COND as C, ENTRY, BOOK, PRACTICE } from "../lib/data";
+import { money } from "../lib/format";
+---
+<BaseLayout title="Условия и практика · travel.motomov.ru" description="Оплата и аннуляция BG, безвиз и TDAC, где бронировать отели из России." canonical="https://travel.motomov.ru/conditions" page="conditions">
+  <section class="card">
+    <span class="chip">перед оплатой</span>
+    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Условия и практика</h1>
+    <p class="mt-2 text-muted">Коротко: что можно сделать с пакетом BG, как платить и отменять, как въехать в Таиланд и где бронировать отдельные отели, находясь в России.</p>
+  </section>
+
+  <section class="card prose-sm mt-5">
+    <h2 class="text-xl font-bold">Можно ли не жить в отеле тура</h2>
+    <p>{C.can_skip_hotel.short}</p>
+    <p>{C.can_skip_hotel.detail}</p>
+    <p>{C.can_skip_hotel.press_2023.text}</p>
+    <Sources obj={C.can_skip_hotel.press_2023} />
+  </section>
+  <section class="card prose-sm mt-5">
+    <h2 class="text-xl font-bold">Короткий тур или «только перелёт»</h2>
+    <p>{C.short_stay_or_flights.short}</p>
+    <p>{C.short_stay_or_flights.detail}</p>
+    {C.short_stay_or_flights.tickets_form && <Source href={C.short_stay_or_flights.tickets_form} />}
+  </section>
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Оплата</h2>
+    <p>{C.payment.fx_fixed}</p>
+    {(C.payment.prepayment || []).map((r: any) => <div class="kv"><span>{r.days_before}</span><b>{r.share}</b></div>)}
+    <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">{(C.payment.notes || []).map((n: string) => <li>{n}</li>)}</ul>
+    <Sources obj={C.payment} />
+    <p class="mt-2 text-xs text-muted">{C.rules_note}</p>
+  </section>
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Аннуляция</h2>
+    {(C.cancellation.table || []).map((r: any) => <div class="kv"><span>{r.days_before}</span><b>{r.cost}</b></div>)}
+    <p class="mt-2 text-xs text-muted">{C.cancellation.note}</p>
+    <Sources obj={C.cancellation} />
+  </section>
+  <section class="card prose-sm mt-5">
+    <h2 class="text-xl font-bold">Документы</h2>
+    <p>{C.documents.to_book}</p>
+    <p>{C.documents.to_travel}</p>
+    <Sources obj={C.documents} />
+  </section>
+  <section class="card prose-sm mt-5" id="vyezd">
+    <h2 class="text-xl font-bold">Въезд: безвиз и TDAC</h2>
+    <p>{ENTRY.visa.for_russian_ordinary_passport}</p>
+    <Sources obj={ENTRY.visa} />
+    <p>{ENTRY.tdac.what} {ENTRY.tdac.when}</p>
+    <p>Подать: <a href={ENTRY.tdac.url} target="_blank" rel="noopener noreferrer">{ENTRY.tdac.url}</a>. {ENTRY.tdac.need} {ENTRY.tdac.note}</p>
+    <Source href={ENTRY.tdac.faq} />
+  </section>
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Где бронировать отели из России</h2>
+    <p>{BOOK.note}</p>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+      {(BOOK.sites || []).map((s: any) => (
+        <div class="rounded-2xl border border-leaf-600/15 bg-white/50 p-4">
+          <h3 class="font-bold"><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></h3>
+          <p class="text-sm text-muted">{s.pay}</p>
+          <Sources obj={s} />
+        </div>
+      ))}
+    </div>
+    <p class="mt-2 text-xs text-muted">{BOOK.deposit_note}</p>
+  </section>
+  <section class="card prose-sm mt-5">
+    <h2 class="text-xl font-bold">Связь и деньги</h2>
+    <p>AIS Lucky Tourist SIM, 15 дней: {PRACTICE.sim.price_thb} ฿ ≈ {money(PRACTICE.sim.price_rub_converted)} (официальная страница; 30 дней — 1 199 ฿). {PRACTICE.sim.note}</p>
+    <Sources obj={PRACTICE.sim} />
+    <p>{PRACTICE.money.note}</p>
+    <Source href={PRACTICE.money.park_fee_source} extra={"обновлено " + (PRACTICE.money.park_fee_updated || "")} />
+  </section>
+</BaseLayout>

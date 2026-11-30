@@ -1,0 +1,8 @@
+---
+interface Props { photo: { credit: string; license: string; licenseUrl: string; source: string }; }
+const { photo } = Astro.props;
+---
+<p class="mt-2 text-[11px] leading-snug text-sand-50/85 drop-shadow">
+  Фото: {photo.credit}, <a class="text-sand-50 underline decoration-white/50" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a>,
+  <a class="text-sand-50 underline decoration-white/50" href={photo.source} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+</p>

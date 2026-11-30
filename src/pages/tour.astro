@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn";
+import Sparkline from "../components/Sparkline";
+import Source from "../components/Source.astro";
+import { CMP, T, PH } from "../lib/data";
+import { bagPackages, findTourSeries, mealsFromRoom, money } from "../lib/format";
+
+const packs = bagPackages(T.packages);
+const p0602 = packs.find((p: any) => p.departure_date === "06.02.2027" && p.nights === 15 && p.id_price === "121129438237");
+const p0502 = packs.find((p: any) => p.departure_date === "05.02.2027" && p.nights === 15 && p.id_price === "121129438237");
+const samet = packs.find((p: any) => p.departure_date === "06.02.2027" && p.nights === 15 && p.id_price === "121118355625");
+const chang = packs.find((p: any) => p.departure_date === "06.02.2027" && p.nights === 15 && p.id_price === "121118103587");
+const cheap = packs.filter((p: any) => p.in_window_21_22).sort((a: any, b: any) => a.price_for_two_rub - b.price_for_two_rub)[0];
+const cards = [
+  { p: p0602, badge: "Для вылета именно 06.02" },
+  { p: p0502, badge: "Дешевле, вылет 05.02, обратно 21.02" },
+  { p: chang, badge: "Комбо с Ко Чангом" },
+  { p: samet, badge: "Комбо с Ко Саметом" },
+].filter((x) => x.p);
+
+const groups: { id: string; name: string; items: any[] }[] = [];
+const map = new Map();
+packs.forEach((p: any) => {
+  if (!map.has(p.id_price)) {
+    const g = { id: p.id_price, name: p.route || p.name_ru, items: [] as any[] };
+    map.set(p.id_price, g);
+    groups.push(g);
+  }
+  map.get(p.id_price).items.push(p);
+});
+---
+<BaseLayout title="Тур Библио-Глобус · travel.motomov.ru" description="Лучшие пакеты BG на 6–21/22 февраля 2027: что входит и как выбрать." canonical="https://travel.motomov.ru/tour" page="tour">
+  <section class="card">
+    <span class="chip">Библио-Глобус · Аэрофлот</span>
+    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Тур BG</h1>
+    <p class="mt-2 max-w-2xl text-muted">Нужен пакет, у которого обратный рейс попадает на 21 или 22 февраля. 15 ночей при вылете 6 февраля как раз дают прилёт 22-го: самолёт вечером 6-го, заселение 7-го, вылет из Бангкока утром 22-го.</p>
+  </section>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {cards.map(({ p, badge }, i) => {
+      const ch = p.cheapest || {};
+      const series = findTourSeries(PH, p);
+      return (
+        <FadeIn client:visible delay={i * 0.05}>
+          <article class="card h-full">
+            <p class="kicker">{badge}</p>
+            <h2 class="mt-1 text-lg font-bold">{p.route || p.name_ru}</h2>
+            <p class="price mt-2 text-3xl">{money(p.price_for_two_rub)}</p>
+            <p class="mt-1 text-sm">Вылет {p.departure_date}, {p.nights} ночей, прилёт в Москву {p.moscow_back || "—"}</p>
+            <p class="text-sm text-muted">{ch.split || ch.hotel_name || ""}{ch.room ? " · " + ch.room : ""} · {mealsFromRoom(ch.room)} · квота {ch.quota != null ? ch.quota : "—"}</p>
+            {series ? <Sparkline points={series.points} valueKey="price_for_two_rub" /> : <p class="mt-2 text-xs text-muted">Этот вариант в регулярной проверке цен пока не стоит отдельной серией.</p>}
+            <Source href={p.source} />
+          </article>
+        </FadeIn>
+      );
+    })}
+  </div>
+  {cheap && (
+    <p class="mt-4 text-sm text-muted">Самый дешёвый пакет с багажом в окне 21/22 — {cheap.name_ru}, вылет {cheap.departure_date}, {cheap.nights} ночей, {money(cheap.price_for_two_rub)}. Это уже не 15–16 ночей.</p>
+  )}
+
+  <section class="card prose-sm mt-8">
+    <h2 class="text-xl font-bold">Что входит и как выбрать</h2>
+    <p>В найденных пакетах с багажом: перелёт Аэрофлотом, проживание, трансфер, страховка. Питание зависит от номера: у самых дешёвых часто AO (без питания) или BB (завтраки). Виза в descr пакетов — «без визы».</p>
+    <p>Короткий тур на 6–7 ночей на эти же обратные билеты 22 февраля купить нельзя: дата возвращения привязана к длительности пакета. «Только перелёт» на сайте оператора есть, цену API в этом проекте не отдал.</p>
+    <p class="text-sm text-muted"><a href="/conditions">Оплата, аннуляция, можно ли уехать из отеля тура</a> · <a href="https://www.bgoperator.ru/price.shtml?action=price&tid=211&flt=100410000051&flt2=100510000863" target="_blank" rel="noopener noreferrer">форма поиска BG</a></p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="section-title">Сетка дат</h2>
+    <p class="mb-3 text-sm text-muted">Зелёным — прилёт в Москву 21 или 22 февраля. Жирным — вылет 06.02 и 15 ночей.</p>
+    {groups.map((g) => {
+      const items = g.items.slice().sort((a, b) => (a.departure_date + a.nights).localeCompare(b.departure_date + String(b.nights)));
+      const first = items[0];
+      return (
+        <div class="card mt-4">
+          <h3 class="mb-3 text-lg font-bold">{g.name}</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Вылет</th><th class="num">Ночей</th><th class="num">За двоих</th><th>Прилёт в Москву</th><th>Минимум</th></tr></thead>
+              <tbody>
+                {items.map((p) => {
+                  const preferred = p.departure_date === "06.02.2027" && p.nights === 15;
+                  const hotel = (p.cheapest && (p.cheapest.split || p.cheapest.hotel_name)) || "—";
+                  return (
+                    <tr class:list={[p.in_window_21_22 && "in-window", preferred && "preferred"]}>
+                      <td>{p.departure_date}</td>
+                      <td class="num">{p.nights}</td>
+                      <td class="num">{money(p.price_for_two_rub)}</td>
+                      <td>{p.moscow_back || "—"} {p.in_window_21_22 ? <span class="chip ml-1">окно 21/22</span> : <span class="chip-warn chip ml-1">вне окна</span>}</td>
+                      <td>{hotel}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {first && <Source href={first.source} />}
+        </div>
+      );
+    })}
+  </section>
+  <a class="card-link mt-6 text-center font-semibold" href="/stats">Динамика цен по ключевым вариантам →</a>
+</BaseLayout>

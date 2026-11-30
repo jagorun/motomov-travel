@@ -1,0 +1,37 @@
+---
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  page: string;
+  wide?: boolean;
+}
+const { title, description, canonical, page, wide = false } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3efe6" />
+    <link rel="icon" href="https://www.motomov.ru/favicon.png" type="image/png" />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <div class="pointer-events-none fixed inset-0 z-0 opacity-40" aria-hidden="true" style="background-image:linear-gradient(rgba(44,107,60,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(44,107,60,.05) 1px,transparent 1px);background-size:56px 56px"></div>
+    <Header page={page} />
+    <main id="main" class:list={["relative z-10 mx-auto w-full px-4 pb-16 pt-6 sm:px-6", wide ? "max-w-6xl" : "max-w-4xl"]}>
+      <slot />
+    </main>
+    <footer class="relative z-10 mx-auto max-w-4xl px-4 pb-10 text-center text-sm text-muted sm:px-6">
+      Цены с площадок на 30.11.2026 (Europe/Moscow), не оферта и не бронь.
+      <a href="https://www.motomov.ru/">motomov.ru</a>
+      · данные в <a href="/data/thailand/tours.json">data/thailand/</a>.
+    </footer>
+  </body>
+</html>

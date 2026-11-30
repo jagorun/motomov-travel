@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HotelCard from "./HotelCard";
+import Credit from "./Credit.astro";
+import Source from "./Source.astro";
+import Sources from "./Sources.astro";
+import TravelMap from "./TravelMap";
+import { BOOK, HOTELS, HOTELS_DATA, HPH, PLACES, TR, WX } from "../lib/data";
+import { findHotelSeries, PLACE_INTRO, PLACE_PIERS, PHOTOS, sortHotels } from "../lib/format";
+
+interface Props { place: "pattaya" | "ko_larn" | "ko_samet" | "ko_chang"; }
+const { place } = Astro.props;
+const intro = PLACE_INTRO[place];
+const slug = place.replace("_", "-");
+const titles: Record<string, { title: string; desc: string }> = {
+  pattaya: { title: "Паттайя · travel.motomov.ru", desc: "Паттайя и Джомтьен как база поездки: отели, пирс Bali Hai, день на Ко Лан." },
+  ko_larn: { title: "Ко Лан · travel.motomov.ru", desc: "Ко Лан напротив Паттайи: паромы с пирса Bali Hai, пляжи, отели и карта." },
+  ko_samet: { title: "Ко Самет · travel.motomov.ru", desc: "Ко Самет: пирс Ban Phe и Nuan Thip, приход в Na Dan, отели и карта." },
+  ko_chang: { title: "Ко Чанг · travel.motomov.ru", desc: "Ко Чанг: пирсы Ao Thammachat, Ao Sapparot и Centrepoint, отели и карта." },
+};
+const meta = titles[place];
+const list = HOTELS.filter((h) => h.destination === place);
+const ranked = sortHotels(list.filter((h) => h.rating && h.rating.score != null), "rating");
+const show = ranked.length ? ranked : list;
+const noCoord = list.filter((h) => !(h.coordinates && h.coordinates.lat != null));
+const pierIds = PLACE_PIERS[place] || [];
+const placePts = (PLACES.places || []).filter((p: any) => pierIds.includes(p.id));
+const photo = place === "ko_samet" ? PHOTOS.samet : place === "ko_chang" ? null : place === "pattaya" ? PHOTOS.jomtien : PHOTOS.tawaen;
+
+const routes = (TR.routes || []).filter((r: any) => {
+  const blob = (r.from + r.to).toLowerCase();
+  const map: Record<string, string> = { pattaya: "pattaya|паттай", ko_larn: "larn|лан", ko_samet: "samet|самет", ko_chang: "chang|чанг" };
+  return new RegExp(map[place] || place, "i").test(blob);
+});
+const wx = (WX.open_meteo_february_2026 || []).find((p: any) => {
+  const n = (p.place || "").toLowerCase();
+  return (place === "pattaya" && n.includes("pattaya")) ||
+    (place === "ko_samet" && (n.includes("samet") || n.includes("самет"))) ||
+    (place === "ko_chang" && n.includes("chang")) ||
+    (place === "ko_larn" && (n.includes("larn") || n.includes("лан")));
+});
+const sea = (WX.sea_temperature_10y || {})[place];
+---
+<BaseLayout title={meta.title} description={meta.desc} canonical={`https://travel.motomov.ru/${slug}`} page={place.replace("_", "-")}>
+  <section class="relative overflow-hidden rounded-[1.6rem] shadow-[var(--shadow-glass)]">
+    {photo ? (
+      <>
+        <img src={photo.src} alt={photo.alt} class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-tr from-[#1a2a1c]/85 via-[#1a2a1c]/50 to-transparent"></div>
+        <div class="relative z-10 px-5 py-10 text-sand-50 sm:px-8">
+          <span class="chip !bg-white/15 !text-sand-50">место поездки</span>
+          <h1 class="mt-3 text-4xl font-extrabold text-sand-50">{intro.h1}</h1>
+          <p class="mt-2 max-w-2xl text-sand-50/85">{intro.bio}</p>
+          <Credit photo={photo} />
+        </div>
+      </>
+    ) : (
+      <div class="card">
+        <span class="chip">место поездки</span>
+        <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">{intro.h1}</h1>
+        <p class="mt-2 text-muted">{intro.bio}</p>
+        <p class="mt-2 text-xs text-muted">Свободную фотографию Ко Чанга с проверяемой лицензией в этой сборке не подключали — без фото.</p>
+      </div>
+    )}
+  </section>
+
+  <section class="card mt-6">
+    <h2 class="text-xl font-bold">Как добраться</h2>
+    <p class="mt-2">{intro.how}</p>
+    <p class="mt-2 text-sm text-muted"><a href="/transfers">Все переезды одним списком</a> · <a href="/map">Общая карта</a></p>
+    {routes.map((r: any) => (
+      <div class="mt-4">
+        <h3 class="font-semibold">{r.from} → {r.to}</h3>
+        {(r.options || []).slice(0, 3).map((o: any) => {
+          const price = o.price_thb_adult != null ? `${o.price_thb_adult} ฿` : (o.price_note || (o.price_thb_car_min != null ? `${o.price_thb_car_min}–${o.price_thb_car_max} ฿ за машину` : ""));
+          return (
+            <div class="mt-1 text-sm">
+              <p><b>{o.mode}</b> — {o.duration || ""}. {price} {o.buy ? "Купить: " + o.buy : ""}</p>
+              <Sources obj={o} />
+            </div>
+          );
+        })}
+      </div>
+    ))}
+  </section>
+
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Карта местности</h2>
+    <p class="mb-3 text-sm text-muted">Пирсы и отели, у которых есть координаты OSM. Слой «что рядом» через Overpass в этой съёмке не получен.</p>
+    <TravelMap client:only="react" places={placePts} allPlaces={PLACES.places || []} hotels={list} height={300} showFilters={false} cluster={false} initialFilter={place} />
+    {noCoord.length > 0 && (
+      <p class="mt-2 text-xs text-muted">Без маркера (координат в OSM не нашли): {noCoord.map((h: any) => h.name).join(", ")}.</p>
+    )}
+    <p class="source">Координаты: {PLACES.note || "OpenStreetMap Nominatim"}, проверка {PLACES.checked_at || "30.11.2026"}.</p>
+  </section>
+
+  <section class="mt-8">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="section-title">Отели здесь</h2>
+      <a class="btn-ghost" href="/hotels">Все отели</a>
+    </div>
+    <p class="mb-3 text-sm text-muted">Сначала отель — отзывы и расположение. Пакеты BG и подробности на странице отеля. Перед оплатой сверьте площадку, которая принимает вашу карту.</p>
+    <div class="mb-4 flex flex-wrap gap-2">
+      {(BOOK.sites || []).map((s: any) => <a class="btn-ghost" href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>)}
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {show.length ? show.map((h: any) => <HotelCard h={h} series={findHotelSeries(HPH, h.id)} />) : <p class="muted">Отдельный список отелей для этого места в съёмке не собрался.</p>}
+    </div>
+    <p class="source mt-3">{HOTELS_DATA.source_used} проверка 30.11.2026</p>
+    <p class="text-sm text-muted">{BOOK.deposit_note}</p>
+  </section>
+
+  <section class="card prose-sm mt-6">
+    <h2 class="text-xl font-bold">Пляжи и погода</h2>
+    <p>{intro.beaches}</p>
+    {sea && typeof sea === "object" ? (
+      <>
+        <p>Море в феврале, 10-летняя витрина: {sea.avg_c} °C.</p>
+        <Source href={sea.source} />
+      </>
+    ) : typeof sea === "string" ? <p>{sea}</p> : null}
+    {wx && (
+      <>
+        <p>Архив Open-Meteo, февраль 2026 (не прогноз на 2027): средняя {wx.mean_c} °C, осадки {wx.precip_sum_mm} мм.</p>
+        <Source href={wx.source} />
+      </>
+    )}
+    <p class="text-sm text-muted"><a href="/route">Вернуться к сценариям маршрута</a></p>
+  </section>
+</BaseLayout>

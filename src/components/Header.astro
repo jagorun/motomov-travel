@@ -1,0 +1,79 @@
+---
+interface Props { page: string; }
+const { page } = Astro.props;
+const pills = [
+  { href: "/", key: "home", label: "Главная" },
+  { href: "/tour", key: "tour", label: "Тур" },
+  { href: "/hotels", key: "hotels", label: "Отели" },
+  { href: "/map", key: "map", label: "Карта" },
+  { href: "/stats", key: "stats", label: "Статистика" },
+];
+const islands = [
+  ["/route", "Маршрут", "route"],
+  ["/pattaya", "Паттайя", "pattaya"],
+  ["/ko-larn", "Ко Лан", "ko-larn"],
+  ["/ko-samet", "Ко Самет", "ko-samet"],
+  ["/ko-chang", "Ко Чанг", "ko-chang"],
+];
+const logistics = [
+  ["/transfers", "Трансферы", "transfers"],
+  ["/budget", "Бюджет", "budget"],
+  ["/conditions", "Условия", "conditions"],
+];
+const islandActive = islands.some(([, , k]) => k === page);
+const logActive = logistics.some(([, , k]) => k === page);
+const isHotels = page === "hotels" || page === "hotel";
+---
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[80] focus:rounded-full focus:bg-leaf-600 focus:px-4 focus:py-2 focus:text-sand-50">К содержанию</a>
+<header class="sticky top-0 z-50 border-b border-leaf-600/15 bg-sand-100/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 sm:grid sm:grid-cols-[auto_1fr_auto] px-4 py-2.5 sm:px-6">
+    <a href="/" class="inline-flex items-center gap-2 no-underline text-ink" aria-label="На главную">
+      <img src="https://www.motomov.ru/logo.jpg" width="32" height="32" alt="" class="h-8 w-8 rounded-full object-cover ring-1 ring-leaf-600/20" />
+      <span class="font-bold">Moto<span class="text-muted">·</span><span class="text-leaf-600">travel</span></span>
+    </a>
+    <nav class="order-last flex w-full gap-0.5 overflow-x-auto sm:order-none sm:w-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Разделы сайта">
+      {pills.map((p) => {
+        const active = p.key === page || (p.key === "hotels" && isHotels);
+        return (
+          <a
+            href={p.href}
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "whitespace-nowrap rounded-full px-3 py-1.5 text-sm no-underline transition sm:px-3.5",
+              active ? "bg-leaf-600 font-semibold text-sand-50" : "text-ink-soft hover:bg-leaf-50",
+            ]}
+          >{p.label}</a>
+        );
+      })}
+    </nav>
+    <div class="flex items-center gap-1.5">
+      <details class:list={["nav-more relative", islandActive && "has-active"]}>
+        <summary class:list={["cursor-pointer rounded-full border border-leaf-600/20 px-3 py-1.5 text-sm text-ink-soft select-none", islandActive && "border-leaf-600 font-semibold text-leaf-700"]}>
+          Острова <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="absolute right-0 z-50 mt-2 min-w-44 rounded-2xl border border-leaf-600/20 bg-sand-50 p-1.5 shadow-xl">
+          {islands.map(([href, label, key]) => (
+            <a href={href} class:list={["block rounded-xl px-3 py-2 text-sm no-underline text-ink hover:bg-leaf-50", page === key && "bg-leaf-600 font-semibold text-sand-50 hover:bg-leaf-600"]} aria-current={page === key ? "page" : undefined}>{label}</a>
+          ))}
+        </div>
+      </details>
+      <details class:list={["nav-more relative", logActive && "has-active"]}>
+        <summary class:list={["cursor-pointer rounded-full border border-leaf-600/20 px-3 py-1.5 text-sm text-ink-soft select-none", logActive && "border-leaf-600 font-semibold text-leaf-700"]}>
+          Логистика <span aria-hidden="true">▾</span>
+        </summary>
+        <div class="absolute right-0 z-50 mt-2 min-w-44 rounded-2xl border border-leaf-600/20 bg-sand-50 p-1.5 shadow-xl">
+          {logistics.map(([href, label, key]) => (
+            <a href={href} class:list={["block rounded-xl px-3 py-2 text-sm no-underline text-ink hover:bg-leaf-50", page === key && "bg-leaf-600 font-semibold text-sand-50 hover:bg-leaf-600"]} aria-current={page === key ? "page" : undefined}>{label}</a>
+          ))}
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll("details.nav-more[open]").forEach((d) => {
+      if (!d.contains(e.target as Node)) d.removeAttribute("open");
+    });
+  });
+</script>

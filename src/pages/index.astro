@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FadeIn from "../components/FadeIn";
+import Sparkline from "../components/Sparkline";
+import HotelCard from "../components/HotelCard";
+import Credit from "../components/Credit.astro";
+import Source from "../components/Source.astro";
+import { CMP, SC, T, HOTELS, PH, HPH } from "../lib/data";
+import { bagPackages, findHotelSeries, findTourSeries, money, PHOTOS, sortHotels } from "../lib/format";
+
+const top = (CMP.top3_15_or_16_nights_in_window || [])[0] || {};
+const exact = CMP.if_depart_exactly_06_02_15_nights || {};
+const rec = (SC.items || []).find((x: any) => x.id === SC.recommended_id) || (SC.items || [])[0];
+const packs = bagPackages(T.packages);
+const pack =
+  packs.find((p: any) => p.departure_date === "05.02.2027" && p.nights === 15 && p.id_price === "121129438237") ||
+  packs.find((p: any) => p.departure_date === top.departure_date && p.nights === top.nights);
+const series = findTourSeries(PH, pack);
+const ranked = sortHotels(
+  HOTELS.filter((h) => h.rating && h.rating.score != null),
+  "rating",
+).slice(0, 4);
+const photo = PHOTOS.tawaen;
+const sections = [
+  { href: "/tour", icon: "✈", kicker: "Тур", title: "Что купить в BG", text: `Лучший в окне: ${money(top.total_rub_for_two)} за двоих, вылет ${top.departure_date || "05.02"}, ${top.nights} ночей.` },
+  { href: "/hotels", icon: "⌂", kicker: "Отели", title: "Сначала отель, потом тур", text: "Название, место, отзывы, расстояние до пляжа и пирса. В карточке — подробности и пакеты BG." },
+  { href: "/map", icon: "◉", kicker: "Карта", title: "Отели и паромы", text: "Паттайя, Ко Лан, Ко Самет, Ко Чанг: пирсы, аэропорт BKK, Экамай. Ссылки в Google и Яндекс." },
+  { href: "/route", icon: "→", kicker: "Маршрут", title: rec?.title || "Паттайя как база", text: rec?.why || "Ко Лан — день из Паттайи." },
+  { href: "/transfers", icon: "⛴", kicker: "Логистика", title: "Трансферы и паромы", text: "Как доехать до пирсов Ban Phe и Ко Чанга, сколько стоит билет по источникам." },
+  { href: "/budget", icon: "₽", kicker: "Деньги", title: "Бюджет и условия", text: "Только посчитанные статьи. Еда не выдумана. Перед оплатой — условия BG и TDAC." },
+];
+---
+<BaseLayout
+  title="Таиланд, 6–22 февраля 2027 · travel.motomov.ru"
+  description="Краткий план поездки в Таиланд: лучший тур Библио-Глобус, отели, карта пирсов Ко Лан и Ко Самет."
+  canonical="https://travel.motomov.ru/"
+  page="home"
+  wide
+>
+  <section class="relative overflow-hidden rounded-[1.6rem] shadow-[var(--shadow-glass)]">
+    <img src={photo.src} alt={photo.alt} class="absolute inset-0 h-full w-full object-cover" width="1600" height="900" />
+    <div class="absolute inset-0 bg-gradient-to-tr from-[#1a2a1c]/88 via-[#1a2a1c]/55 to-leaf-600/25"></div>
+    <div class="relative z-10 px-5 py-10 text-sand-50 sm:px-10 sm:py-16">
+      <span class="inline-block rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wider backdrop-blur">Москва · Библио-Глобус · 2 взрослых · 06.02–21/22.02.2027</span>
+      <h1 class="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.1] text-sand-50 sm:text-5xl">Таиланд, 6–22 февраля</h1>
+      <p class="mt-2 text-lg font-medium text-leaf-100">Дешёвый удобный тур BG, затем острова</p>
+      <p class="kicker mt-8 text-leaf-100">Лучший тур в окне 21/22 февраля</p>
+      <p class="price mt-1 text-5xl font-extrabold tracking-tight text-sand-50 sm:text-6xl">{money(top.total_rub_for_two)}</p>
+      <p class="mt-2 max-w-xl text-base text-sand-50/90">{top.title}</p>
+      <p class="mt-1 max-w-xl text-sm text-sand-50/75">{top.includes}{top.quota != null ? ` · квота ${top.quota}` : ""}</p>
+      {series && (
+        <div class="mt-2 max-w-md rounded-xl bg-black/20 p-2 backdrop-blur-sm [&_.delta-none]:text-sand-50/80 [&_span]:text-sand-50/85">
+          <Sparkline points={series.points} valueKey="price_for_two_rub" />
+        </div>
+      )}
+      <p class="mt-3 text-xs text-sand-50/70">
+        Источник цены: <a class="text-sand-50 underline decoration-white/40" href={top.source} target="_blank" rel="noopener noreferrer">bgoperator.ru</a>
+        · проверка {top.checked_at || "30.11.2026"} (Europe/Moscow)
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a class="btn" href="/tour">Смотреть тур</a>
+        <a class="btn-ghost !bg-white/15 !text-sand-50 !ring-white/30 hover:!bg-white/25" href="/hotels">Отели</a>
+        <a class="btn-ghost !bg-white/15 !text-sand-50 !ring-white/30 hover:!bg-white/25" href="/map">Карта</a>
+      </div>
+      <details class="mt-6 max-w-xl rounded-2xl border border-white/15 bg-black/20 px-4 text-sand-50 backdrop-blur">
+        <summary class="py-3 font-semibold">Если вылет именно 06.02 — подробнее</summary>
+        <div class="pb-3 text-sm text-sand-50/90">
+          <p>Пакет на 06.02 и 15 ночей (обратно 22.02): <b>{money(exact.total_rub_for_two)}</b>. {exact.includes}{exact.quota != null ? `, квота ${exact.quota}` : ""}. {exact.note}</p>
+          <Source href={exact.source} extra={`проверка ${exact.checked_at || "30.11.2026"}`} />
+        </div>
+      </details>
+      <Credit photo={photo} />
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="section-title mb-4">Разделы</h2>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {sections.map((s, i) => (
+        <FadeIn client:visible delay={i * 0.05}>
+          <a href={s.href} class="card-link h-full">
+            <span class="mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-leaf-100 text-lg text-leaf-700" aria-hidden="true">{s.icon}</span>
+            <p class="kicker">{s.kicker}</p>
+            <h3 class="mt-1 text-lg font-bold">{s.title}</h3>
+            <p class="mt-1 text-sm text-muted">{s.text}</p>
+          </a>
+        </FadeIn>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <div class="mb-4 flex items-center justify-between gap-3">
+      <h2 class="section-title">Отели с оценкой гостей</h2>
+      <a class="btn-ghost" href="/hotels">Все отели</a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {ranked.map((h) => (
+        <HotelCard h={h} series={findHotelSeries(HPH, h.id)} />
+      ))}
+    </div>
+  </section>
+
+  <details class="fold mt-10">
+    <summary>Чек-лист — коротко / подробнее</summary>
+    <div>
+      <ul class="space-y-3 text-sm">
+        <li><span class="kicker block">Сейчас</span>Сравнить пакеты BG на вылет 5–7 февраля с прилётом 21 или 22 февраля. Не оплачивать тариф «Лучшая цена», пока не ясно, что он без изменений и возврата.</li>
+        <li><span class="kicker block">Отели</span>Смотреть карточки на <a href="/hotels">странице отелей</a>: сначала отель, потом тур. Отдельные острова бронировать с площадок, которые работают из России.</li>
+        <li><span class="kicker block">Карта</span>Пирсы на Ко Лан, отправка на Ко Самет и Ко Чанг — на <a href="/map">карте</a>. В попапе ссылки в Google Maps и Яндекс Карты.</li>
+        <li><span class="kicker block">Если уезжаете из отеля тура</span>Письменно согласовать обратный рейс и трансфер в аэропорт.</li>
+        <li><span class="kicker block">За 3 дня до прилёта</span>Подать TDAC на tdac.immigration.go.th.</li>
+      </ul>
+      <p class="mt-3 text-sm text-muted"><a href="/conditions">Условия и въезд</a> · <a href="/budget">бюджет</a> · <a href="/stats">статистика цен</a></p>
+    </div>
+  </details>
+</BaseLayout>
