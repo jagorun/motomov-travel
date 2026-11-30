@@ -4,87 +4,74 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Таиланд, 6–22 февраля 2027 · travel.motomov.ru</title>
-  <meta name="description" content="Поездка в Таиланд 6–21/22 февраля 2027, 2 взрослых, Москва. Туры Библио-Глобус, статистика цен, транспорт, отели, погода. Цифры с источником, проверка 30.11.2026.">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Краткий план поездки в Таиланд: тур Библио-Глобус, Ко Лан и Ко Самет, что сделать и когда.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="https://www.motomov.ru/favicon.png" type="image/png">
+  <link rel="canonical" href="https://travel.motomov.ru/">
+  <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <div class="bg-grid"></div>
+<body data-page="home">
+  <div class="bg-grid" aria-hidden="true"></div>
   <div class="wrap">
     <header class="site-header">
-      <a class="brand" href="/">
-        <span class="brand-mark">T</span>
-        <span>
-          <span class="brand-name">travel.motomov.ru</span>
-          <span class="brand-sub">Таиланд, февраль 2027</span>
-        </span>
+      <a class="brand" href="/" aria-label="На главную">
+        <img class="brand-logo" src="https://www.motomov.ru/logo.jpg" width="32" height="32" alt="">
+        <span class="brand-name">Moto<span class="brand-dot">·</span><span class="brand-py">travel</span></span>
       </a>
+      <nav class="nav" aria-label="Разделы сайта">
+        <a class="active" aria-current="page" href="/">Главная</a><a href="/tour">Тур</a><a href="/route">Маршрут</a><a href="/transfers">Трансферы</a><a href="/budget">Бюджет</a>
+      </nav>
+      <details class="nav-more">
+        <summary aria-label="Ещё разделы">Ещё <span aria-hidden="true">▾</span></summary>
+        <div class="nav-more-list">
+          <a href="/pattaya">Паттайя</a><a href="/ko-larn">Ко Лан</a><a href="/ko-samet">Ко Самет</a><a href="/ko-chang">Ко Чанг</a><a href="/conditions">Условия</a><a href="/stats">Статистика цен</a>
+        </div>
+      </details>
     </header>
 
     <section class="hero">
-      <div class="badge">Библио-Глобус · Москва · Аэрофлот</div>
+      <div class="badge">Москва · Библио-Глобус · 2 взрослых</div>
       <h1>Таиланд, 6–22 февраля 2027</h1>
-      <p class="role">Вылет 6 февраля · прилёт в Москву 21 или 22 февраля · 2 взрослых</p>
-      <p class="bio" id="hero-lead">Сводка по турам, статистика цен, транспорт, отели и погода. Каждая цифра — с источником и датой проверки 30 ноября 2026 (Europe/Moscow). Это не оферта и не бронь.</p>
-      <nav class="page-nav" aria-label="Разделы">
-        <a href="#summary">Сводка</a>
-        <a href="#tours">Туры BG</a>
-        <a href="#stats">Статистика цен</a>
-        <a href="#transport">Транспорт</a>
-        <a href="#hotels">Отели</a>
-        <a href="#weather">Погода</a>
-        <a href="#compare">Сравнение</a>
-        <a href="#top3">Топ-3</a>
-        <a href="#gaps">Что не удалось</a>
-      </nav>
+      <p class="role">Купить удобный недорогой тур в BG, затем острова</p>
+      <p class="bio">Смысл простой: пакет оператора даёт перелёт на нужные даты, страховку и трансферы. Ко Лан — день из Паттайи. Ко Самет и, если захотите, Ко Чанг — либо официальным комбо, либо своими отелями после письменного согласования с агентом.</p>
     </section>
 
-    <section class="card section" id="summary">
-      <h2>Сводка</h2>
-      <div id="summary-body"><p class="muted">Загрузка данных…</p></div>
+    <section>
+      <div class="section-head"><h2>Сейчас лучшая цена</h2></div>
+      <div id="home-price" class="grid two"><p class="muted">Загрузка…</p></div>
     </section>
 
-    <section class="card section" id="tours">
-      <h2>Туры Biblio-Globus</h2>
-      <div id="tours-body"><p class="muted">Загрузка…</p></div>
+    <section>
+      <div class="section-head"><h2>План на пальцах</h2></div>
+      <div class="grid two" id="home-plan">
+        <a class="put-road current" href="/route">
+          <span class="put-road-label">рекомендуем</span>
+          <strong>Паттайя как база + день на Ко Лан</strong>
+          <span>Тур на 15 ночей, вылет 6 февраля, обратно 22-го. Остров рядом — паром с пирса Bali Hai, ночевать не обязательно.</span>
+        </a>
+        <a class="put-road" href="/route">
+          <span class="put-road-label">если нужны ночи на островах</span>
+          <strong>Официальное комбо или свои отели</strong>
+          <span>Комбо BG с Саметом или Чангом чище. Уехать из отеля тура можно только после письменного подтверждения по обратному рейсу и трансферу.</span>
+        </a>
+      </div>
     </section>
 
-    <section class="card section" id="stats">
-      <h2>Статистика цен</h2>
-      <div id="stats-body"><p class="muted">Загрузка…</p></div>
+    <section class="card">
+      <h2>Чек-лист</h2>
+      <ul class="check-list">
+        <li><span class="when">Сейчас</span><span>Сравнить пакеты BG и забронировать тур на даты вылета 5–7 февраля с прилётом 21 или 22 февраля. Не оплачивать тариф «Лучшая цена», пока не прочитаете, что он без изменений и возврата.</span></li>
+        <li><span class="when">После брони тура</span><span>Если планируете ночи вне отеля тура — сразу письменно спросить агента про обратные билеты и трансфер в аэропорт.</span></li>
+        <li><span class="when">Острова</span><span>Отели на Самете и Чанге бронировать на Островке, в Яндекс Путешествиях, Trip.com или на Booking/Agoda зарубежной картой. Сверить цену на двух сайтах.</span></li>
+        <li><span class="when">За 2 недели</span><span>Полностью оплатить тур (по публичным правилам BG). Проверить квоту и подтверждение.</span></li>
+        <li><span class="when">За 3 дня до прилёта</span><span>Подать TDAC на tdac.immigration.go.th (обязательно, в том числе при безвизе).</span></li>
+        <li><span class="when">В дорогу</span><span>Наличные THB на паромы и сбор парка на Самете (200 ฿), зарубежная карта на депозиты отелей, загранпаспорт.</span></li>
+      </ul>
+      <p class="meta">Подробности: <a href="/conditions">условия тура</a>, <a href="/conditions#vyezd">въезд и TDAC</a>, <a href="/budget">бюджет</a>.</p>
     </section>
 
-    <section class="card section" id="transport">
-      <h2>Транспорт из Бангкока</h2>
-      <div id="transport-body"><p class="muted">Загрузка…</p></div>
-    </section>
-
-    <section class="card section" id="hotels">
-      <h2>Отели вне пакетов BG</h2>
-      <div id="hotels-body"><p class="muted">Загрузка…</p></div>
-    </section>
-
-    <section class="card section" id="weather">
-      <h2>Погода в феврале</h2>
-      <div id="weather-body"><p class="muted">Загрузка…</p></div>
-    </section>
-
-    <section class="card section" id="compare">
-      <h2>Сравнение вариантов</h2>
-      <div id="compare-body"><p class="muted">Загрузка…</p></div>
-    </section>
-
-    <section class="section" id="top3">
-      <h2 style="font-size:1.05rem;color:var(--accent);margin-bottom:.4rem">Топ-3: 15 или 16 ночей, прилёт 21 или 22 февраля</h2>
-      <div id="top3-body"><p class="muted">Загрузка…</p></div>
-    </section>
-
-    <section class="card section" id="gaps">
-      <h2>Что не удалось получить</h2>
-      <div id="gaps-body"><p class="muted">Загрузка…</p></div>
-    </section>
-
-    <footer class="site">Цены — с площадок на момент съёмки 30.11.2026 (Europe/Moscow), не оферта. Данные: <a href="/data/thailand/tours.json">data/thailand/</a>. Проверка цен: <code>python3 scripts/check_prices.py</code>.</footer>
+    <footer class="site">Цены с площадок на 30.11.2026 (Europe/Moscow), не оферта и не бронь. <a href="https://www.motomov.ru/">motomov.ru</a> · данные в <a href="/data/thailand/tours.json">data/thailand/</a>.</footer>
   </div>
-  <script src="app.js"></script>
+  <script src="/js/app.js" defer></script>
 </body>
 </html>
