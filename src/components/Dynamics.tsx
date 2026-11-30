@@ -130,7 +130,7 @@ export default function Dynamics({
   return (
     <div>
       {caption && <p className="chart-caption mt-1 text-sm text-muted">{caption}</p>}
-      <p className="mt-1 text-xs text-muted">Нажмите карточку — откроется график этой серии. Подсказка как в старой «Динамике»: сравнение с предыдущей точкой съёмки, а не «со вчера», если проверок меньше двух.</p>
+      <p className="mt-1 text-xs text-muted">Изменение — к предыдущей проверке.</p>
 
       <div className="delta-grid mt-4">
         {rows.map((r) => (

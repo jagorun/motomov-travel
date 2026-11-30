@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip } from "react-leaflet";
+import { CircleMarker, MapContainer, Marker, Popup, TileLayer, Tooltip } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -67,6 +67,34 @@ function isNearby(p: Place) {
   return p.kind === "beach" || p.kind === "convenience";
 }
 
+const SVG: Record<string, string> = {
+  sight: '<path d="M12 2l2.9 6.9L22 9.3l-5.5 4.8L18.2 21 12 17.3 5.8 21l1.7-6.9L2 9.3l7.1-.4z"/>',
+  beach: '<path d="M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M12 4v12"/><path d="M4 10a8 8 0 0 1 16 0z"/>',
+  hotel: '<path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/>',
+};
+const SIGHT_COLOR: Record<string, string> = { sight: "#b5452f", beach: "#d49a1f", hotel: "#2c6b3c" };
+function pinIcon(kind: string, label?: string) {
+  const c = SIGHT_COLOR[kind] || "#2c6b3c";
+  const svg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${SVG[kind] || ""}</svg>`;
+  const lab = label ? `<b class="pin-label">${label}</b>` : "";
+  return L.divIcon({
+    html: `<span class="pin" style="background:${c}">${svg}</span>${lab}`,
+    className: "pin-wrap",
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
+  });
+}
+function Stars({ r, n, src }: { r?: number; n?: number; src?: string }) {
+  if (r == null) return <p style={{ margin: "4px 0", fontSize: 12 }}>Рейтинг: нет данных</p>;
+  return (
+    <p style={{ margin: "4px 0" }}>
+      <b style={{ background: "#1f6b3c", color: "#fff", borderRadius: 6, padding: "1px 6px" }}>★ {r.toFixed(1)}</b>{" "}
+      <span style={{ fontSize: 12 }}>{n?.toLocaleString("ru-RU")} отзывов · {src || "Google Maps"}</span>
+    </p>
+  );
+}
+
 const clusterIcon = (cluster: any) =>
   L.divIcon({
     html: `<div><span>${cluster.getChildCount()}</span></div>`,
@@ -82,7 +110,11 @@ export default function TravelMap({
   showFilters = true,
   cluster = true,
   initialFilter = "all",
+  sights = [],
+  bgHotels = [],
 }: {
+  sights?: any[];
+  bgHotels?: any[];
   places: Place[];
   allPlaces?: Place[];
   hotels: Hotel[];
@@ -95,7 +127,19 @@ export default function TravelMap({
   const [showPiers, setShowPiers] = useState(true);
   const [showHotels, setShowHotels] = useState(true);
   const [showNearby, setShowNearby] = useState(true);
+  const [showSights, setShowSights] = useState(true);
+  const [showBeaches, setShowBeaches] = useState(true);
   const pool = allPlaces || places;
+  const inF = (g: string) => filter === "all" || GROUP_TO_DEST[g] === filter || g === filter;
+  const visSights = useMemo(() => (sights || []).filter((p) => typeof p.lat === "number" && inF(p.group)), [sights, filter]);
+  const curatedIds = useMemo(() => new Set((hotels || []).map((h) => h.id)), [hotels]);
+  const visBg = useMemo(
+    () =>
+      (bgHotels || []).filter(
+        (h) => typeof h.lat === "number" && !curatedIds.has(h.id) && inF(h.district === "samet" ? "ko_samet" : "pattaya"),
+      ),
+    [bgHotels, filter, curatedIds],
+  );
 
   const visPlaces = useMemo(
     () =>
@@ -113,6 +157,7 @@ export default function TravelMap({
         (p) =>
           typeof p.lat === "number" &&
           isNearby(p) &&
+          !(sights || []).some((x) => x.id === p.id) &&
           (filter === "all" || GROUP_TO_DEST[p.group] === filter || p.group === filter),
       ),
     [places, filter],
@@ -129,10 +174,31 @@ export default function TravelMap({
     const pts: [number, number][] = [];
     visPlaces.forEach((p) => pts.push([p.lat, p.lon]));
     if (showNearby) visNearby.forEach((p) => pts.push([p.lat, p.lon]));
+    visSights.forEach((p) => pts.push([p.lat, p.lon]));
     visHotels.forEach((h) => pts.push([h.coordinates.lat, h.coordinates.lon]));
+    if (showHotels) visBg.forEach((h) => pts.push([h.lat, h.lon]));
     if (!pts.length) return null;
     return L.latLngBounds(pts).pad(0.15);
-  }, [visPlaces, visNearby, visHotels, showNearby]);
+  }, [visPlaces, visNearby, visHotels, showNearby, visSights, visBg, showHotels]);
+
+  const bgMarkers = showHotels
+    ? visBg.map((h) => (
+        <Marker key={"bg-" + h.id} position={[h.lat, h.lon]} icon={pinIcon("hotel", h.rating ? "★" + h.rating.toFixed(1) : undefined)}>
+          <Tooltip direction="top" offset={[0, -14]}>{h.name}</Tooltip>
+          <Popup maxWidth={290}>
+            <strong style={{ fontSize: 15 }}>{h.name} {h.stars ? h.stars + "★" : ""}</strong>
+            <p style={{ margin: "4px 0" }}>Отель из тура BG{h.rank ? ` · №${h.rank} в рейтинге района` : ""}</p>
+            <Stars r={h.rating} n={h.reviews} src={h.rating_source} />
+            <p style={{ margin: "4px 0" }}>
+              Тур BG за двоих: <b>{h.price_for_two_rub.toLocaleString("ru-RU")} ₽</b> ({h.departure}, {h.nights} н.)
+            </p>
+            <p style={{ margin: "4px 0" }}><a href="/rating">Весь рейтинг →</a></p>
+            <p style={{ margin: "4px 0", fontSize: 11, color: "#5c645c" }}>Координаты: {h.coord_source}, проверка 2026-11-30</p>
+            <MapButtons lat={h.lat} lon={h.lon} />
+          </Popup>
+        </Marker>
+      ))
+    : [];
 
   const hotelMarkers = showHotels
     ? visHotels.map((h) => {
@@ -192,16 +258,24 @@ export default function TravelMap({
               {l}
             </button>
           ))}
-          <label className="ml-1 inline-flex items-center gap-1.5 text-sm text-muted">
-            <input type="checkbox" checked={showPiers} onChange={(e) => setShowPiers(e.target.checked)} /> пирсы и транспорт
-          </label>
-          <label className="inline-flex items-center gap-1.5 text-sm text-muted">
-            <input type="checkbox" checked={showHotels} onChange={(e) => setShowHotels(e.target.checked)} /> отели
-          </label>
+          <span className="ml-1 flex flex-wrap gap-1.5" aria-label="Слои">
+            {([
+              ["Отели", showHotels, setShowHotels, "#2c6b3c"],
+              ["Пляжи", showBeaches, setShowBeaches, "#d49a1f"],
+              ["Места", showSights, setShowSights, "#b5452f"],
+              ["Пирсы и транспорт", showPiers, setShowPiers, "#1f4e79"],
+            ] as [string, boolean, (v: boolean) => void, string][]).map(([l, v, set, c]) => (
+              <button key={l} type="button" aria-pressed={v} onClick={() => set(!v)} className={"layer-chip" + (v ? " on" : "")}>
+                <i style={{ background: c }} />
+                {l}
+              </button>
+            ))}
+          </span>
           {visNearby.length > 0 && (
-            <label className="inline-flex items-center gap-1.5 text-sm text-muted">
-              <input type="checkbox" checked={showNearby} onChange={(e) => setShowNearby(e.target.checked)} /> пляжи и 7-Eleven
-            </label>
+            <button type="button" aria-pressed={showNearby} onClick={() => setShowNearby(!showNearby)} className={"layer-chip" + (showNearby ? " on" : "")}>
+              <i style={{ background: "#2f6f6f" }} />
+              7-Eleven
+            </button>
           )}
         </div>
       )}
@@ -259,12 +333,33 @@ export default function TravelMap({
                   </Popup>
                 </CircleMarker>
               ))}
+            {visSights
+              .filter((p) => (p.kind === "beach" ? showBeaches : showSights))
+              .map((p) => (
+                <Marker key={"s-" + p.id} position={[p.lat, p.lon]} icon={pinIcon(p.kind, p.rating ? "★" + p.rating.toFixed(1) : undefined)}>
+                  <Tooltip direction="top" offset={[0, -14]}>{p.name_ru}</Tooltip>
+                  <Popup maxWidth={290}>
+                    <strong style={{ fontSize: 15 }}>{p.name_ru}</strong>
+                    <p style={{ margin: "4px 0", fontSize: 12 }}>{p.kind === "beach" ? "Пляж" : "Место, которое советуют"}</p>
+                    <Stars r={p.rating} n={p.reviews} />
+                    <p style={{ margin: "4px 0" }}>
+                      Почему советуют: {p.why}{" "}
+                      <a href={p.why_source} target="_blank" rel="noopener noreferrer">источник</a>
+                    </p>
+                    <p style={{ margin: "4px 0", fontSize: 11, color: "#5c645c" }}>
+                      Координаты: {p.coord_source}, проверка {p.checked_at}
+                    </p>
+                    <MapButtons lat={p.lat} lon={p.lon} />
+                  </Popup>
+                </Marker>
+              ))}
             {cluster ? (
               <MarkerClusterGroup chunkedLoading iconCreateFunction={clusterIcon} showCoverageOnHover={false} maxClusterRadius={36}>
                 {hotelMarkers}
+                {bgMarkers}
               </MarkerClusterGroup>
             ) : (
-              hotelMarkers
+              [...hotelMarkers, ...bgMarkers]
             )}
           </MapContainer>
         ) : (
