@@ -147,3 +147,30 @@
     .hero-slide.is-leaving { visibility: hidden; }
   }
 }
+
+.hotel-item { content-visibility: auto; contain-intrinsic-size: 280px; }
+
+.delta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: .85rem;
+}
+.delta-card {
+  appearance: none;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 252, 246, 0.86);
+  border: 1px solid rgba(44,107,60,.16);
+  border-radius: 1.1rem;
+  padding: .9rem 1rem;
+  box-shadow: var(--shadow-glass);
+  color: inherit;
+  width: 100%;
+}
+.delta-card:hover { transform: translateY(-2px); }
+.delta-card.is-on { outline: 2px solid rgba(44,107,60,.55); }
+.delta-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.delta-top h3 { font-size: .92rem; font-weight: 700; line-height: 1.25; margin: 0; }
+.delta-price { font-size: 1.35rem; font-weight: 800; margin-top: .35rem; font-variant-numeric: tabular-nums; }
+.delta-lines { margin-top: .25rem; font-size: .8rem; }
+.chart-caption { font-weight: 600; }

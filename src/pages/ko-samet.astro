@@ -1,4 +1,14 @@
 ---
 import PlacePage from "../components/PlacePage.astro";
+import HeroCarousel from "../components/HeroCarousel.astro";
+import SametPicks from "../components/SametPicks.astro";
 ---
-<PlacePage place="ko_samet" />
+<PlacePage place="ko_samet">
+  <div slot="after-hero">
+    <div class="mt-8">
+      <h2 class="section-title mb-4">Варианты туров и маршрута</h2>
+      <HeroCarousel />
+    </div>
+    <SametPicks />
+  </div>
+</PlacePage>
