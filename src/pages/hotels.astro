@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HotelExplorer from "../components/HotelExplorer";
+import HotelCard from "../components/HotelCard";
+import { HOTELS, HOTELS_DATA, HPH, T } from "../lib/data";
+import { bagPackages, beachWords, findHotelSeries, fmtRating, hotelHref, matchTourHotel, money, PLACE_RU, sortHotels } from "../lib/format";
+
+const formula = HOTELS_DATA.location_score_formula || {};
+const destOrder = ["pattaya", "ko_larn", "ko_samet", "ko_chang", "bangkok"];
+const packs = bagPackages(T.packages).filter((p: any) => p.in_window_21_22).sort((a: any, b: any) => a.price_for_two_rub - b.price_for_two_rub).slice(0, 8);
+---
+<BaseLayout title="Отели · travel.motomov.ru" description="Отели Паттайи, Ко Лана, Ко Самета и Ко Чанга: оценка гостей, расположение, цена. Отдельная страница каждого отеля — и уже потом туры BG." canonical="https://travel.motomov.ru/hotels" page="hotels" wide>
+  <section class="card">
+    <span class="chip">сначала отель, потом тур</span>
+    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Отели</h1>
+    <p class="mt-2 max-w-2xl text-muted">Крупное имя, место, оценка и число отзывов с площадки, до пляжа и до пирса, цена за ночь или цена тура за двоих. Нажмите карточку — внутри описание, плюсы и минусы, карта и пакеты BG.</p>
+  </section>
+
+  <details class="fold mt-5" open>
+    <summary>Как читать оценки — коротко</summary>
+    <div class="prose-sm">
+      <p>Сначала смотрите оценку гостей и число отзывов с площадки (Booking.com, Agoda и т.д.) — это живые отзывы. «Удобство расположения» ниже — понятными словами: у пляжа, близко, пешком, далеко. Сводный «топ-балл» вроде 8.74 — не оценка площадки, а наша смесь рейтинга гостей (60%) и расстояний (40%), только если есть цифры.</p>
+      {formula.explanation && <p class="text-sm text-muted">{formula.explanation}</p>}
+      <p class="text-sm text-muted">{HOTELS_DATA.source_used}</p>
+    </div>
+  </details>
+
+  {destOrder.map((d) => {
+    const items = sortHotels(HOTELS.filter((h) => h.destination === d && h.rating && h.rating.score != null), "rating").slice(0, 4);
+    if (!items.length) return null;
+    return (
+      <section class="mt-8">
+        <h2 class="section-title mb-3">{PLACE_RU[d]}</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((h: any) => <HotelCard h={h} series={findHotelSeries(HPH, h.id)} />)}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="card mt-8">
+    <h2 class="text-xl font-bold">Туры BG в окне 21/22 февраля</h2>
+    <p class="mb-3 text-sm text-muted">Пакеты с багажом, по цене за двоих. Отель — ссылка на его страницу, не наоборот.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Тур</th><th>Вылет</th><th class="num">Ночей</th><th class="num">За двоих</th><th>Отель</th><th>Отзывы отеля</th><th>Расположение</th><th class="num">Квота</th></tr></thead>
+        <tbody>
+          {packs.map((p: any) => {
+            const ch = p.cheapest || {};
+            const hotel = matchTourHotel(HOTELS, ch.hotel_name);
+            const rate = hotel ? fmtRating(hotel) : "нет данных";
+            const loc = hotel ? beachWords((hotel.distances || {}).beach).short : "нет данных";
+            return (
+              <tr>
+                <td>{p.route || p.name_ru}</td>
+                <td>{p.departure_date}</td>
+                <td class="num">{p.nights}</td>
+                <td class="num">{money(p.price_for_two_rub)}</td>
+                <td>{hotel ? <a href={hotelHref(hotel.id)}>{hotel.name}</a> : (ch.hotel_name || "—")}</td>
+                <td>{rate}</td>
+                <td>{loc}</td>
+                <td class="num">{ch.quota != null ? ch.quota : "—"}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="section-title mb-3">Все отели — фильтры</h2>
+    <HotelExplorer client:load hotels={HOTELS} hist={HPH} />
+  </section>
+</BaseLayout>

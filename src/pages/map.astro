@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TravelMap from "../components/TravelMap";
+import { HOTELS, PLACES } from "../lib/data";
+import { hotelHref } from "../lib/format";
+
+const withCoord = HOTELS.filter((h) => h.coordinates && h.coordinates.lat != null);
+const without = HOTELS.filter((h) => !(h.coordinates && h.coordinates.lat != null));
+const missingKnown = PLACES.missing_coordinates || [];
+---
+<BaseLayout title="Карта отелей и пирсов · travel.motomov.ru" description="Карта Паттайи, Ко Лана, Ко Самета и Ко Чанга: отели, пирсы Bali Hai, Ban Phe, Na Dan, Ao Thammachat, аэропорт BKK и Экамай." canonical="https://travel.motomov.ru/map" page="map" wide>
+  <section class="card">
+    <span class="chip">OpenStreetMap · без ключей</span>
+    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Карта местности</h1>
+    <p class="mt-2 max-w-2xl text-muted">Отели (цвет по месту), пирсы паромов на Ко Лан и к Ко Самету / Ко Чангу, аэропорт Суварнабхуми и автовокзал Экамай. В попапе — ссылки в Google Maps и Яндекс Карты. Маркер ставим, только если координаты нашлись в OSM. Можно фильтровать по острову и смотреть кластеры отелей.</p>
+  </section>
+  <p class="mt-4 text-sm text-muted">{PLACES.note}</p>
+  <p class="text-xs text-muted">{PLACES.overpass || "Слой «что рядом» (7-Eleven, рынки, пляжи) через Overpass не получен — не показываем."}</p>
+
+  <div class="mt-4">
+    <TravelMap client:only="react" places={PLACES.places || []} allPlaces={PLACES.places || []} hotels={withCoord} height={620} showFilters={true} cluster={true} />
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#2c6b3c]"></i>отели Паттайя / Джомтьен</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#3d6b8a]"></i>отели Ко Лан</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#b8860b]"></i>отели Ко Самет</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#8a3d5c]"></i>отели Ко Чанг</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#5c645c]"></i>отели Бангкок</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#1f4e79]"></i>пирсы и терминалы</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#333]"></i>аэропорт BKK</span>
+    <span><i class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-[#6a4c2a]"></i>автовокзал Экамай</span>
+  </div>
+
+  <details class="fold mt-6" open>
+    <summary>Что стоит на карте ({(PLACES.places || []).length} точек + {withCoord.length} отелей)</summary>
+    <div>
+      <ul class="list-disc space-y-1 pl-5 text-sm text-muted">
+        {(PLACES.places || []).map((p: any) => (
+          <li><b class="text-ink">{p.name_ru || p.name}</b> — {p.role}. Источник: OSM Nominatim, проверка {p.checked_at}.</li>
+        ))}
+      </ul>
+    </div>
+  </details>
+  <details class="fold mt-3">
+    <summary>Отели без маркера — нет данных ({without.length})</summary>
+    <div>
+      <ul class="list-disc space-y-1 pl-5 text-sm text-muted">
+        {without.map((h: any) => {
+          const known = missingKnown.find((m: any) => m.id === h.id);
+          return <li><a href={hotelHref(h.id)}>{h.name}</a> — нет данных{known && known.reason ? ` (${known.reason})` : " (координаты OSM не нашли)"}.</li>;
+        })}
+      </ul>
+    </div>
+  </details>
+</BaseLayout>

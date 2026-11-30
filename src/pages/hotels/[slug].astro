@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Source from "../../components/Source.astro";
+import Sources from "../../components/Sources.astro";
+import Sparkline from "../../components/Sparkline";
+import PriceChart from "../../components/PriceChart";
+import TravelMap from "../../components/TravelMap";
+import { HOTELS, HPH, PH, PLACES, T } from "../../lib/data";
+import {
+  bagPackages, beachWords, findHotelSeries, fmtMeters, googleLink, hotelSlug,
+  mealsFromRoom, money, nearestPier, nightRub, PLACE_PIERS, placeTitle, toursForHotel, yandexLink,
+} from "../../lib/format";
+
+export function getStaticPaths() {
+  return HOTELS.map((h: any) => ({ params: { slug: hotelSlug(h.id) } }));
+}
+
+const { slug } = Astro.params;
+const h = HOTELS.find((x: any) => hotelSlug(x.id) === slug);
+if (!h) throw new Error("hotel not found: " + slug);
+
+const r = h.rating || {};
+const rs = h.review_summary || {};
+const beach = beachWords((h.distances || {}).beach);
+const price = nightRub(h);
+const hs = findHotelSeries(HPH, h.id);
+const awaiting = (HPH.awaiting_price || []).find((a: any) => a.id === h.id || a.hotel_id === h.id);
+const c = h.coordinates && h.coordinates.lat != null ? h.coordinates : null;
+const near = c ? nearestPier(c.lat, c.lon, PLACES.places || []) : null;
+const nearHtml = c
+  ? (near ? `${fmtMeters(near.meters)} до ${near.place.name_ru || near.place.name} (по прямой, не маршрут по дороге)` : "нет данных")
+  : "нет данных — координаты отеля в OSM не нашли";
+const packs = toursForHotel(T.packages, h).filter((p: any) => p.baggage !== false)
+  .sort((a: any, b: any) => (a.in_window_21_22 !== b.in_window_21_22 ? (a.in_window_21_22 ? -1 : 1) : a.price_for_two_rub - b.price_for_two_rub));
+const relatedSeries = (PH.series || []).filter((s: any) =>
+  packs.some((p: any) => String(p.id_price) === String(s.id_price) && p.departure_date === s.departure_date && Number(p.nights) === Number(s.nights)),
+);
+const pierIds = PLACE_PIERS[h.destination] || [];
+const placePts = (PLACES.places || []).filter((p: any) => pierIds.includes(p.id));
+const destLabel = placeTitle(h.destination, h.area);
+const subLabels: Record<string, string> = { location: "расположение", staff: "персонал", service: "сервис", cleanliness: "чистота", comfort: "комфорт", value: "цена/качество", facilities: "удобства", amenities: "удобства", wifi: "Wi‑Fi" };
+const links = h.booking_links || [];
+---
+<BaseLayout title={`${h.name} · travel.motomov.ru`} description={`${h.name} в ${destLabel}: отзывы, расположение, карта и туры Библио-Глобус, если отель в пакете.`} canonical={`https://travel.motomov.ru/hotels/${slug}`} page="hotel">
+  <p class="mb-3 text-sm text-muted"><a href="/hotels" class="no-underline hover:underline">Отели</a> · {destLabel}</p>
+  <section class="card">
+    {h.is_tour_hotel && <span class="chip">есть в туре BG</span>}
+    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">{h.name}</h1>
+    <p class="mt-1 text-muted">{destLabel}{h.address ? " · " + h.address : ""}</p>
+    {r.score != null ? (
+      <div class="mt-4 flex flex-wrap items-end gap-3">
+        <span class="inline-flex h-16 min-w-16 items-center justify-center rounded-2xl bg-leaf-600 px-3 text-3xl font-extrabold text-sand-50 tabular-nums">{r.score}</span>
+        <div>
+          <p class="text-sm">из {r.scale || 10}{r.reviews_count != null ? ` · ${r.reviews_count} отзывов` : ""}{r.platform ? ` · ${r.platform}` : ""}{r.label ? ` · ${r.label}` : ""}</p>
+          {r.url && <Source href={r.url} extra={`${r.platform || ""}, проверка ${r.checked_at || "30.11.2026"}`} />}
+        </div>
+      </div>
+    ) : (
+      <div class="mt-3">
+        <p>Общая оценка гостей: <b>нет данных</b>{r.label ? ` (${r.label})` : ""}{r.reviews_count != null ? `, отзывов ${r.reviews_count}` : ""}{r.platform ? `, ${r.platform}` : ""}.</p>
+        {r.note && <p class="text-sm text-muted">{r.note}</p>}
+        {r.url && <Source href={r.url} extra={`проверка ${r.checked_at || "30.11.2026"}`} />}
+      </div>
+    )}
+    {r.subscores && (
+      <div class="mt-4 space-y-1.5">
+        {Object.entries(r.subscores).map(([k, v]) => (
+          <div class="flex items-center gap-3 text-sm">
+            <span class="w-32 shrink-0 text-muted">{subLabels[k] || k}</span>
+            <span class="w-8 tabular-nums font-semibold">{v as any}</span>
+            <span class="h-2 flex-1 overflow-hidden rounded-full bg-leaf-100"><i class="block h-full rounded-full bg-leaf-600" style={`width:${Math.max(0, Math.min(100, Number(v) * 10))}%`}></i></span>
+          </div>
+        ))}
+      </div>
+    )}
+    {r.also && r.also.score != null && (
+      <p class="mt-2 text-sm text-muted">Ещё: {r.also.score}/{r.also.scale || 10}{r.also.reviews_count != null ? `, ${r.also.reviews_count} отзывов` : ""} ({r.also.platform || ""}). {r.also.url && <a href={r.also.url} target="_blank" rel="noopener noreferrer">источник</a>} Проверка {r.also.checked_at || ""}.</p>
+    )}
+    <p class="mt-4">{h.tour_role || `${h.name} — отель в районе «${destLabel}». Ниже только то, что есть в источниках на 30.11.2026.`}</p>
+  </section>
+
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Расположение простыми словами</h2>
+    <p class="mt-2 text-lg font-semibold">{beach.short}</p>
+    <div class="kv"><span>До пляжа</span><b>{(h.distances || {}).beach ? `${(h.distances.beach.meters != null ? h.distances.beach.meters + " м · " : "")}${(h.distances.beach.label || "")}${(h.distances.beach.method ? " (" + h.distances.beach.method + ")" : "")}` : "нет данных"}</b></div>
+    {(h.distances || {}).beach?.note && <p class="text-xs text-muted">{h.distances.beach.note}</p>}
+    {(h.distances || {}).beach?.url && <Source href={h.distances.beach.url} />}
+    <div class="kv"><span>{h.destination === "bangkok" ? "До BTS / транспорта" : "До пирса (как в карточке отеля)"}</span><b>{(h.distances || {}).pier ? `${(h.distances.pier.label || (h.distances.pier.meters != null ? h.distances.pier.meters + " м" : "нет данных"))}${(h.distances.pier.method ? " (" + h.distances.pier.method + ")" : "")}` : "нет данных"}</b></div>
+    {(h.distances || {}).pier?.url && <Source href={h.distances.pier.url} />}
+    <div class="kv"><span>До 7-Eleven</span><b>{(h.distances || {}).shop ? (h.distances.shop.label || (h.distances.shop.meters != null ? h.distances.shop.meters + " м" : "нет данных")) : "нет данных"}</b></div>
+    <div class="kv"><span>Ближайший пирс на нашей карте</span><b>{nearHtml}</b></div>
+    {h.location_score && h.location_score.value != null && (
+      <p class="mt-2 text-xs text-muted">Числовая оценка удобства по расстояниям: {h.location_score.value}/10{h.location_score.note ? " · " + h.location_score.note : ""}.</p>
+    )}
+    {h.top_score && h.top_score.value != null && (
+      <details class="fold mt-3">
+        <summary>Откуда цифра «сводный балл {h.top_score.value}»</summary>
+        <div>
+          <p>Это не оценка площадки, а наша смесь: 60% нормализованной оценки гостей и 40% удобства по расстояниям. Для выбора надёжнее смотреть оценку гостей и слова про пляж / пирс выше.</p>
+          {h.top_score.note && <p class="text-sm text-muted">{h.top_score.note}</p>}
+        </div>
+      </details>
+    )}
+  </section>
+
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Что рядом и карта</h2>
+    {c ? (
+      <>
+        <TravelMap client:only="react" places={placePts} allPlaces={PLACES.places || []} hotels={[h]} height={280} showFilters={false} cluster={false} />
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a class="btn-ghost" href={googleLink(c.lat, c.lon)} target="_blank" rel="noopener noreferrer">Открыть в Google Maps</a>
+          <a class="btn-ghost" href={yandexLink(c.lat, c.lon)} target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a>
+        </div>
+        <p class="source">Координаты: {c.source || "OpenStreetMap Nominatim"}{c.url ? " · " : ""}{c.url && <a href={c.url} target="_blank" rel="noopener noreferrer">Nominatim</a>}, проверка {c.checked_at || "30.11.2026"}. Слой 7-Eleven / рынков через Overpass в этой съёмке не получен.</p>
+      </>
+    ) : (
+      <>
+        <p class="rounded-2xl border border-dashed border-leaf-600/30 p-4 text-center text-muted">Координаты отеля: нет данных. В OSM Nominatim точка не нашлась, маркер не ставим.</p>
+        <p class="mt-2 text-sm text-muted"><a href="/map">Общая карта пирсов и других отелей</a></p>
+      </>
+    )}
+  </section>
+
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Плюсы и минусы из отзывов</h2>
+    {(rs.pros || []).length || (rs.cons || []).length ? (
+      <div class="mt-3 grid gap-4 sm:grid-cols-2">
+        <div>
+          <h3 class="font-semibold text-leaf-700">Плюсы</h3>
+          <ul class="mt-1 list-disc pl-5 text-sm text-muted">{(rs.pros || []).length ? (rs.pros || []).map((x: string) => <li>{x}</li>) : <li>в этой съёмке отдельно не выделены</li>}</ul>
+        </div>
+        <div>
+          <h3 class="font-semibold text-warn">Минусы</h3>
+          <ul class="mt-1 list-disc pl-5 text-sm text-muted">{(rs.cons || []).length ? (rs.cons || []).map((x: string) => <li>{x}</li>) : <li>в этой съёмке отдельно не выделены</li>}</ul>
+        </div>
+      </div>
+    ) : <p class="mt-2 text-sm text-muted">Выжимки отзывов нет.</p>}
+    {(rs.quotes || []).map((q: any) => (
+      <blockquote class="mt-3 border-l-4 border-leaf-500/50 pl-3 text-sm text-muted">«{q.text}»<cite class="mt-1 block not-italic text-xs">{[q.author, q.source].filter(Boolean).join(", ")}</cite></blockquote>
+    ))}
+    {rs.note && <p class="mt-2 text-xs text-muted">{rs.note}</p>}
+    {rs.source && <Source href={rs.source} extra={"проверка " + (rs.checked_at || "30.11.2026")} />}
+    <div class="mt-3 flex flex-wrap gap-2">{links.map((l: any) => <a class="btn-ghost" href={l.url} target="_blank" rel="noopener noreferrer">{l.name}</a>)}</div>
+  </section>
+
+  <section class="card mt-5">
+    <h2 class="text-xl font-bold">Цена</h2>
+    {price != null ? (
+      <>
+        <p class="price mt-2 text-3xl">{money(price)} / ночь</p>
+        <p class="text-sm text-muted">{(h.price && (h.price.price_per_night_note || h.price.note)) || h.price_note || "«Цены от», не финальный checkout."}</p>
+        {h.price && h.price.link && <Source href={h.price.link} extra={`${h.price.source || ""}, ${h.price.checked_at || ""}`} />}
+      </>
+    ) : h.is_tour_hotel ? (
+      <><p class="price mt-2 text-2xl">Цена тура за двоих</p><p class="text-sm text-muted">Отдельной цены за ночь в этой съёмке нет. Пакеты BG с этим отелем — в таблице ниже.</p></>
+    ) : <p class="mt-2">Цена на даты поездки: <b>нет данных</b>.</p>}
+    {hs ? (
+      <>
+        <Sparkline points={hs.points} valueKey="price_per_night_rub" />
+        <PriceChart client:visible series={[{ label: h.name + " / ночь", points: hs.points }]} valueKey="price_per_night_rub" aria="Цена отеля за ночь" />
+      </>
+    ) : awaiting ? <p class="mt-2 text-xs text-muted">Первой цены за ночь ещё нет (отель тура BG, ждёт снимок).</p> : null}
+  </section>
+
+  <section class="mt-8">
+    <h2 class="section-title mb-3">Туры BG с этим отелем</h2>
+    {packs.length ? (
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="px-3 py-2 text-left text-xs text-muted">Пакеты с багажом, где этот отель есть в составе. Цена за двоих, источник bgoperator.ru, проверка 30.11.2026.</caption>
+            <thead><tr><th>Вылет</th><th class="num">Ночей</th><th>Прилёт в Москву</th><th class="num">За двоих</th><th>Питание</th><th class="num">Квота</th><th>Ссылка</th></tr></thead>
+            <tbody>
+              {packs.map((p: any) => {
+                const ch = p.cheapest || {};
+                const href = p.source || T.search_form_url;
+                return (
+                  <tr class:list={[p.in_window_21_22 && "in-window"]}>
+                    <td>{p.departure_date}</td>
+                    <td class="num">{p.nights}</td>
+                    <td>{p.moscow_back || "—"} {p.in_window_21_22 ? <span class="chip">окно 21/22</span> : <span class="chip-warn chip">вне окна</span>}</td>
+                    <td class="num">{money(p.price_for_two_rub)}</td>
+                    <td>{mealsFromRoom(ch.room)}{ch.room ? " · " + ch.room : ""}</td>
+                    <td class="num">{ch.quota != null ? ch.quota : "—"}</td>
+                    <td>{href ? <a href={href} target="_blank" rel="noopener noreferrer">bgoperator</a> : "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {relatedSeries.length > 0 && (
+          <PriceChart client:visible series={relatedSeries.map((s: any) => ({ label: s.label, points: s.points }))} valueKey="price_for_two_rub" aria="Цены туров с этим отелем" />
+        )}
+      </div>
+    ) : (
+      <p class="text-sm text-muted">В найденных пакетах BG этот отель не встречается. {h.is_tour_hotel ? "Он числится отелем тура, но в текущей выдаче дешёвых пакетов его имени нет." : ""}</p>
+    )}
+  </section>
+</BaseLayout>

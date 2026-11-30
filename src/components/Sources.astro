@@ -1,0 +1,8 @@
+---
+import Source from "./Source.astro";
+import { uniqueSources } from "../lib/format";
+interface Props { obj?: any; }
+const { obj } = Astro.props;
+const urls = obj ? uniqueSources(obj.source, obj.source_2, obj.faq, obj.url) : [];
+---
+{urls.map((u, i) => <Source href={u} extra={i ? "доп. ссылка" : undefined} />)}

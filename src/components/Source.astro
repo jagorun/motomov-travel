@@ -1,0 +1,12 @@
+---
+interface Props { href?: string | null; extra?: string; }
+const { href, extra } = Astro.props;
+---
+{href || extra ? (
+  <p class="source">
+    Источник:{" "}
+    {href ? <a href={href} target="_blank" rel="noopener noreferrer">{href}</a> : null}
+    {extra ? <>{href ? " · " : ""}{extra}</> : null}
+    {" · проверка 30.11.2026"}
+  </p>
+) : null}
