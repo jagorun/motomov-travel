@@ -1,6 +1,6 @@
 {
   "note": "История цен отелей на даты поездки (заезд 07.02.2027, выезд 22.02.2027, 15 ночей, 2 взрослых), если не указано иное. Новая точка пишется только при изменении цены; иначе обновляется last_checked_at. Формат параллелен price_history.json. Живой съёмки через curl в этой среде нет: Google Hotel Search и Booking отдают цены скриптом/после выбора дат, инструмент HotelSearch недоступен. Первый набор точек — снимок Google Hotel Search от 30.11.2026. Отели туров BG без цены ждут следующую съёмку.",
-  "checked_at": "2026-11-30",
+  "checked_at": "2026-12-01",
   "dates": {
     "checkin": "2027-02-07",
     "checkout": "2027-02-22",
@@ -9,12 +9,12 @@
   },
   "fx": {
     "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-    "cbr_date": "2026-11-28",
-    "timestamp_msk": "2026-11-30T12:00:00+03:00",
-    "usd_rub": 82.2732,
-    "eur_rub": 90.2948,
-    "thb_rub": 2.42158,
-    "note": "Курс ЦБ на 28.11.2026 (съёмка 30.11.2026, Europe/Moscow)."
+    "cbr_date": "2026-12-01",
+    "timestamp_msk": "2026-12-01T10:21:00+03:00",
+    "usd_rub": 82.3692,
+    "eur_rub": 90.2519,
+    "thb_rub": 2.43278,
+    "note": "Курс ЦБ на 01.12.2026 (съёмка 01.12.2026, Europe/Moscow)."
   },
   "series": [
     {
@@ -207,8 +207,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1445,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 1444,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -219,6 +219,21 @@
           "per_night_eur": 16,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 1444,
+          "price_display": "16 €",
+          "currency": "EUR",
+          "per_night_eur": 16,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+%26+Budget+Hotel&checkin=2027-02-07&checkout=2027-02-22&adults=2",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -237,14 +252,29 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1445,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 1444,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
           "checked_at": "2026-11-30",
           "price_per_night_rub": 1445,
           "price_display": "16 €",
+          "currency": "EUR",
+          "per_night_eur": 16,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 1444,
+          "price_display": "16 €",
           "currency": "EUR",
           "per_night_eur": 16,
           "source": "Google Hotel Search",
@@ -267,14 +297,29 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1535,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 1534,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
           "checked_at": "2026-11-30",
           "price_per_night_rub": 1535,
           "price_display": "17 €",
+          "currency": "EUR",
+          "per_night_eur": 17,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=The+Class+Boutique+Hotel+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 1534,
+          "price_display": "17 €",
           "currency": "EUR",
           "per_night_eur": 17,
           "source": "Google Hotel Search",
@@ -298,7 +343,7 @@
       "adults": 2,
       "tracked": true,
       "last_price_per_night_rub": 1625,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -508,7 +553,7 @@
       "adults": 2,
       "tracked": true,
       "last_price_per_night_rub": 1625,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -567,8 +612,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 2348,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 2437,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -577,6 +622,21 @@
           "price_display": "26 €",
           "currency": "EUR",
           "per_night_eur": 26,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 2437,
+          "price_display": "27 €",
+          "currency": "EUR",
+          "per_night_eur": 27,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Blue+Sky+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
@@ -597,14 +657,29 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 2438,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 2437,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
           "checked_at": "2026-11-30",
           "price_per_night_rub": 2438,
           "price_display": "27 €",
+          "currency": "EUR",
+          "per_night_eur": 27,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Puttaraksa+Koh+larn&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 2437,
+          "price_display": "27 €",
           "currency": "EUR",
           "per_night_eur": 27,
           "source": "Google Hotel Search",
@@ -657,8 +732,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 3341,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 3339,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -674,6 +749,81 @@
           "checkout": "2027-02-22",
           "nights": 15,
           "adults": 2
+        },
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 3339,
+          "price_display": "37 €",
+          "currency": "EUR",
+          "per_night_eur": 37,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=At+Koh+Larn+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "quarter_09_beach",
+      "hotel_id": "quarter_09_beach",
+      "name": "Quarter 09 Beach",
+      "destination": "pattaya",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1354,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
+      "points": [
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 1354,
+          "price_display": "15 €",
+          "currency": "EUR",
+          "per_night_eur": 15,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Quarter+09+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "malibu_samed_resort",
+      "hotel_id": "malibu_samed_resort",
+      "name": "Malibu Samed Resort",
+      "destination": "ko_samet",
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 4061,
+      "last_checked_at": "2026-12-01T10:29:42+03:00",
+      "points": [
+        {
+          "at": "2026-12-01T10:29:42+03:00",
+          "checked_at": "2026-12-01",
+          "price_per_night_rub": 4061,
+          "price_display": "45 €",
+          "currency": "EUR",
+          "per_night_eur": 45,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Malibu+Samed+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
         }
       ]
     }
@@ -682,16 +832,6 @@
     {
       "id": "palette_jomtien_longstay",
       "name": "Palette Jomtien Longstay",
-      "reason": "нет живой цены на даты поездки в этой съёмке"
-    },
-    {
-      "id": "quarter_09_beach",
-      "name": "Quarter 09 Beach",
-      "reason": "нет живой цены на даты поездки в этой съёмке"
-    },
-    {
-      "id": "malibu_samed_resort",
-      "name": "Malibu Samed Resort",
       "reason": "нет живой цены на даты поездки в этой съёмке"
     },
     {
