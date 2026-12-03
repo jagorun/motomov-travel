@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T10:20:50+03:00",
+  "updated_at": "2026-12-03T10:22:31+03:00",
   "timezone": "Europe/Moscow",
   "currency": "RUB",
   "note": "Формат для автоматической съёмки: scripts/check_prices.py дописывает точку в series[].points только если цена за двоих изменилась. Если цена та же, обновляется last_checked_at (без новой точки). Не выдумывать значения.",
@@ -24,8 +24,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 236216,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 235391,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -44,6 +44,15 @@
           "room": "STUDIO Q09 AO",
           "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=06.02.2027&f7=15&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 235391,
+          "hotel": "QUARTER 09 BEACH 3* 15н",
+          "room": "STUDIO Q09 AO",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=06.02.2027&f7=15&xml=11"
         }
       ]
     },
@@ -58,8 +67,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 237185,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 236368,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -78,6 +87,15 @@
           "room": "STUDIO Q09 AO",
           "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129474662&data=06.02.2027&f7=15&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 236368,
+          "hotel": "BRIGHTON HOTEL BANGKOK 4* 1н + QUARTER 09 BEACH 3* 14н",
+          "room": "STUDIO Q09 AO",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129474662&data=06.02.2027&f7=15&xml=11"
         }
       ]
     },
@@ -92,8 +110,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 244765,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 244010,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -112,6 +130,15 @@
           "room": "DELUXE BB",
           "quota": "2",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121118103587&data=06.02.2027&f7=15&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 244010,
+          "hotel": "102610284771 7н + BRIGHTON HOTEL BANGKOK 4* 1н + PALETTE JOMTIEN LONGSTAY HOTEL 3* 7н",
+          "room": "DELUXE BB",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121118103587&data=06.02.2027&f7=15&xml=11"
         }
       ]
     },
@@ -126,8 +153,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 258515,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 257872,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -146,6 +173,15 @@
           "room": "STUDIO Q09 AO",
           "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121118355625&data=06.02.2027&f7=15&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 257872,
+          "hotel": "BRIGHTON HOTEL BANGKOK 4* 1н + MALIBU SAMED RESORT (ex. MALIBU GARDEN) 3* 3н + QUARTER 09 BEACH 3* 11н",
+          "room": "STUDIO Q09 AO",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121118355625&data=06.02.2027&f7=15&xml=11"
         }
       ]
     },
@@ -160,8 +196,8 @@
       "moscow_back": "23.02.2027",
       "in_window": false,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 237978,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 237168,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -180,6 +216,15 @@
           "room": "STUDIO Q09 AO",
           "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=06.02.2027&f7=16&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 237168,
+          "hotel": "QUARTER 09 BEACH 3* 16н",
+          "room": "STUDIO Q09 AO",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=06.02.2027&f7=16&xml=11"
         }
       ]
     },
@@ -194,8 +239,8 @@
       "moscow_back": "21.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 225639,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 224727,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -214,6 +259,15 @@
           "room": "DELUXE BB",
           "quota": "1",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=05.02.2027&f7=15&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 224727,
+          "hotel": "PALETTE JOMTIEN LONGSTAY HOTEL 3* 15н",
+          "room": "DELUXE BB",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=05.02.2027&f7=15&xml=11"
         }
       ]
     },
@@ -228,8 +282,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 227490,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 226593,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -248,6 +302,15 @@
           "room": "DELUXE BB",
           "quota": "1",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=05.02.2027&f7=16&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 226593,
+          "hotel": "PALETTE JOMTIEN LONGSTAY HOTEL 3* 16н",
+          "room": "DELUXE BB",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=05.02.2027&f7=16&xml=11"
         }
       ]
     },
@@ -262,8 +325,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 210743,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 212465,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -282,6 +345,15 @@
           "room": "STUDIO Q09 AO",
           "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=07.02.2027&f7=14&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 212465,
+          "hotel": "QUARTER 09 BEACH 3* 14н",
+          "room": "STUDIO Q09 AO",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129438237&data=07.02.2027&f7=14&xml=11"
         }
       ]
     },
@@ -296,8 +368,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 230398,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 229437,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -316,6 +388,15 @@
           "room": "STUDIO Q09 AO",
           "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129474662&data=05.02.2027&f7=16&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 229437,
+          "hotel": "BRIGHTON HOTEL BANGKOK 4* 1н + QUARTER 09 BEACH 3* 15н",
+          "room": "STUDIO Q09 AO",
+          "quota": "0",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121129474662&data=05.02.2027&f7=16&xml=11"
         }
       ]
     },
@@ -330,8 +411,8 @@
       "moscow_back": "22.02.2027",
       "in_window": true,
       "tracked": true,
-      "last_checked_at": "2026-12-01T10:20:50+03:00",
-      "last_price_for_two_rub": 235863,
+      "last_checked_at": "2026-12-03T10:22:31+03:00",
+      "last_price_for_two_rub": 235035,
       "points": [
         {
           "at": "2026-11-30T12:50:00+03:00",
@@ -349,6 +430,15 @@
           "hotel": "102610284771 7н + BRIGHTON HOTEL BANGKOK 4* 1н + PALETTE JOMTIEN LONGSTAY HOTEL 3* 8н",
           "room": "DELUXE BB",
           "quota": "2",
+          "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121118103587&data=05.02.2027&f7=16&xml=11"
+        },
+        {
+          "at": "2026-12-03T10:22:31+03:00",
+          "checked_at": "2026-12-03",
+          "price_for_two_rub": 235035,
+          "hotel": "102610284771 7н + BRIGHTON HOTEL BANGKOK 4* 1н + PALETTE JOMTIEN LONGSTAY HOTEL 3* 8н",
+          "room": "DELUXE BB",
+          "quota": "0",
           "source": "https://www.bgoperator.ru/site?action=price&tid=211&flt=100410000051&flt2=100510000863&id_price=121118103587&data=05.02.2027&f7=16&xml=11"
         }
       ]

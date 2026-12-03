@@ -1,6 +1,6 @@
 {
   "note": "История цен отелей на даты поездки (заезд 07.02.2027, выезд 22.02.2027, 15 ночей, 2 взрослых), если не указано иное. Новая точка пишется только при изменении цены; иначе обновляется last_checked_at. Формат параллелен price_history.json. Живой съёмки через curl в этой среде нет: Google Hotel Search и Booking отдают цены скриптом/после выбора дат, инструмент HotelSearch недоступен. Первый набор точек — снимок Google Hotel Search от 30.11.2026. Отели туров BG без цены ждут следующую съёмку.",
-  "checked_at": "2026-12-01",
+  "checked_at": "2026-12-03",
   "dates": {
     "checkin": "2027-02-07",
     "checkout": "2027-02-22",
@@ -9,12 +9,12 @@
   },
   "fx": {
     "source": "https://www.cbr-xml-daily.ru/daily_json.js",
-    "cbr_date": "2026-12-01",
-    "timestamp_msk": "2026-12-01T10:21:00+03:00",
-    "usd_rub": 82.3692,
-    "eur_rub": 90.2519,
-    "thb_rub": 2.43278,
-    "note": "Курс ЦБ на 01.12.2026 (съёмка 01.12.2026, Europe/Moscow)."
+    "cbr_date": "2026-12-03",
+    "timestamp_msk": "2026-12-03T10:23:53+03:00",
+    "usd_rub": 83.0426,
+    "eur_rub": 90.5746,
+    "thb_rub": 2.44308,
+    "note": "Курс ЦБ на 03.12.2026 (съёмка 03.12.2026, Europe/Moscow)."
   },
   "series": [
     {
@@ -27,8 +27,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1806,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 4348,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -39,6 +39,21 @@
           "per_night_eur": 20,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 4348,
+          "price_display": "€48",
+          "currency": "EUR",
+          "per_night_eur": 48,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Kokotel+Pattaya+South+Beach&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -87,8 +102,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 2870,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 3804,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -100,6 +115,21 @@
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Miss+Hong+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
           "note": "«Цены от» в Google Hotel Search, 07–22.02.2027, 2 взрослых.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 3804,
+          "price_display": "€42",
+          "currency": "EUR",
+          "per_night_eur": 42,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Miss+Hong+House&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -177,8 +207,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 903,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 996,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -189,6 +219,21 @@
           "per_night_eur": 10,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 996,
+          "price_display": "€11",
+          "currency": "EUR",
+          "per_night_eur": 11,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Palette+Walking+Street+Pattaya&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -207,8 +252,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1444,
-      "last_checked_at": "2026-12-01T10:29:42+03:00",
+      "last_price_per_night_rub": 2627,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -239,6 +284,21 @@
           "checkout": "2027-02-22",
           "nights": 15,
           "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 2627,
+          "price_display": "€29",
+          "currency": "EUR",
+          "per_night_eur": 29,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=B2+Jomtien+Pattaya+Boutique+&+Budget+Hotel&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
         }
       ]
     },
@@ -252,8 +312,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1444,
-      "last_checked_at": "2026-12-01T10:29:42+03:00",
+      "last_price_per_night_rub": 2336,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -280,6 +340,21 @@
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Prima+Place&checkin=2027-02-07&checkout=2027-02-22&adults=2",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 2336,
+          "price_display": "28,13 $",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid11027902/prima_place_south_pattaya/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 422 $ (07–22.02.2027), цена за ночь = итог/15, налоги включены. Курс ЦБ 83.0426 ₽/$. Карточка на Островке: «Prima Place South Pattaya».",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -342,8 +417,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1625,
-      "last_checked_at": "2026-12-01T10:29:42+03:00",
+      "last_price_per_night_rub": 1449,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -354,6 +429,21 @@
           "per_night_eur": 18,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 1449,
+          "price_display": "€16",
+          "currency": "EUR",
+          "per_night_eur": 16,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Illusions+Hostel+&+Club&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -432,8 +522,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1264,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 2408,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -445,6 +535,21 @@
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=kohchang7+seaview+bungalow.태국꼬창7한식당.kohchag7+korean+restaurant.&checkin=2027-02-07&checkout=2027-02-22&adults=2",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 2408,
+          "price_display": "29,00 $",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/ko_chang/mid8693038/kohchang7_guest_house/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 435 $ (07–22.02.2027), цена за ночь = итог/15, налоги включены. Курс ЦБ 83.0426 ₽/$.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -462,8 +567,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1264,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 1661,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -475,6 +580,21 @@
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&checkin=2027-02-07&checkout=2027-02-22&adults=2",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 1661,
+          "price_display": "$20",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами. Только цена из рекламного объявления Booking.com в выдаче Google, органической цены не было.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -492,8 +612,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1354,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 1902,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -504,6 +624,21 @@
           "per_night_eur": 15,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 1902,
+          "price_display": "€21",
+          "currency": "EUR",
+          "per_night_eur": 21,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -522,8 +657,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1445,
-      "last_checked_at": "2026-11-30T16:30:00+03:00",
+      "last_price_per_night_rub": 3442,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -534,6 +669,21 @@
           "per_night_eur": 16,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 3442,
+          "price_display": "€38",
+          "currency": "EUR",
+          "per_night_eur": 38,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Lonely+Beach+Pool+Resort&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -552,8 +702,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1625,
-      "last_checked_at": "2026-12-01T10:29:42+03:00",
+      "last_price_per_night_rub": 1359,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -564,6 +714,21 @@
           "per_night_eur": 18,
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Homebar+Kohchang&checkin=2027-02-07&checkout=2027-02-22&adults=2",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 1359,
+          "price_display": "€15",
+          "currency": "EUR",
+          "per_night_eur": 15,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Homebar+Kohchang&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
@@ -826,22 +991,72 @@
           "adults": 2
         }
       ]
+    },
+    {
+      "id": "brighton_hotel_bangkok",
+      "hotel_id": "brighton_hotel_bangkok",
+      "name": "Brighton Hotel Bangkok",
+      "destination": null,
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 3170,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
+      "points": [
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 3170,
+          "price_display": "€35",
+          "currency": "EUR",
+          "per_night_eur": 35,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Brighton+Hotel+Bangkok&hl=en&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDRVVS",
+          "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
+    },
+    {
+      "id": "palette_jomtien_longstay",
+      "hotel_id": "palette_jomtien_longstay",
+      "name": "Palette Jomtien Longstay",
+      "destination": null,
+      "checkin": "2027-02-07",
+      "checkout": "2027-02-22",
+      "nights": 15,
+      "adults": 2,
+      "tracked": true,
+      "last_price_per_night_rub": 1987,
+      "last_checked_at": "2026-12-03T10:38:12+03:00",
+      "points": [
+        {
+          "at": "2026-12-03T10:38:12+03:00",
+          "checked_at": "2026-12-03",
+          "price_per_night_rub": 1987,
+          "price_display": "23,93 $",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid8419613/jomtien_longstay_hotel/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 359 $ (07–22.02.2027), цена за ночь = итог/15, налоги включены. Курс ЦБ 83.0426 ₽/$.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        }
+      ]
     }
   ],
   "awaiting_price": [
     {
-      "id": "palette_jomtien_longstay",
-      "name": "Palette Jomtien Longstay",
-      "reason": "нет живой цены на даты поездки в этой съёмке"
-    },
-    {
       "id": "koh_chang_cliff_beach",
       "name": "Koh Chang Cliff Beach Resort",
-      "reason": "нет живой цены на даты поездки в этой съёмке"
-    },
-    {
-      "id": "brighton_hotel_bangkok",
-      "name": "Brighton Hotel Bangkok",
       "reason": "нет живой цены на даты поездки в этой съёмке"
     }
   ]
