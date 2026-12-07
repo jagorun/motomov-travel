@@ -2,16 +2,24 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroCarousel from "../components/HeroCarousel.astro";
 import HotelCard from "../components/HotelCard";
-import { HOTELS, HPH } from "../lib/data";
+import TourCard from "../components/TourCard";
+import { HOTELS, HPH, T, PH, BG_HOTELS, BG_RATING } from "../lib/data";
 import { findHotelSeries, sortHotels } from "../lib/format";
+import { buildTourViews, featuredTours } from "../lib/tours";
 
 const ranked = sortHotels(
   HOTELS.filter((h) => h.rating && h.rating.score != null),
   "rating",
 ).slice(0, 4);
+const featured = featuredTours(buildTourViews(T.packages, {
+  hotels: HOTELS,
+  bgItems: (BG_HOTELS && BG_HOTELS.items) || [],
+  ratingHotels: (BG_RATING && BG_RATING.hotels) || [],
+  hist: PH,
+}));
 const sections = [
   { href: "/route", icon: "→", kicker: "Маршрут", title: "Паттайя, Ко Лан, Ко Самет", text: "Вылет 06.02, 1–2 ночи в Паттайе с днём на Ко Лан, затем Самет, последняя ночь в Паттайе." },
-  { href: "/tour", icon: "✈", kicker: "Тур", title: "Пакеты Библио-Глобус", text: "Готовое комбо с Саметом и тур в Паттайю на весь срок — с ценами за двоих и квотой." },
+  { href: "/tour", icon: "✈", kicker: "Тур", title: "Туры Библио-Глобус", text: "Понятные карточки: цена за двоих, даты, маршрут по шагам и что входит." },
   { href: "/hotels", icon: "⌂", kicker: "Отели", title: "Отели туров BG", text: "Все доступные отели из выдачи BG на нужные даты, плюс карточки с отзывами, где они есть." },
   { href: "/map", icon: "◉", kicker: "Карта", title: "Пирсы и отели", text: "Bali Hai, Ban Phe, Na Dan, аэропорт BKK. Ссылки в Google и Яндекс." },
   { href: "/transfers", icon: "⛴", kicker: "Логистика", title: "Трансферы и паромы", text: "Паттайя ↔ Ban Phe ↔ Самет и паром на Ко Лан — цены из источников." },
@@ -26,6 +34,21 @@ const sections = [
   wide
 >
   <HeroCarousel homepage />
+
+  {featured.length > 0 && (
+    <section class="mt-10">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <h2 class="section-title">Возможные туры</h2>
+        <a class="btn-ghost" href="/tour">Все туры</a>
+      </div>
+      <p class="mb-4 max-w-2xl text-sm text-muted">Три ориентира: тур под ваш маршрут с Саметом своими силами, готовое комбо оператора и самый дешёвый вариант с возвратом 21 или 22 февраля.</p>
+      <div class="grid gap-4 lg:grid-cols-3">
+        {featured.map((t) => (
+          <TourCard tour={t} />
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="mt-10">
     <h2 class="section-title mb-4">Разделы</h2>

@@ -202,3 +202,44 @@
 h1 { text-wrap: balance; } p { text-wrap: pretty; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
 svg.lucide { display: inline-block; vertical-align: -2px; flex: none; }
+
+@layer components {
+  .tour-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: .35rem .15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tour-step {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+  .tour-step > div {
+    border-radius: 1rem;
+    background: var(--color-leaf-50);
+    padding: .45rem .7rem;
+    min-width: 5.5rem;
+  }
+  .tour-step-arrow { flex: none; opacity: .7; }
+  .hero-inc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .85rem;
+  }
+  .hero-inc span {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    border-radius: 999px;
+    padding: .2rem .65rem;
+    font-size: .75rem;
+    font-weight: 600;
+    background: rgba(255,255,255,.14);
+    color: #f7f4ea;
+  }
+}

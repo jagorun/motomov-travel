@@ -2,11 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroCarousel from "../components/HeroCarousel.astro";
 import Source from "../components/Source.astro";
-import { SC } from "../lib/data";
+import { SC, PH } from "../lib/data";
 import { money } from "../lib/format";
+import { formatCheckLabel, formatRuDay, overlayScenario, prettyHotelName } from "../lib/tours";
 const fx = SC.fx || {};
 const morning = SC.flight_morning || {};
 const short = SC.short_tour_check || {};
+const items = (SC.items || []).map((s: any) => overlayScenario(s, PH));
 ---
 <BaseLayout title="Маршрут · travel.motomov.ru" description="Вылет 06.02, Паттайя и Ко Лан, затем Ко Самет, обратно через Паттайю в Бангкок. Реальные варианты BG и итоги за двоих." canonical="https://travel.motomov.ru/route" page="route">
   <HeroCarousel />
@@ -19,21 +21,22 @@ const short = SC.short_tour_check || {};
     <p class="mt-3 text-sm">{SC.recommendation}</p>
   </section>
 
-  {(SC.items || []).map((s: any) => (
+  {items.map((s: any) => (
     <section class:list={["card mt-5", s.id === SC.recommended_id && "ring-2 ring-leaf-500/60"]}>
       <div class="flex flex-wrap items-center gap-2">
         {s.badge && <span class:list={["chip", s.available === false && "chip-warn"]}>{s.badge}</span>}
-        {s.id === SC.recommended_id && <span class="chip chip-gold">рекомендуем под этот маршрут</span>}
+        {s.id === SC.recommended_id && <span class="chip chip-gold">под ваш маршрут</span>}
         {s.fits_requested && <span class="chip chip-sea">совпадает с планом</span>}
       </div>
       <h2 class="mt-2 text-xl font-bold">{s.title}</h2>
       <p class="mt-1">{s.why}</p>
       {s.tour && (
         <div class="mt-3">
+          <p class="kicker">тур за двоих</p>
           <p class="price text-2xl">{money(s.tour.price_for_two_rub)}</p>
-          <p class="text-sm text-muted">{s.tour.label}</p>
-          {s.tour.split && <p class="text-sm text-muted">{s.tour.split}{s.tour.room ? ` · ${s.tour.room}` : ""}{s.tour.quota != null ? ` · квота ${s.tour.quota}` : ""}</p>}
-          {s.tour.source && <Source href={s.tour.source} extra={`проверка ${s.tour.checked_at}`} />}
+          <p class="mt-1 text-sm">{s.tour.label && s.tour.label.replace(/(\d{2}\.\d{2}\.\d{4})/g, (m: string) => formatRuDay(m))}</p>
+          {s.tour.split && <p class="mt-1 text-sm text-muted">{String(s.tour.split).split(/\s\+\s/).map((part: string) => prettyHotelName(part.replace(/\s+\d+\s*н/, '')) + (part.match(/(\d+)\s*н/) ? ' · ' + part.match(/(\d+)\s*н/)[1] + ' ноч.' : '')).join(' → ')}</p>}
+          {s.tour.source && <Source href={s.tour.source} extra={`проверка ${formatCheckLabel(s.tour.checked_at)}`} />}
         </div>
       )}
       <ol class="relative mt-4 space-y-3 border-l-2 border-leaf-500/30 pl-5">
