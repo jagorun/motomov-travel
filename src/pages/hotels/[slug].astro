@@ -5,11 +5,13 @@ import Sources from "../../components/Sources.astro";
 import Sparkline from "../../components/Sparkline";
 import PriceChart from "../../components/PriceChart";
 import LazyMap from "../../components/LazyMap";
-import { HOTELS, HPH, PH, PLACES, T } from "../../lib/data";
+import TourCard from "../../components/TourCard";
+import { HOTELS, HPH, PH, PLACES, T, BG_HOTELS, BG_RATING } from "../../lib/data";
 import {
   bagPackages, beachWords, findHotelSeries, fmtMeters, googleLink, hotelSlug,
   mealsFromRoom, money, nearestPier, nightRub, PLACE_PIERS, placeTitle, toursForHotel, yandexLink,
 } from "../../lib/format";
+import { viewFromPackage } from "../../lib/tours";
 
 export function getStaticPaths() {
   return HOTELS.map((h: any) => ({ params: { slug: hotelSlug(h.id) } }));
@@ -30,8 +32,16 @@ const near = c ? nearestPier(c.lat, c.lon, PLACES.places || []) : null;
 const nearHtml = c
   ? (near ? `${fmtMeters(near.meters)} до ${near.place.name_ru || near.place.name} (по прямой, не маршрут по дороге)` : "нет данных")
   : "нет данных — координаты отеля в OSM не нашли";
+const tourCtx = {
+  hotels: HOTELS,
+  bgItems: (BG_HOTELS && BG_HOTELS.items) || [],
+  ratingHotels: (BG_RATING && BG_RATING.hotels) || [],
+  hist: PH,
+};
 const packs = toursForHotel(T.packages, h).filter((p: any) => p.baggage !== false)
   .sort((a: any, b: any) => (a.in_window_21_22 !== b.in_window_21_22 ? (a.in_window_21_22 ? -1 : 1) : a.price_for_two_rub - b.price_for_two_rub));
+const packViews = packs.map((p: any) => viewFromPackage(p, tourCtx))
+  .sort((a: any, b: any) => (a.in_window !== b.in_window ? (a.in_window ? -1 : 1) : a.price_for_two_rub - b.price_for_two_rub));
 const relatedSeries = (PH.series || []).filter((s: any) =>
   packs.some((p: any) => String(p.id_price) === String(s.id_price) && p.departure_date === s.departure_date && Number(p.nights) === Number(s.nights)),
 );
@@ -209,37 +219,20 @@ const links = h.booking_links || [];
 
   <section class="mt-8">
     <h2 class="section-title mb-3">Туры BG с этим отелем</h2>
-    {packs.length ? (
-      <div class="card">
-        <div class="table-wrap">
-          <table class="data-table">
-            <caption class="px-3 py-2 text-left text-xs text-muted">Пакеты с багажом, где этот отель есть в составе. Цена за двоих, источник bgoperator.ru, проверка 30.11.2026.</caption>
-            <thead><tr><th>Вылет</th><th class="num">Ночей</th><th>Прилёт в Москву</th><th class="num">За двоих</th><th>Питание</th><th class="num">Квота</th><th>Ссылка</th></tr></thead>
-            <tbody>
-              {packs.map((p: any) => {
-                const ch = p.cheapest || {};
-                const href = p.source || T.search_form_url;
-                return (
-                  <tr class:list={[p.in_window_21_22 && "in-window"]}>
-                    <td>{p.departure_date}</td>
-                    <td class="num">{p.nights}</td>
-                    <td>{p.moscow_back || "—"} {p.in_window_21_22 ? <span class="chip">окно 21/22</span> : <span class="chip-warn chip">вне окна</span>}</td>
-                    <td class="num">{money(p.price_for_two_rub)}</td>
-                    <td>{mealsFromRoom(ch.room)}{ch.room ? " · " + ch.room : ""}</td>
-                    <td class="num">{ch.quota != null ? ch.quota : "—"}</td>
-                    <td>{href ? <a href={href} target="_blank" rel="noopener noreferrer">bgoperator</a> : "—"}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+    {packViews.length ? (
+      <div>
+        <p class="mb-3 text-sm text-muted">Туры с багажом, где этот отель есть в составе. Сначала те, что возвращаются 21 или 22 февраля. Цена за двоих — из выдачи оператора или из последней проверки, если тур отслеживается.</p>
+        <div class="grid gap-4 md:grid-cols-2">
+          {packViews.map((v: any) => <TourCard tour={v} compact />)}
         </div>
         {relatedSeries.length > 0 && (
-          <PriceChart client:visible series={relatedSeries.map((s: any) => ({ label: s.label, points: s.points }))} valueKey="price_for_two_rub" aria="Цены туров с этим отелем" />
+          <div class="card mt-4">
+            <PriceChart client:visible series={relatedSeries.map((s: any) => ({ label: s.label, points: s.points }))} valueKey="price_for_two_rub" aria="Цены туров с этим отелем" />
+          </div>
         )}
       </div>
     ) : (
-      <p class="text-sm text-muted">В найденных пакетах BG этот отель не встречается. {h.is_tour_hotel ? "Он числится отелем тура, но в текущей выдаче дешёвых пакетов его имени нет." : ""}</p>
+      <p class="text-sm text-muted">В найденных турах BG этот отель не встречается. {h.is_tour_hotel ? "Он числится отелем тура, но в текущих дешёвых вариантах его имени нет." : ""}</p>
     )}
   </section>
 </BaseLayout>

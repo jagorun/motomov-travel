@@ -1,9 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Source from "../components/Source.astro";
-import { SC } from "../lib/data";
+import TourCard from "../components/TourCard";
+import { SC, T, PH, HOTELS, BG_HOTELS, BG_RATING } from "../lib/data";
 import { money } from "../lib/format";
+import { buildTourViews, overlayScenario, viewFromPackage } from "../lib/tours";
 const fx = SC.fx || {};
+const views = buildTourViews(T.packages, {
+  hotels: HOTELS,
+  bgItems: (BG_HOTELS && BG_HOTELS.items) || [],
+  ratingHotels: (BG_RATING && BG_RATING.hotels) || [],
+  hist: PH,
+});
+const items = (SC.items || []).map((s: any) => overlayScenario(s, PH));
+function tourViewFor(s: any) {
+  const tr = s.tour;
+  if (!tr) return null;
+  return views.find((v) => v.source === tr.source || (tr.id_price && v.key.startsWith(tr.id_price + "-") && v.departure_date === (tr.departure_date || v.departure_date) && v.nights === (tr.nights || v.nights)))
+    || (tr.id_price ? viewFromPackage({
+      ...tr,
+      name_ru: tr.label,
+      in_window_21_22: true,
+      baggage: true,
+      airline: "Аэрофлот",
+      transfer: true,
+      insurance: true,
+      cheapest: { split: tr.split, hotel_name: tr.hotel, room: tr.room, quota: tr.quota },
+    }, { hotels: HOTELS, bgItems: (BG_HOTELS && BG_HOTELS.items) || [], ratingHotels: (BG_RATING && BG_RATING.hotels) || [], hist: PH }) : null);
+}
 ---
 <BaseLayout title="Бюджет · travel.motomov.ru" description="Посчитанный бюджет поездки: пакет BG, паромы и сборы. Еда не выдумана." canonical="https://travel.motomov.ru/budget" page="budget">
   <section class="card">
@@ -12,31 +36,40 @@ const fx = SC.fx || {};
     <p class="mt-2 text-muted">Только суммы из источников: пакет BG, паромы, сборы. Еда и отель на Самете на отрезок дат в итог не входят, если цены нет. Подробный план — на <a href="/route">маршруте</a>.</p>
   </section>
   {fx.source && <p class="mt-4 text-sm text-muted">Курс ЦБ 1 ฿ = {fx.thb_rub} ₽, дата курса {fx.cbr_date}. <Source href={fx.source} extra={`проверка ${fx.checked_at}`} /></p>}
-  <div class="mt-4 grid gap-4 md:grid-cols-3">
-    {(SC.items || []).map((s: any) => (
-      <section class:list={["card flex flex-col", s.id === SC.recommended_id && "ring-2 ring-leaf-500/60"]}>
-        {s.badge && <span class:list={["chip self-start", s.available === false && "chip-warn"]}>{s.badge}</span>}
-        <h2 class="mt-2 text-lg font-bold">{s.title}</h2>
-        <div class="mt-2">
-          {s.tour && <div class="kv"><span>{s.tour.label}</span><b>{money(s.tour.price_for_two_rub)}</b></div>}
+  <div class="mt-4 grid gap-4 lg:grid-cols-3">
+    {items.map((s: any) => {
+      const tv = tourViewFor(s);
+      return (
+      <section class:list={["flex flex-col gap-3", s.id === SC.recommended_id && ""]}>
+        {tv ? <TourCard tour={tv} compact highlight={s.id === SC.recommended_id} /> : (
+          <div class:list={["card", s.id === SC.recommended_id && "ring-2 ring-leaf-500/60"]}>
+            {s.badge && <span class:list={["chip", s.available === false && "chip-warn"]}>{s.badge}</span>}
+            <h2 class="mt-2 text-lg font-bold">{s.title}</h2>
+            {s.tour && <p class="price mt-2 text-2xl">{money(s.tour.price_for_two_rub)}</p>}
+          </div>
+        )}
+        <div class="card flex flex-1 flex-col">
+          <h2 class="text-lg font-bold">{s.title}</h2>
+          {s.badge && <span class:list={["chip mt-1 self-start", s.available === false && "chip-warn"]}>{s.badge}</span>}
           {(s.extras || []).map((e: any) => (
             <div class="kv">
               <span>{e.label || e.name}</span>
               <b>{e.rub != null ? money(e.rub) : e.rub_min != null ? `${money(e.rub_min)}–${money(e.rub_max)}` : "—"}</b>
             </div>
           ))}
-        </div>
-        <div class="mt-auto pt-4">
-          {s.total_known_rub != null ? (
-            <p class="price text-3xl text-leaf-700">{money(s.total_known_rub)}</p>
-          ) : s.total_known_rub_min != null ? (
-            <p class="price text-2xl text-leaf-700">{money(s.total_known_rub_min)}–{money(s.total_known_rub_max)}</p>
-          ) : (
-            <p class="text-sm text-muted">Пакета нет, считать нечего.</p>
-          )}
-          {s.total_note && <p class="mt-2 text-xs text-muted">{s.total_note}</p>}
+          <div class="mt-auto pt-4">
+            {s.total_known_rub != null ? (
+              <p class="price text-3xl text-leaf-700">{money(s.total_known_rub)}</p>
+            ) : s.total_known_rub_min != null ? (
+              <p class="price text-2xl text-leaf-700">{money(s.total_known_rub_min)}–{money(s.total_known_rub_max)}</p>
+            ) : (
+              <p class="text-sm text-muted">Считать итог нечего: нужного тура нет.</p>
+            )}
+            {s.total_note && <p class="mt-2 text-xs text-muted">{s.total_note}</p>}
+          </div>
         </div>
       </section>
-    ))}
+      );
+    })}
   </div>
 </BaseLayout>
