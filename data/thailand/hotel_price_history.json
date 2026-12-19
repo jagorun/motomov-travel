@@ -1,6 +1,6 @@
 {
   "note": "История цен отелей на даты поездки (заезд 07.02.2027, выезд 22.02.2027, 15 ночей, 2 взрослых), если не указано иное. Новая точка пишется только при изменении цены; иначе обновляется last_checked_at. Формат параллелен price_history.json. Живой съёмки через curl в этой среде нет: Google Hotel Search и Booking отдают цены скриптом/после выбора дат, инструмент HotelSearch недоступен. Первый набор точек — снимок Google Hotel Search от 30.11.2026. Отели туров BG без цены ждут следующую съёмку.",
-  "checked_at": "2026-12-17",
+  "checked_at": "2026-12-19",
   "dates": {
     "checkin": "2027-02-07",
     "checkout": "2027-02-22",
@@ -117,8 +117,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 4836,
-      "last_checked_at": "2026-12-05T10:28:42+03:00",
+      "last_price_per_night_rub": 4172,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -149,6 +149,21 @@
           "checkout": "2027-02-22",
           "nights": 15,
           "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 4172,
+          "price_display": "US$50",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Lareena+Resort+By+The+Sea+Koh+Larn&hl=en&curr=USD&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDVVNE",
+          "note": "Заголовок карточки US$50 за ночь («Nightly price with fees»), итог US$792 за 15 ночей с налогами и сборами, в Google Hotel Search, 07–22.02.2027, 2 взрослых; два чтения подряд совпали. Курс ЦБ 83.4458 ₽/$ на 19.12.2026.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
         }
       ]
     },
@@ -162,8 +177,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 3022,
-      "last_checked_at": "2026-12-17T11:00:31+03:00",
+      "last_price_per_night_rub": 2976,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -295,6 +310,21 @@
           "source": "Островок",
           "url": "https://ostrovok.ru/hotel/thailand/koh_samet/mid6697531/miss_hong_house/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
           "note": "Итог за 15 ночей на двоих на Островке 45 336 ₽ (07–22.02.2027), цена за ночь = итог/15. Двухместный номер Standard, без питания.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 2976,
+          "price_display": "2 976 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/koh_samet/mid6697531/miss_hong_house/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 44 634 ₽ (07–22.02.2027), цена за ночь = итог/15. Двухместный номер Standard (двуспальная кровать), без питания.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -432,8 +462,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 2421,
-      "last_checked_at": "2026-12-17T11:00:31+03:00",
+      "last_price_per_night_rub": 2384,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -565,6 +595,21 @@
           "source": "Островок",
           "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid8106919/b2_jomtien/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
           "note": "Итог за 15 ночей на двоих на Островке 36 309 ₽ (07–22.02.2027), цена за ночь = итог/15. Номер Superior, без питания.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 2384,
+          "price_display": "2 384 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid8106919/b2_jomtien/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 35 766 ₽ (07–22.02.2027), цена за ночь = итог/15. Номер Superior, без питания.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -852,8 +897,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1713,
-      "last_checked_at": "2026-12-17T11:00:31+03:00",
+      "last_price_per_night_rub": 1688,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -974,6 +1019,21 @@
           "checkout": "2027-02-22",
           "nights": 15,
           "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 1688,
+          "price_display": "1 688 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/ko_chang/mid8693038/kohchang7_guest_house/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 25 322 ₽ (07–22.02.2027), цена за ночь = итог/15. Номер Standard, без питания.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
         }
       ]
     },
@@ -987,8 +1047,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1167,
-      "last_checked_at": "2026-12-05T10:28:42+03:00",
+      "last_price_per_night_rub": 1669,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -1034,6 +1094,21 @@
           "checkout": "2027-02-22",
           "nights": 15,
           "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 1669,
+          "price_display": "US$20",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Rasta+View+Bungalow&hl=en&curr=USD&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDVVNE",
+          "note": "Заголовок карточки US$20 за ночь («Nightly price with fees»), итог US$329 за 15 ночей с налогами и сборами, в Google Hotel Search, 07–22.02.2027, 2 взрослых; два чтения подряд совпали. Курс ЦБ 83.4458 ₽/$ на 19.12.2026.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
         }
       ]
     },
@@ -1047,8 +1122,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1167,
-      "last_checked_at": "2026-12-05T10:28:42+03:00",
+      "last_price_per_night_rub": 1669,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-11-30T16:30:00+03:00",
@@ -1090,6 +1165,21 @@
           "source": "Google Hotel Search",
           "url": "https://www.google.com/travel/search?q=Carpe%20Diem%20Guest%20House%20Koh%20Chang&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDVVNE",
           "note": "«Цены от» в Google Hotel Search — ориентир за ночь для 2 взрослых на 07–22.02.2027, не финальный checkout с налогами.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 1669,
+          "price_display": "US$20",
+          "currency": "USD",
+          "per_night_eur": null,
+          "source": "Google Hotel Search",
+          "url": "https://www.google.com/travel/search?q=Carpe+Diem+Guest+House&hl=en&curr=USD&ts=CAAaGhIYEhIKBwjrDxACGAcSBwjrDxACGBYyAggAKgcKBToDVVNE",
+          "note": "Заголовок карточки US$20 за ночь («Nightly price with fees»), итог US$331 за 15 ночей с налогами и сборами, в Google Hotel Search, 07–22.02.2027, 2 взрослых; два чтения подряд совпали. Курс ЦБ 83.4458 ₽/$ на 19.12.2026.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
@@ -1422,8 +1512,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1739,
-      "last_checked_at": "2026-12-17T11:00:31+03:00",
+      "last_price_per_night_rub": 1721,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-12-01T10:29:42+03:00",
@@ -1529,6 +1619,21 @@
           "checkout": "2027-02-22",
           "nights": 15,
           "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 1721,
+          "price_display": "1 721 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid9211190/quarter_09_beach/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 25 815 ₽ (07–22.02.2027), цена за ночь = итог/15. Студия (двуспальная кровать) (кровать king size), без питания.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
         }
       ]
     },
@@ -1617,8 +1722,8 @@
       "nights": 15,
       "adults": 2,
       "tracked": true,
-      "last_price_per_night_rub": 1276,
-      "last_checked_at": "2026-12-17T11:00:31+03:00",
+      "last_price_per_night_rub": 1182,
+      "last_checked_at": "2026-12-19T10:23:28+03:00",
       "points": [
         {
           "at": "2026-12-03T10:38:12+03:00",
@@ -1735,6 +1840,21 @@
           "source": "Островок",
           "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid8419613/jomtien_longstay_hotel/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
           "note": "Итог за 15 ночей на двоих на Островке 19 146 ₽ (07–22.02.2027), цена за ночь = итог/15. Двухместный номер Standard, без питания.",
+          "checkin": "2027-02-07",
+          "checkout": "2027-02-22",
+          "nights": 15,
+          "adults": 2
+        },
+        {
+          "at": "2026-12-19T10:23:28+03:00",
+          "checked_at": "2026-12-19",
+          "price_per_night_rub": 1182,
+          "price_display": "1 182 ₽",
+          "currency": "RUB",
+          "per_night_eur": null,
+          "source": "Островок",
+          "url": "https://ostrovok.ru/hotel/thailand/pattaya/mid8419613/jomtien_longstay_hotel/?dates=07.02.2027-22.02.2027&guests=2&search=yes",
+          "note": "Итог за 15 ночей на двоих на Островке 17 735 ₽ (07–22.02.2027), цена за ночь = итог/15. Двухместный номер Standard (двуспальная кровать), без питания.",
           "checkin": "2027-02-07",
           "checkout": "2027-02-22",
           "nights": 15,
