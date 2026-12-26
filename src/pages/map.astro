@@ -1,58 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TravelMap from "../components/TravelMap";
-import { BG_RATING, HOTELS, PLACES, SIGHTS } from "../lib/data";
-import { hotelHref } from "../lib/format";
-
-const curated = HOTELS.filter((h) => h.source_only !== "bg");
-const withCoord = curated.filter((h) => h.coordinates && h.coordinates.lat != null);
-const without = curated.filter((h) => !(h.coordinates && h.coordinates.lat != null));
-const nBgNoCoord = HOTELS.filter((h) => h.source_only === "bg").length;
-const sights = SIGHTS.items;
-const bgPins = BG_RATING.hotels.filter((h: any) => h.lat != null && h.rating != null);
-const missingKnown = PLACES.missing_coordinates || [];
+import Head from "../components/Head.astro";
+import IslandMap from "../components/IslandMap.tsx";
+import { mapPoints } from "../lib/trip";
 ---
-<BaseLayout title="Карта отелей и пирсов · travel.motomov.ru" description="Карта Паттайи, Ко Лана, Ко Самета и Ко Чанга: отели, пирсы Bali Hai, Ban Phe, Na Dan, Ao Thammachat, аэропорт BKK и Экамай." canonical="https://travel.motomov.ru/map" page="map" wide>
-  <section class="card">
-    <span class="chip">OpenStreetMap · без ключей</span>
-    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Карта местности</h1>
-    <p class="mt-2 max-w-2xl text-muted">{sights.filter((s: any) => s.kind === "sight").length} мест, которые советуют, {sights.filter((s: any) => s.kind === "beach").length} пляжей и отели с рейтингом Google. Слои включаются кнопками над картой.</p>
-  </section>
-
-  <div class="skeleton mt-4 min-h-[620px] overflow-hidden rounded-[1.6rem]" transition:animate="none">
-    <TravelMap client:only="react" places={PLACES.places || []} allPlaces={PLACES.places || []} hotels={withCoord} sights={sights} bgHotels={bgPins} height={620} showFilters={true} cluster={true} />
-  </div>
-
-
-  <details class="fold mt-6" open>
-    <summary>Места и пляжи ({sights.length})</summary>
-    <div>
-      <ul class="space-y-1.5 text-sm text-muted">
-        {sights.map((p: any) => (
-          <li><b class="text-ink">{p.name_ru}</b>{p.rating ? <span class="rate ml-1.5">★ {p.rating.toFixed(1)}</span> : null} {p.rating ? `${p.reviews.toLocaleString("ru-RU")} отзывов · ` : ""}{p.why} <a href={p.why_source} target="_blank" rel="noopener noreferrer">источник</a></li>
-        ))}
-      </ul>
-    </div>
-  </details>
-  <details class="fold mt-3">
-    <summary>Что стоит на карте ({(PLACES.places || []).length} точек + {withCoord.length} отелей)</summary>
-    <div>
-      <ul class="list-disc space-y-1 pl-5 text-sm text-muted">
-        {(PLACES.places || []).map((p: any) => (
-          <li><b class="text-ink">{p.name_ru || p.name}</b> — {p.role}. Источник: OSM Nominatim, проверка {p.checked_at}.</li>
-        ))}
-      </ul>
-    </div>
-  </details>
-  <details class="fold mt-3">
-    <summary>Отели без маркера — нет данных ({without.length})</summary>
-    <div>
-      <ul class="list-disc space-y-1 pl-5 text-sm text-muted">
-        {without.map((h: any) => {
-          const known = missingKnown.find((m: any) => m.id === h.id);
-          return <li><a href={hotelHref(h.id)}>{h.name}</a> — нет данных{known && known.reason ? ` (${known.reason})` : " (координаты OSM не нашли)"}.</li>;
-        })}
-      </ul>
-    </div>
-  </details>
+<BaseLayout title="Карта Ко Чанга и Ко Куда" description="Отели, пляжи, рыбацкие деревни и пирсы на карте." canonical="https://travel.motomov.ru/map" page="map" wide>
+  <Head kicker="Карта" title="Ко Чанг и Ко Куд" lead="Переключайте острова и слои. Нажмите на точку: там ссылки на Google и Яндекс Карты." />
+  <IslandMap client:only="react" points={mapPoints()} island="ko-chang" height={600} />
+  <p class="source">Координаты: OpenStreetMap, 26.12.2026. Отели без точных координат на карту не нанесены, их можно найти со страницы отеля.</p>
 </BaseLayout>

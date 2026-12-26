@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Head from "../components/Head.astro";
+import Warning from "../components/Warning.astro";
+import Links from "../components/Links.astro";
+import { flights, rub } from "../lib/trip";
+---
+<BaseLayout title="Перелёт Аэрофлотом Москва — Бангкок · февраль 2027" description="Рейсы SU270, SU271, SU273, цены и багаж." canonical="https://travel.motomov.ru/flights" page="flights">
+  <Head kicker="Аэрофлот, прямые рейсы" title="Москва ⇄ Бангкок" lead={"Ориентир на двоих туда и обратно ≈ " + rub(flights.total_for_two_approx) + ". " + flights.total_note} />
+  <div class="space-y-4">
+    {flights.legs.map((l) => (
+      <article class="card">
+        <span class="chip">{l.dir} · {l.date.split("-").reverse().join(".")}</span>
+        <h2 class="mt-2 text-2xl font-bold">{l.flight}: {l.from} {l.dep} → {l.to} {l.arr}{l.next_day ? " (+1 день)" : ""}</h2>
+        <p class="mt-1 text-sm muted">{l.note}</p>
+        <p class="price mt-2">{rub(l.price_pp)} <span class="muted text-sm font-normal">с человека в одну сторону: {l.price_note}</span></p>
+      </article>
+    ))}
+  </div>
+  <Warning />
+  <h2 class="section-title mb-3 mt-8">Багаж</h2>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Тариф</th><th>Багаж</th><th>Ручная кладь</th></tr></thead>
+    <tbody>{flights.baggage.map((b) => (<tr><td>{b.fare}</td><td>{b.bag}</td><td>{b.cabin}</td></tr>))}</tbody>
+  </table></div>
+  <p class="source">{flights.baggage_note}. Берите тариф с багажом, если летите с чемоданами: цены выше могут быть без него.</p>
+  <Links links={flights.sources} />
+</BaseLayout>

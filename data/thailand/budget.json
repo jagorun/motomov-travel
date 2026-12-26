@@ -1,0 +1,38 @@
+{
+ "checked_at": "2026-12-26",
+ "note": "Перелёт, 15 ночей жилья по ценам «от», трансферы и SIM. Без еды, экскурсий и страховки. В феврале жильё может выйти дороже.",
+ "rates": {
+  "usd": 81.9,
+  "thb": 2.41
+ },
+ "tiers": [
+  {
+   "name": "Эконом",
+   "total": 232000,
+   "flights": 185000,
+   "lodging": 30300,
+   "transfers": 13500,
+   "sim": 3400,
+   "hotels": "Cliff Cottage (9 ночей), Ao Salat View (5), Divalux (1)"
+  },
+  {
+   "name": "Оптимум",
+   "total": 268000,
+   "flights": 185000,
+   "lodging": 66000,
+   "transfers": 13500,
+   "sim": 3400,
+   "hotels": "Bangbaobeach (9 ночей), Dusita (5), Divalux (1)",
+   "pick": true
+  },
+  {
+   "name": "Комфорт",
+   "total": 307000,
+   "flights": 185000,
+   "lodging": 105300,
+   "transfers": 13500,
+   "sim": 3400,
+   "hotels": "Chivapuri (9 ночей), Little White Bird (5), Divalux (1)"
+  }
+ ]
+}

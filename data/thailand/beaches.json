@@ -1,0 +1,66 @@
+{
+ "checked_at": "2026-12-26",
+ "items": [
+  {
+   "id": "klong-kloi",
+   "island": "ko-chang",
+   "name": "Klong Kloi",
+   "lat": 11.974255,
+   "lon": 102.325011,
+   "pick": "Лучший под ваш запрос",
+   "text": "Тихий спокойный пляж, около 1 км (10–15 минут пешком) до рыбацкой деревни Bang Bao.",
+   "type": "beach"
+  },
+  {
+   "id": "klong-prao",
+   "island": "ko-chang",
+   "name": "Юг Klong Prao",
+   "lat": 12.047974,
+   "lon": 102.292184,
+   "pick": "Запасной, ещё тише",
+   "text": "Длинный спокойный пляж и местные кафе с морепродуктами.",
+   "type": "beach"
+  },
+  {
+   "id": "kai-bae",
+   "island": "ko-chang",
+   "name": "Kai Bae",
+   "lat": 12.023821,
+   "lon": 102.290352,
+   "pick": "Тихо, но всё рядом",
+   "text": "Компактный пляж с развитой инфраструктурой без шумных тусовок.",
+   "type": "beach"
+  },
+  {
+   "id": "kood-bang-bao",
+   "island": "ko-kood",
+   "name": "Bang Bao (Ко Куд)",
+   "lat": 11.611774,
+   "lon": 102.536998,
+   "pick": "Тихий пляж",
+   "text": "Спокойная бухта на западе острова. Не путать с деревней Bang Bao на Ко Чанге.",
+   "type": "beach"
+  },
+  {
+   "id": "ao-phrao",
+   "island": "ko-kood",
+   "name": "Ao Phrao",
+   "lat": 11.59168,
+   "lon": 102.568239,
+   "pick": "Тихий юг",
+   "text": "Уединённо, рядом популярный Dang Seafood.",
+   "type": "beach"
+  },
+  {
+   "id": "klong-chao",
+   "island": "ko-kood",
+   "name": "Klong Chao",
+   "lat": 11.635643,
+   "lon": 102.546505,
+   "pick": "Самый удобный",
+   "text": "Живописно, рядом рестораны и банкоматы.",
+   "type": "beach"
+  }
+ ],
+ "avoid": "Центр White Sand Beach и Lonely Beach на Ко Чанге шумнее и тусовочнее, их не берём."
+}

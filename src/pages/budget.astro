@@ -1,75 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Source from "../components/Source.astro";
-import TourCard from "../components/TourCard";
-import { SC, T, PH, HOTELS, BG_HOTELS, BG_RATING } from "../lib/data";
-import { money } from "../lib/format";
-import { buildTourViews, overlayScenario, viewFromPackage } from "../lib/tours";
-const fx = SC.fx || {};
-const views = buildTourViews(T.packages, {
-  hotels: HOTELS,
-  bgItems: (BG_HOTELS && BG_HOTELS.items) || [],
-  ratingHotels: (BG_RATING && BG_RATING.hotels) || [],
-  hist: PH,
-});
-const items = (SC.items || []).map((s: any) => overlayScenario(s, PH));
-function tourViewFor(s: any) {
-  const tr = s.tour;
-  if (!tr) return null;
-  return views.find((v) => v.source === tr.source || (tr.id_price && v.key.startsWith(tr.id_price + "-") && v.departure_date === (tr.departure_date || v.departure_date) && v.nights === (tr.nights || v.nights)))
-    || (tr.id_price ? viewFromPackage({
-      ...tr,
-      name_ru: tr.label,
-      in_window_21_22: true,
-      baggage: true,
-      airline: "Аэрофлот",
-      transfer: true,
-      insurance: true,
-      cheapest: { split: tr.split, hotel_name: tr.hotel, room: tr.room, quota: tr.quota },
-    }, { hotels: HOTELS, bgItems: (BG_HOTELS && BG_HOTELS.items) || [], ratingHotels: (BG_RATING && BG_RATING.hotels) || [], hist: PH }) : null);
-}
+import Head from "../components/Head.astro";
+import { budget, rub } from "../lib/trip";
 ---
-<BaseLayout title="Бюджет · travel.motomov.ru" description="Посчитанный бюджет поездки: пакет BG, паромы и сборы. Еда не выдумана." canonical="https://travel.motomov.ru/budget" page="budget">
-  <section class="card">
-    <span class="chip">2 взрослых</span>
-    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Бюджет</h1>
-    <p class="mt-2 text-muted">Только суммы из источников: пакет BG, паромы, сборы. Еда и отель на Самете на отрезок дат в итог не входят, если цены нет. Подробный план — на <a href="/route">маршруте</a>.</p>
-  </section>
-  {fx.source && <p class="mt-4 text-sm text-muted">Курс ЦБ 1 ฿ = {fx.thb_rub} ₽, дата курса {fx.cbr_date}. <Source href={fx.source} extra={`проверка ${fx.checked_at}`} /></p>}
-  <div class="mt-4 grid gap-4 lg:grid-cols-3">
-    {items.map((s: any) => {
-      const tv = tourViewFor(s);
-      return (
-      <section class:list={["flex flex-col gap-3", s.id === SC.recommended_id && ""]}>
-        {tv ? <TourCard tour={tv} compact highlight={s.id === SC.recommended_id} /> : (
-          <div class:list={["card", s.id === SC.recommended_id && "ring-2 ring-leaf-500/60"]}>
-            {s.badge && <span class:list={["chip", s.available === false && "chip-warn"]}>{s.badge}</span>}
-            <h2 class="mt-2 text-lg font-bold">{s.title}</h2>
-            {s.tour && <p class="price mt-2 text-2xl">{money(s.tour.price_for_two_rub)}</p>}
-          </div>
-        )}
-        <div class="card flex flex-1 flex-col">
-          <h2 class="text-lg font-bold">{s.title}</h2>
-          {s.badge && <span class:list={["chip mt-1 self-start", s.available === false && "chip-warn"]}>{s.badge}</span>}
-          {(s.extras || []).map((e: any) => (
-            <div class="kv">
-              <span>{e.label || e.name}</span>
-              <b>{e.rub != null ? money(e.rub) : e.rub_min != null ? `${money(e.rub_min)}–${money(e.rub_max)}` : "—"}</b>
-            </div>
-          ))}
-          <div class="mt-auto pt-4">
-            {s.total_known_rub != null ? (
-              <p class="price text-3xl text-leaf-700">{money(s.total_known_rub)}</p>
-            ) : s.total_known_rub_min != null ? (
-              <p class="price text-2xl text-leaf-700">{money(s.total_known_rub_min)}–{money(s.total_known_rub_max)}</p>
-            ) : (
-              <p class="text-sm text-muted">Считать итог нечего: нужного тура нет.</p>
-            )}
-            {s.total_note && <p class="mt-2 text-xs text-muted">{s.total_note}</p>}
-          </div>
-        </div>
-      </section>
-      );
-    })}
+<BaseLayout title="Бюджет на двоих · Ко Чанг и Ко Куд" description="Три варианта: эконом, оптимум, комфорт." canonical="https://travel.motomov.ru/budget" page="budget">
+  <Head kicker="На двоих, 6–22 февраля" title="Бюджет" lead={budget.note} />
+  <div class="space-y-4">
+    {budget.tiers.map((t) => (
+      <article class="card">
+        <p class="kicker">{t.name}{t.pick ? " · советую" : ""}</p>
+        <p class="price mt-1 text-3xl">≈ {rub(t.total)}</p>
+        <p class="mb-2 text-sm muted">{t.hotels}</p>
+        <div class="kv"><span>Перелёт</span><b>{rub(t.flights)}</b></div>
+        <div class="kv"><span>Жильё, 15 ночей по ценам «от»</span><b>{rub(t.lodging)}</b></div>
+        <div class="kv"><span>Трансферы</span><b>{rub(t.transfers)}</b></div>
+        <div class="kv"><span>2 SIM на 15 дней</span><b>{rub(t.sim)}</b></div>
+      </article>
+    ))}
   </div>
+  <p class="source">Курс: $1 = 81,90 ₽, ฿1 = 2,41 ₽ (ЦБ РФ, 26.12.2026). SIM на 30 дней вместо 15 добавит около 2 400 ₽ на двоих.</p>
 </BaseLayout>

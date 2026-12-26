@@ -50,7 +50,7 @@ from pathlib import Path
 MSK = timezone(timedelta(hours=3))
 REPO = Path(__file__).resolve().parent.parent
 HISTORY_PATH = REPO / "data" / "thailand" / "hotel_price_history.json"
-HOTELS_PATH = REPO / "data" / "thailand" / "hotels.json"
+HOTELS_PATH = REPO / "data" / "thailand" / "archive" / "hotels_nov2026.json"
 
 
 def now_msk() -> datetime:
