@@ -1,0 +1,77 @@
+{
+ "checked_at": "2026-12-26",
+ "airline": "Аэрофлот",
+ "legs": [
+  {
+   "dir": "Туда",
+   "date": "2027-02-06",
+   "flight": "SU270",
+   "from": "SVO",
+   "to": "BKK",
+   "dep": "19:15",
+   "arr": "08:20",
+   "next_day": true,
+   "note": "Boeing 777-300ER, прилёт 7 февраля",
+   "price_pp": 46608,
+   "price_note": "прямой от"
+  },
+  {
+   "dir": "Обратно",
+   "date": "2027-02-22",
+   "flight": "SU271",
+   "from": "BKK",
+   "to": "SVO",
+   "dep": "10:15",
+   "arr": "16:25",
+   "next_day": false,
+   "note": "утренний рейс",
+   "price_pp": 45678,
+   "price_note": "минимум февраля (за 02.02), не тариф на 22.02"
+  },
+  {
+   "dir": "Обратно",
+   "date": "2027-02-22",
+   "flight": "SU273",
+   "from": "BKK",
+   "to": "SVO",
+   "dep": "12:20",
+   "arr": "18:45",
+   "next_day": false,
+   "note": "даёт на 2 часа больше утром",
+   "price_pp": 45678,
+   "price_note": "минимум февраля (за 02.02), не тариф на 22.02"
+  }
+ ],
+ "total_for_two_approx": 185000,
+ "total_note": "Ориентир, не тариф туда-обратно на ваши даты. Точную цену проверить на aeroflot.ru.",
+ "baggage": [
+  {
+   "fare": "Эконом Базовый",
+   "bag": "без багажа",
+   "cabin": "10 кг, 55×40×25 см"
+  },
+  {
+   "fare": "Эконом Бюджет и выше",
+   "bag": "1 место до 23 кг",
+   "cabin": "10 кг"
+  }
+ ],
+ "baggage_note": "Данные AvTicket от 23.10.2026",
+ "sources": [
+  {
+   "label": "flight.info, рейс SU270",
+   "url": "https://www.flight.info/SU270",
+   "checked": "2026-12-26"
+  },
+  {
+   "label": "AvTicket: Москва — Бангкок, февраль",
+   "url": "https://avticket.ru/routes/mow/bkk/february",
+   "checked": "2026-12-26"
+  },
+  {
+   "label": "Аэрофлот: тарифы",
+   "url": "https://www.aeroflot.ru/ru-ru/online_services/purchase/rate/new_fares",
+   "checked": "2026-12-26"
+  }
+ ]
+}

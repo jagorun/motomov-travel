@@ -1,43 +1,29 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Source from "../components/Source.astro";
-import Sources from "../components/Sources.astro";
-import { TR } from "../lib/data";
-import { money } from "../lib/format";
-const fx = TR.fx || {};
-function priceOf(o: any) {
-  if (o.price_thb_adult != null) return `${o.price_thb_adult} ฿ ≈ ${money(o.price_rub_adult_converted)} / взр.`;
-  if (o.price_note) return o.price_note;
-  if (o.price_thb_private_sedan) return `${o.price_thb_private_sedan} ฿ за седан ≈ ${money(o.price_rub_private_sedan)}`;
-  return "";
-}
+import Head from "../components/Head.astro";
+import { transfers } from "../lib/trip";
 ---
-<BaseLayout title="Трансферы · travel.motomov.ru" description="Как добраться между Паттайей, Ко Ланом, Ко Саметом и Ко Чангом и где взять билет." canonical="https://travel.motomov.ru/transfers" page="transfers">
-  <section class="card">
-    <span class="chip">переезды</span>
-    <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Трансферы</h1>
-    <p class="mt-2 text-muted">Как добраться между точками маршрута и где взять билет. Цены — с источников, не оферта перевозчика на вашу дату.</p>
-  </section>
-  <p class="mt-4 text-sm text-muted">Курс для пересчёта: 1 THB = {fx.thb_rub} ₽ (ЦБ, дата курса {fx.cbr_date || "—"}).</p>
-  <Source href={fx.source} />
-  {(TR.routes || []).map((r: any) => (
-    <section class="card mt-5">
-      <h2 class="text-xl font-bold">{r.from} <span class="text-leaf-600">→</span> {r.to}</h2>
-      <div class="mt-3 divide-y divide-leaf-600/10">
-        {(r.options || []).map((o: any) => (
-          <div class="grid gap-2 py-3 sm:grid-cols-[1fr_auto]">
-            <div>
-              <p class="font-semibold">{o.mode}</p>
-              {o.duration && <p class="text-sm text-muted">{o.duration}</p>}
-              {o.buy && <p class="text-sm">Где купить: {o.buy}</p>}
-              {o.pickup && <p class="text-sm text-muted">Посадка: {o.pickup}</p>}
-              {o.includes && <p class="text-sm text-muted">{o.includes}</p>}
-              <Sources obj={o} />
-            </div>
-            <p class="price text-base sm:text-right">{priceOf(o)}</p>
-          </div>
+<BaseLayout title="Трансферы: BKK, Ко Чанг, Ко Куд" description="Расписание, цены и где бронировать." canonical="https://travel.motomov.ru/transfers" page="transfers">
+  <Head kicker="Три переезда" title="Как добираться" lead="Цены и расписание проверены 26.12.2026. Перед поездкой сверить: сезонное расписание может измениться." />
+  {transfers.legs.map((leg) => (
+    <section class="mb-8">
+      <p class="kicker">{leg.date}</p>
+      <h2 class="section-title mb-3">{leg.title}</h2>
+      <div class="space-y-3">
+        {leg.options.map((o) => (
+          <article class="card" style={o.pick ? "border-color:rgba(44,107,60,.45)" : ""}>
+            {o.pick && <span class="chip chip-gold">советую</span>}
+            <h3 class="mt-1 text-lg font-bold">{o.name}</h3>
+            <p class="price mt-1">{o.price} <span class="muted font-normal">· {o.time}</span></p>
+            {o.note && <p class="mt-1 text-sm">{o.note}</p>}
+          </article>
         ))}
       </div>
+      <p class="source">Источник: <a href={leg.source} target="_blank" rel="noopener noreferrer">visitthailandtoday.com</a></p>
     </section>
   ))}
+  <section class="card">
+    <h2 class="text-lg font-bold">Где бронировать</h2>
+    <p class="mt-1">{transfers.booking.join(" · ")}</p>
+  </section>
 </BaseLayout>

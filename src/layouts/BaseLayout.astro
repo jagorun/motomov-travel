@@ -31,9 +31,9 @@ const { title, description, canonical, page, wide = false } = Astro.props;
       <slot />
     </main>
     <footer class="relative z-10 mx-auto max-w-4xl px-4 pb-10 text-center text-sm text-muted sm:px-6">
-      Цены с площадок на 30.11.2026 (Europe/Moscow), не оферта и не бронь.
+      Данные проверены 26.12.2026. Это не оферта и не бронь: цены перед покупкой проверяйте на сайтах.
       <a href="https://www.motomov.ru/">motomov.ru</a>
-      · данные в <a href="/data/thailand/tours.json">data/thailand/</a>.
+      · <a href="/data/thailand/meta.json">данные</a>
     </footer>
     <script is:inline>
       (function(){function run(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;var h=innerHeight;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('main .card, main .card-link, main .fold, main [data-reveal]').forEach(function(el){if(el.getBoundingClientRect().top>h){el.classList.add('rv');io.observe(el);}});}document.addEventListener('astro:page-load',run);})();

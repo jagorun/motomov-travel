@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Head from "../components/Head.astro";
+import Links from "../components/Links.astro";
+import { practical } from "../lib/trip";
+const blocks = [
+  { id: "sim", title: "Связь: SIM и eSIM", ...practical.sim },
+  { id: "money", title: "Деньги", ...practical.money },
+  { id: "entry", title: "Въезд", ...practical.entry },
+  { id: "safety", ...practical.safety },
+];
+---
+<BaseLayout title="Симка, деньги, въезд, безопасность · Трат, февраль 2027" description="Что подготовить перед поездкой на Ко Чанг и Ко Куд." canonical="https://travel.motomov.ru/practical" page="practical">
+  <Head kicker="Перед вылетом" title="Практичное" />
+  {blocks.map((b) => (
+    <section id={b.id} class="card mb-5">
+      <h2 class="section-title">{b.title}</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5">{b.items.map((i) => (<li>{i}</li>))}</ul>
+      <Links links={b.links} />
+    </section>
+  ))}
+  <section id="weather" class="card">
+    <h2 class="section-title">Погода в феврале</h2>
+    {practical.weather.items.map((w) => (<div class="kv"><span>{w.island}</span><b>+{w.day}° / +{w.night}°{w.sea ? ", море +" + w.sea + "°" : ""}, осадки ~{w.rain} мм</b></div>))}
+    <p class="source">{practical.weather.note}</p>
+  </section>
+</BaseLayout>

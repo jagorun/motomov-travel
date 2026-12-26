@@ -1,0 +1,84 @@
+{
+ "checked_at": "2026-12-26",
+ "legs": [
+  {
+   "id": "bkk-chang",
+   "date": "7 февраля",
+   "title": "Аэропорт BKK → Ко Чанг",
+   "source": "https://www.visitthailandtoday.com/guides/bangkok-to-koh-chang",
+   "options": [
+    {
+     "name": "Минивэн в 11:00 до Bang Bao",
+     "price": "฿800 с человека",
+     "time": "около 8 ч",
+     "pick": true,
+     "note": "Спокойно успеваем после прилёта в 08:20."
+    },
+    {
+     "name": "Частная машина",
+     "price": "от ~฿3 950 за машину",
+     "time": "5–6 ч с паромом",
+     "pick": false,
+     "note": "Быстрее и удобно вдвоём."
+    },
+    {
+     "name": "Автобус Boonsiri в 09:00",
+     "price": "฿850",
+     "time": "—",
+     "pick": false,
+     "note": "Слишком впритык после прилёта в 08:20, не берём."
+    }
+   ]
+  },
+  {
+   "id": "chang-kood",
+   "date": "16 февраля",
+   "title": "Ко Чанг → Ко Куд",
+   "source": "https://www.visitthailandtoday.com/guides/koh-chang-to-koh-kood",
+   "options": [
+    {
+     "name": "Катер Boonsiri с пирса Bang Bao, 09:00 или 13:00",
+     "price": "฿900, с довозом до отеля ฿950",
+     "time": "около 1,5 ч",
+     "pick": true,
+     "note": "С человека."
+    }
+   ]
+  },
+  {
+   "id": "kood-bkk",
+   "date": "21 февраля",
+   "title": "Ко Куд → аэропорт BKK",
+   "source": "https://www.visitthailandtoday.com/guides/koh-kood-to-bangkok",
+   "options": [
+    {
+     "name": "Комбо Boonsiri от пирса Ao Salad в 09:00",
+     "price": "฿1 100 с человека",
+     "time": "в BKK в 16:30",
+     "pick": true,
+     "note": "Самый спокойный вариант."
+    },
+    {
+     "name": "Отправление 12:00",
+     "price": "฿1 100",
+     "time": "в BKK в 18:30",
+     "pick": false,
+     "note": ""
+    },
+    {
+     "name": "Отправление 14:30",
+     "price": "฿1 100",
+     "time": "в BKK в 21:30",
+     "pick": false,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "booking": [
+  "12Go.asia",
+  "Boonsiri High Speed Ferries",
+  "Klook",
+  "Suvarnabhumi Burapha Bus"
+ ]
+}

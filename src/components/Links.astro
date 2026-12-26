@@ -1,0 +1,5 @@
+---
+interface Props { links: { label: string; url: string | null; checked: string }[] }
+const { links } = Astro.props;
+---
+<p class="source">Источники: {links.map((l, i) => (<Fragment>{i > 0 && " · "}<a href={l.url!} target="_blank" rel="noopener noreferrer">{l.label}</a></Fragment>))}. Проверено 26.12.2026.</p>

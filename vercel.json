@@ -7,20 +7,94 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/pattaya",
+      "destination": "/route",
+      "permanent": true
+    },
+    {
+      "source": "/pattaya/",
+      "destination": "/route",
+      "permanent": true
+    },
+    {
+      "source": "/ko-larn",
+      "destination": "/route",
+      "permanent": true
+    },
+    {
+      "source": "/ko-larn/",
+      "destination": "/route",
+      "permanent": true
+    },
+    {
+      "source": "/ko-samet",
+      "destination": "/ko-kood",
+      "permanent": true
+    },
+    {
+      "source": "/ko-samet/",
+      "destination": "/ko-kood",
+      "permanent": true
+    },
+    {
+      "source": "/tour",
+      "destination": "/flights",
+      "permanent": true
+    },
+    {
+      "source": "/tour/",
+      "destination": "/flights",
+      "permanent": true
+    },
+    {
+      "source": "/rating",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/rating/",
+      "destination": "/hotels",
+      "permanent": true
+    },
+    {
+      "source": "/stats",
+      "destination": "/budget",
+      "permanent": true
+    },
+    {
+      "source": "/stats/",
+      "destination": "/budget",
+      "permanent": true
+    },
+    {
+      "source": "/conditions",
+      "destination": "/practical",
+      "permanent": true
+    },
+    {
+      "source": "/conditions/",
+      "destination": "/practical",
+      "permanent": true
+    },
+    {
       "source": "/thailand",
-      "destination": "/"
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/thailand/",
-      "destination": "/"
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/top",
-      "destination": "/hotels"
+      "destination": "/hotels",
+      "permanent": true
     },
     {
       "source": "/top/",
-      "destination": "/hotels"
+      "destination": "/hotels",
+      "permanent": true
     }
   ],
   "headers": [

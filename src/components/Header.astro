@@ -3,23 +3,19 @@ interface Props { page: string; }
 const { page } = Astro.props;
 const pills = [
   { href: "/", key: "home", label: "Главная" },
-  { href: "/tour", key: "tour", label: "Тур" },
+  { href: "/route", key: "route", label: "Маршрут" },
+  { href: "/flights", key: "flights", label: "Перелёт" },
   { href: "/hotels", key: "hotels", label: "Отели" },
   { href: "/map", key: "map", label: "Карта" },
-  { href: "/rating", key: "rating", label: "Рейтинг" },
-  { href: "/stats", key: "stats", label: "Статистика" },
+  { href: "/budget", key: "budget", label: "Бюджет" },
 ];
 const islands = [
-  ["/route", "Маршрут", "route"],
-  ["/pattaya", "Паттайя", "pattaya"],
-  ["/ko-larn", "Ко Лан", "ko-larn"],
-  ["/ko-samet", "Ко Самет", "ko-samet"],
   ["/ko-chang", "Ко Чанг", "ko-chang"],
+  ["/ko-kood", "Ко Куд", "ko-kood"],
 ];
 const logistics = [
   ["/transfers", "Трансферы", "transfers"],
-  ["/budget", "Бюджет", "budget"],
-  ["/conditions", "Условия", "conditions"],
+  ["/practical", "Симка, деньги, въезд", "practical"],
 ];
 const islandActive = islands.some(([, , k]) => k === page);
 const logActive = logistics.some(([, , k]) => k === page);

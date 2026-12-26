@@ -1,37 +1,28 @@
 {
-  "generated_at": "2026-11-30T16:40:00+03:00",
-  "zone": "Europe/Moscow",
-  "trip": "Таиланд, целевые даты 06.02.2027 — 21/22.02.2027, 2 взрослых",
-  "files": [
-    "bg_hotels.json",
-    "booking.json",
-    "comparison.json",
-    "conditions.json",
-    "entry.json",
-    "hotel_price_history.json",
-    "hotels.json",
-    "meta.json",
-    "practice.json",
-    "price_history.json",
-    "scenarios.json",
-    "tours.json",
-    "transport.json",
-    "weather.json"
-  ],
-  "pages": [
-    "/",
-    "/tour",
-    "/route",
-    "/pattaya",
-    "/ko-larn",
-    "/ko-samet",
-    "/ko-chang",
-    "/transfers",
-    "/budget",
-    "/conditions",
-    "/stats",
-    "/thailand",
-    "/hotels",
-    "/top"
-  ]
+ "generated_at": "2026-12-26T23:00:00+03:00",
+ "zone": "Europe/Moscow",
+ "trip": "Ко Чанг и Ко Куд, 06.02.2027 — 22.02.2027, 2 взрослых, Аэрофлот",
+ "files": [
+  "flights.json",
+  "route.json",
+  "beaches.json",
+  "places.json",
+  "hotels.json",
+  "transfers.json",
+  "practical.json",
+  "budget.json"
+ ],
+ "pages": [
+  "/",
+  "/route",
+  "/flights",
+  "/ko-chang",
+  "/ko-kood",
+  "/hotels",
+  "/transfers",
+  "/practical",
+  "/map",
+  "/budget"
+ ],
+ "archive_note": "Остальные файлы — прежний вариант (туры BG, Паттайя, Самет), сохранены для истории цен."
 }
