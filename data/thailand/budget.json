@@ -8,8 +8,8 @@
  "tiers": [
   {
    "name": "Эконом",
-   "total": 223000,
-   "flights": 176000,
+   "total": 238300,
+   "flights": 191300,
    "lodging": 30300,
    "transfers": 13500,
    "sim": 3400,
@@ -17,8 +17,8 @@
   },
   {
    "name": "Оптимум",
-   "total": 259000,
-   "flights": 176000,
+   "total": 274300,
+   "flights": 191300,
    "lodging": 66000,
    "transfers": 13500,
    "sim": 3400,
@@ -27,8 +27,8 @@
   },
   {
    "name": "Комфорт",
-   "total": 298000,
-   "flights": 176000,
+   "total": 313300,
+   "flights": 191300,
    "lodging": 105300,
    "transfers": 13500,
    "sim": 3400,
